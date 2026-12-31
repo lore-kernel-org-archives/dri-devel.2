@@ -2,113 +2,110 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD8B606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997BD606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO
+	dkim=permerror header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha1 header.s=fm1 header.b=CfACIY6q;
+	dkim=permerror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha1 header.s=fm1 header.b=Nugb/St0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C4AD910EB1B;
-	Sat,  2 Jan 2027 10:50:55 +0000 (UTC)
-X-Greylist: delayed 367 seconds by postgrey-1.36 at gabe;
- Sat, 02 Jan 2027 06:51:15 UTC
-Received: from fhigh-a7-smtp.messagingengine.com
- (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F7BE10E04B
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 06:51:15 +0000 (UTC)
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 249D41400268
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 01:45:07 -0500 (EST)
-Received: from phl-imap-06 ([10.202.2.83])
- by phl-compute-06.internal (MEProxy); Sat, 02 Jan 2027 01:45:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- vinculumcloud.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:from:from:in-reply-to
- :in-reply-to:message-id:mime-version:references:reply-to:subject
- :subject:to:to; s=fm3; t=1798872307; x=1798958707; bh=BpcRcUBfF0
- iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=Z+D0PkgWaC6gOEwq539k1BJo64
- nAboo0TBIHTfd/xoalwNK+EfL2rXMVswmPx3e+cBDsKvLIpwcn66PIMcBe+rKa2A
- xhYZV+e4LZsWATdK+kltWOaLJBuR8aLiAqCMJ955Zm8J+o6eovc5r4tvfW59Lezg
- zhZXURH+nJ7jYaijehG1fQTKWqLoQEJeAmAFRr9pFoifHQQi0BsG1hWBDHhj5fNb
- oGHtNqqc9o+YogGTvIBQ8iwz0w5c62K6Wh/tgANTerGaFYG5h2ZTpNOMLPvz4a24
- L6sZ4BjqsxFZNvhTsC6fiNhmLbkiP7FTrWSp4GQdHPbSL2L+cW0kXo0VJAew==
+	by gabe.freedesktop.org (Postfix) with ESMTP id D98FB10EC0D;
+	Sat,  2 Jan 2027 10:51:31 +0000 (UTC)
+Authentication-Results: gabe.freedesktop.org;
+	dkim=permerror (0-bit key) header.d=cbannister.uk header.i=@cbannister.uk header.b="CfACIY6q";
+	dkim=permerror (0-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="Nugb/St0";
+	dkim-atps=neutral
+X-Greylist: delayed 843 seconds by postgrey-1.36 at gabe;
+ Thu, 31 Dec 2026 00:31:31 UTC
+Received: from fhigh-a6-smtp.messagingengine.com
+ (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA7F310E8B3
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 00:31:31 +0000 (UTC)
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id E370A14001EB
+ for <dri-devel@lists.freedesktop.org>; Wed, 30 Dec 2026 19:17:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-04.internal (MEProxy); Wed, 30 Dec 2026 19:17:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+ h=cc:cc:content-transfer-encoding:content-type:date:date:from
+ :from:in-reply-to:message-id:mime-version:reply-to:subject
+ :subject:to:to; s=fm1; t=1798676246; x=1798762646; bh=b0TJa9KrNO
+ jv1EX/yng39poZqON2erjZuPag3/plxjI=; b=CfACIY6q0kp+Bqmh02pZs5th5e
+ QcZBhaU/xmIawMlh2oKCkyzV0FTzG6g/KZvxHJkDUVIhZAIxUBRrEPNXbqbyfYyQ
+ u8efk9UOLjkiuDng1VWXqT8wwzFdsAwgMILVhu49areiXukYzBoJDjxfPTpjraz3
+ GNef04bdaSZQLE8TtVe5rgLcq7vpic/9ojU5z7Bet1zsZz4PDX66Vh+IvkS4lAf9
+ v3J7KEDp1Yjv4MSMyqMHDWUEWM6anAvSNz4Y2/N7iJ2jQaeBP+gIq7ViVD8rLtZa
+ clAMBWi4hQ+ig2ty7NkBaJnJhyG4whGX0pLYNICokF0CtT+dC5tgl2+yKicg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798872307; x=
- 1798958707; bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=C
- KAL8gmO13RR2wI37CB8n2gmYVqG7iXuBjRNU1mMdgU+cldNiOXKERMrrhVhVf+t7
- C7ylzrjNM7tqO8WalSDxKojGfzxr4J+r/hhYF7WjzsPNF1pOUJX6Hg0sHEI/l6Ll
- btMZTW5zsdwShaYAvGlnaGV9i2Hacv4YY/qdl8NO8IslfvOs5etIrnUBAj4dpfqP
- 0/9bBkaMW6GrlQIEnOAWNuUGfcIHySF+QlVS11JnfcyRfuthl0tg2+2VoQd806af
- 3mNangW2v5S9HN55PV2SOkhqdB3ur5+GUz+eYmkYLs6FTxH4kSJ2bj061P5xL4zf
- 3o7WYzEl6sKDUp9eCchcQ==
+ :content-type:date:date:feedback-id:feedback-id:from:from
+ :in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+ :to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+ 1798676246; x=1798762646; bh=b0TJa9KrNOjv1EX/yng39poZqON2erjZuPa
+ g3/plxjI=; b=Nugb/St0jlg5hixVTtPfaStmrtOIfvKomTFs9m0+2saAgR1zsGs
+ 6S7SITpJ42xlJYIirhw6H2Hh9IhqcrQjItUDJpJNlBoEg7PfxndF57J5zMuobdqM
+ 03fpi8XKv7KjCPoEDSGr+8woDVtfPmDFdaS4MhcLg+fTUbDfGwCyl0p+Y8GTw7Uq
+ dKm4EefKCcBJ8weNigU0j5iZqp+ZMtb1xDrw+9a0UXs2UK72NPKUN3hhf8snMenK
+ Y7DVVnkOovfTj8zsLK24bszP1NahZMOLAf2+Ww0nana1X0F8cEiF5DwByF9LWos5
+ Fl1LJAfzB26wndNFz7R9pUyGU5ZWdqwq6IQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=vinculumcloud.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798872307; d=vinculumcloud.com;
- mf=PGFyZGVudHN5bmFwc2VAdmluY3VsdW1jbG91ZC5jb20+;
+ action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798676246; d=cbannister.uk;
+ mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
  rt=PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+;
- s=fm3:rsa-sha256:lFGuTatSYiLoNYwkQpkeX1m6Tni6vfQKhYF6uMPoH44X4N0
- qM5SVxWGx8osg7hsFlq2esE8C3RzxHweldA4XMucAxt1K856J3eBcIgeZNQbmaMf
- OjxolFzO/RUW8i/UdXhI1MaIvyyLo/zzhBqfyojOld3hosIF9QkSGWCJhPGLwfuD
- DIYDZe8HY74uBeK3tduUx8gpSRQJUYnsB2d4wKE5tMnsQ1sM+yE65S3KsnWL47JM
- b2vSPr5IM2KY0HA9LeaDRyLmhWaLpHnqXNqx0cgxqusHeJKlW+diHiosG+ZGD/X8
- yYWPfTRuB/Nm9fqMeCw/sKTTYyT6Nkdl0hMWVVw==;
+ s=fm1:rsa-sha256:M0MuOUTsR8gKs2+fLz2MzzngTylVmIKzqkDkUFu0lRGYa2T
+ wuFBPJCwd7N0rYQjYacYSOMBeTAWGQtNFUBfLMX9d08xHSlh/zdvX3FB+7c91JPy
+ 2a94yycefl4LCf9DXzfbF0f3clYTEA1J0M4+DIyRlOUFrlBLEfF7+nyYPeQuUWoz
+ ju9EMdNSokv+JkA3ywyr5mNtciZRIJs2APvwVvArXMxfTh9FPLGJHDLN4ijD/cAz
+ jMmhByDhNt21fae1LUU/q+eSlSkE2+bdnDIQ9R3Fwrp12OvJcjLxHeoWtEAVsLuG
+ 8mkmJXl6dgW+qBa+eTbhzOv5YiPxDdQyHLSgJew==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
  repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
+ action=mi-m=1; hc=9;
+ hn=cc,content-transfer-encoding,date,feedback-id,from,
+ message-id,mime-version,subject,to;
 Message-Instance: m=1;
- h=sha256:4jrJJ31DNxOyPt6VMcXr5wVcOy6Ii0iklGGZ3jxPwEo=:a3hpomfCK0wmWvDXGutorXEBXzKXxGTmhaSS9zvSOo8=;
-X-ME-Sender: <xms:8pw4a0kriAouaPEjyIiWd5U8ojJwvdTDUbJ4-BLofFURvwx2WtJD7w>
- <xme:8pw4a-rXuOMIniEPXHXxT6aqve96VvGLE-1CC_PA0o3Uam4V5txxTE_mSg1ioJAyB
- RicspdBfY2QKOVySUalYpYO5GSLmlneq8YxUu5j4_fsyziIsCS5jFE>
-X-ME-Proxy-Cause: dmFkZTEBq87C6m6ztmUcw5s97AyKO+ip3lfiGLRYheUyTe9HPnvDNXMWSgCZ35ZC4nNz6l
- hDMg3ofX1747TeB92czNi5hCnO4Qcl93cfAoFrVIzVjhkfvZIiAhBbuXQTgriWxHP2KaIp
- D09Fuk3Luezski4q6ccaZvUCPqs6m76+Gs54YjGuQnpvAP9YnYdKVweLnYxmHbQ1tkXHji
- Q+8lGdUZaIk5RjGHryGjJ2YnvXabk+1wrU7z13IuQsvKq+ULtSZHOBoovza6KboBFMjlU1
- bKa23TmsTz4+j1GcENpo7Cpr6IM3fNlkt8LfQnch+AFecata7GzDJk1DQzMc/LwwRYgmN2
- OGRK1jxzPSsnpfqOsKl3jDfwUNQU9rfn1T58jF611ZL5bQqzG+ByYq0FDAVioPXXXNhPt3
- ivqbS+ZlZi3ckomORu+Kfwl3QFZwn1gtD4Bdo7ew6n8WJnkS5jlNMQyiV8hzpfoIRtj6uo
- nex13UUiVymVVwVEDRpxlJE0LADI1yzqLyBScpKmonY0ya3oy79Wdyu5WqBt0i0iMO5tsi
- 3DBzkCpvATEZPHif9+y+0tFubfD0cNF+zWQGpYv3K3cYCFwZ1/I8hFaP998aSuCTgtMkr2
- beM1R7o1GT0OhhyMBcUsF9jlmqVmz7BSkWrcRIexruUwNG6jiWixlPCRgQ8Q
-X-ME-Proxy: <xmx:8pw4awKnjST-yxAH1hV_cqvQGtv1P_gyTviaG0E_4R0wJKZUi68pJA>
- <xmx:8pw4axsl4rjaFXfOcrLvB3L8KCY-2m88WR9WESxkUfCSDmcHP968QQ>
- <xmx:8pw4a_-kDssEX0X51h9qvkxXi9zFxHOw9huuIJThqELqtpXl3fttmg>
- <xmx:8pw4az0sjAUTklh8xTLdz9VVZRVbO_WnCojn23rcLVMdKSao_NGGOg>
- <xmx:85w4a2wmDL4sNLEL9g6PsnH8c45D0QU7MX2XIJW5DtW4LI26HAuUTtN7>
-Feedback-ID: if74e4a91:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
- id 77EB42400098; Sat,  2 Jan 2027 01:45:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+ h=sha256:+3RmURwrCKqCScYKjSzKezceehSa0LSnh3BStUa+fMc=:Fu0ZSIdPPrABL23M3Vr5H2AFnAt3egjayIiZCw2n2Nc=;
+X-ME-Sender: <xms:Fp81a8r1wjX_0tK35U_qv9T0SgtoaKTSuzFl9_sxfoQRn1ieWt_JkA>
+ <xme:Fp81ax0-2Z4Z6VAuFh65uVC-f3VGbxonUJfiQbfHY6yF1PI1i90LQRnMZ-4H7PlCm
+ 4RSGBEqA8usJZXhIXbL2VS_ULHCpIV0WAR6M2vfUrcP9zm1kvq9e3g>
+X-ME-Received: <xmr:Fp81az7rOvbEeBuTyVpnr2sDa4U7uFn0gE7sESlqVdfM2qrpI1WGv4GeV7HuKLNSqlljB_clo2bNRd9hXwSZo4UzIx4cmUzQgDlh>
+X-ME-Proxy-Cause: dmFkZTF0fgdMhV3mbSKsKo6pXat7bmZrCRcnwcLdICB4YnP7qwGT3IxHJU44gtXr9JoneL
+ fFQYCZNLQneeq2PVlXXmM7odpAnGldQceJQO7LiF1MpHPbwOHtQ2ZkuFc40+D/34TcaL5s
+ LzgIjljFI+bm1Ea6vihpfVpBcOWRhRBYFlHH34DlGe8pDKd9ObgHYBQBae8dGDbR7lEwQS
+ jOMTuS7yrdyILBK4QzksWVrbUpzurXOYtY8d2oK6bfu2k1y03uJCgcKnwPMnn+kAK45jUA
+ UxTmMNMw1mhaS9UsTFv6sM7+5kmIbnhZuYtHsIBrZv6YU2GEMaBaBbSrk71aBMn+28Bej0
+ hStfRndE8cCLkRWr2uEcKLQaQtlKAtOkpyV4KnT3K29eFDaZseL8etDNZHeA3/KGHlQ3E3
+ SPJoD8cdOR4GN8Jea4xPTy/S6d8jyTxtEi823Y4gJLjsFIMvFHcvWm0YWPjXEWH45XNfX5
+ UPPV0nQD4qHoIlHAMrw5fdMRq7+kcR/bq6hQyVXd1s4sn5O+c+qN+JNTMv1uVsKGMfDiGD
+ ln2zT4nnCYjC/5rvcz7fXtzb1HTu4vsNiRw6Cb5NXTqlR8ky5VV4sbGXTwfHAt/CQcvQPt
+ rDVwsVaUfjOeAp/kj90JIhp+NeLSa6fTym2DcPriQx9pb3xyRfqmNlm4znLg
+X-ME-Proxy: <xmx:Fp81a9QW6S_3WLWx2YAEsDlyleaH2Ba3C3P3oqGXGNX49oBMKVdBWA>
+ <xmx:Fp81a4Vt3-YV1Cc5GvjI2R1QBQCWd1Gwb9QpTNBPA5aG26MXKUgrEA>
+ <xmx:Fp81ayG2rZz0zfwufulA0zG-NcugPtWuh6AzNs6_cDzNi9lXV6T8iQ>
+ <xmx:Fp81a7cDA3cQ-2O-aOupozKLmfelOdWkZHOIp7cXE9yiIqU_I5iYzw>
+ <xmx:Fp81ay7INNLpC2HV7uq5yhOEpnXcNbx4X8MiQLQqmnnZDtk5iat_Diux>
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 19:17:24 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Fangzhi Zuo <Jerry.Zuo@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/amd/display: Preserve HDMI FRL training success on the
+ final retry
+Date: Thu, 31 Dec 2026 00:17:22 +0000
+Message-ID: <20261231001722.14127-1-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: ALdB7peliSfN
-Date: Sat, 02 Jan 2027 00:44:46 -0600
-From: "Tyler Ross" <ardentsynapse@vinculumcloud.com>
-To: "Helge Deller" <deller@kernel.org>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Helge Deller" <deller@gmx.de>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Antonino Daplas" <adaplas@pol.net>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Message-Id: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
-In-Reply-To: <aziIpQXvSy-dWdmk@carbonx1>
-References: <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
- <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
- <aziIpQXvSy-dWdmk@carbonx1>
-Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font
- changes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,81 +117,121 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
-> Instead of adding a new function, doesn't this patch has the same effect: ?
->
-> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-> index 58ccb27d7ea2..0094f8d31c3a 100644
-> --- a/drivers/tty/vt/vt.c
-> +++ b/drivers/tty/vt/vt.c
-> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
->  	if (vc_is_sel(vc))
->  		clear_selection();
->  
-> -	vc->vc_sw->con_cursor(vc, false);
-> -	hide_softcursor(vc);
-> +	if (con_is_visible(vc)) {
-> +		vc->vc_sw->con_cursor(vc, false);
-> +		hide_softcursor(vc);
-> +	}
->  }
->  
->  static void set_cursor(struct vc_data *vc)
+When the HDMI link activates and the driver starts FRL training, the
+link training can take longer if the display is powered off or asleep. If
+training succeeds on the final attempt, that result is discarded and the
+driver reports that FRL training failed.
 
-Yes, that's a simpler choice, it also covers the 2nd patch because
-putconsxy() calls hide_cursor(). I tried exactly that at first, however
-it breaks a single case: redraw_screen() changes vc_display_fg before it
-calls hide_cursor(old_vc). The old console already counts as hidden and
-its soft cursor will stay in the text.
+On my 9070 XT connected to a Dell S2725QS, the display would not wake,
+showed a black screen and did not respond to any of its buttons. I had
+to reconnect the power cable to restore the display, which then worked
+as expected.
 
-Here's what the LLM says:
-How it shows with your diff: soft cursor on, and a VT_PROCESS program that
-prints before VT_RELDISP. Afterwards the highlighted cell stays on the old
-console, and its character overwrites one on the new console. Mainline
-handles this case correctly.
+With the default three retries,
+hdmi_frl_perform_link_training_with_retries() allows four attempts.
+It increments retry_count after each attempt and checks the limit
+before examining the result. On the fourth attempt this overwrites
+LINK_RESULT_SUCCESS with LINK_RESULT_FALLBACK.
 
-Hiding the old cursor before the switch fixes it. Diff below.
+On Linux 7.4, the first three attempts timed out waiting for FLT_READY. The
+fourth passed, but the driver reported DC_FAIL_HDMI_FRL_LINK_TRAINING and
+skipped enabling FRL output.
 
-What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
-VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
-and this diff.
+    FRL LINK TRAINING:  PASSED
+    FRL LINK TRAINING: Retry count = 4 out of 3
+    enabling link 3 failed: 19
 
-Would you be fine with the moved call, as a single v2 patch?
-If so, I'll add you to the Suggested-by.
+Check the training result before consuming another retry so that
+a successful final attempt enables FRL output. A final-attempt
+LINK_RESULT_NO_TIMEOUT or LINK_RESULT_LOWER_LINKRATE is now also returned
+to the caller instead of being replaced by LINK_RESULT_FALLBACK.
 
-diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index e949c84..1bc100c 100644
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
- 	if (vc_is_sel(vc))
- 		clear_selection();
+With this patch the display wakes on the fourth attempt and FRL output
+is enabled.
+
+Assisted-by: codex:gpt-6.3-astra
+Fixes: cbb8e2044b9e ("drm/amd/display: Add DC link support for FRL")
+Cc: stable@vger.kernel.org # 7.2+
+Signed-off-by: Chris Bannister <kernel@cbannister.uk>
+---
+ .../display/dc/link/protocols/link_hdmi_frl.c | 44 +++++++++++--------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+index 235588174940..be04f51b67df 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
++++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+@@ -798,7 +798,6 @@ void hdmi_frl_cycle_link_on_no_timeout_rate_change(struct dc_link *link)
+ enum link_result hdmi_frl_perform_link_training_with_retries(
+ 	struct dc_link *link)
+ {
+-	enum link_result status = LINK_RESULT_UNKNOWN;
+ 	unsigned int retry_count = 0;
+ 	unsigned int max_retries = 3;
  
--	vc->vc_sw->con_cursor(vc, false);
--	hide_softcursor(vc);
-+	if (con_is_visible(vc)) {
-+		vc->vc_sw->con_cursor(vc, false);
-+		hide_softcursor(vc);
-+	}
+@@ -808,27 +807,36 @@ enum link_result hdmi_frl_perform_link_training_with_retries(
+ 		max_retries = link->preferred_hdmi_frl_settings.max_retries;
+ 
+ 	/* FRL Link Training */
+-	while (status != LINK_RESULT_FALLBACK) {
+-		if (status == LINK_RESULT_SUCCESS || status == LINK_RESULT_NO_TIMEOUT) {
+-			break;
+-		} else if (status == LINK_RESULT_LOWER_LINKRATE) {
++	do {
++		enum link_result status;
++
++		if (retry_count > 0)
++			msleep(200);
++
++		status = hdmi_frl_perform_link_training(link->ddc,
++							&link->frl_link_settings);
++
++		switch (status) {
++		case LINK_RESULT_LOWER_LINKRATE:
+ 			FRL_INFO("FRL LINK TRAINING:  Sink requested lower link rate during link enable. \n");
+-			break;
+-		} else {
+-			if (retry_count > 0)
+-				msleep(200);
+-			status = hdmi_frl_perform_link_training(link->ddc,
+-					&link->frl_link_settings);
+-		};
+-		retry_count++;
+-		FRL_INFO("FRL LINK TRAINING: Retry count = %u out of %u\n", retry_count, max_retries);
+-		if (retry_count > max_retries) {
+-			status = LINK_RESULT_FALLBACK;
++			return status;
++
++		case LINK_RESULT_SUCCESS:
++		case LINK_RESULT_NO_TIMEOUT:
++		case LINK_RESULT_FALLBACK:
++			return status;
++
++		case LINK_RESULT_TIMEOUT:
++		case LINK_RESULT_UNKNOWN:
+ 			break;
+ 		}
+-	}
+ 
+-	return status;
++		retry_count++;
++		FRL_INFO("FRL LINK TRAINING: Retry count = %u out of %u\n",
++			 retry_count, max_retries);
++	} while (retry_count <= max_retries);
++
++	return LINK_RESULT_FALLBACK;
  }
  
- static void set_cursor(struct vc_data *vc)
-@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
- 			return;
- 		if (!con_is_visible(vc))
- 			redraw = 1;
-+		/* hide_cursor() skips a console that is no longer visible. */
-+		hide_cursor(old_vc);
- 		*vc->vc_display_fg = vc;
- 		fg_console = vc->vc_num;
--		hide_cursor(old_vc);
- 		if (!con_is_visible(old_vc)) {
- 			save_screen(old_vc);
- 			set_origin(old_vc);
+ enum link_result hdmi_frl_perform_link_training_with_fallback(
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.56.1
+
