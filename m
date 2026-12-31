@@ -2,44 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFCA606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:19:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldIgUNKI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F194F606A696
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 03:31:20 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8177510E11D;
-	Thu, 31 Dec 2026 03:19:08 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4F01D10E11D
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 03:19:02 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E964A43E6B;
- Thu, 31 Dec 2026 03:19:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DA71F000DA;
- Thu, 31 Dec 2026 03:19:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798687141;
- bh=OOTpIj2LQjn+fy0dcb3UFSvdpG6YrK9Xh/ar+sjaTek=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ldIgUNKIcbPU4dog1MRl5z5PQYEexUVk0Gi0bmMoS5R77bayC3kVJ+D5yoMsUS9Aw
- pygK8y2FJYCW1yMZwZ+B7x9jzdmyUfXhyBXedUUraHHt+omsyE12UJkcx0GhA+WMpp
- YzzbbwfoyYJ2tKxkhm29+GIxWdmVTklln1/DO6dNFGxaYCHKGEo+ugP2r396DNaTdM
- reCkXU5IHuhHnOIlTbB/MQctQSlH6Y9XQom/cubnL8YPDQ7vK8AYHXWWQnvnSOZrfx
- S7x/3FEG8pYxj1aWyD+fFr/LAGxFosonC4U28WgmV/KA9M0j12BYuv59y7z9txpY8C
- eECE8L0/8PNAQ==
-Message-ID: <sashiko-outbox-293523@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/nouveau/disp: use trained link config for DP SST
- watermarks
-To: liupeng <liupeng01@kylinos.cn>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
-References: <20261231030750.17890-1-liupeng01@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F7F410E0D2;
+	Thu, 31 Dec 2026 03:31:20 +0000 (UTC)
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE71E10E0D2;
+ Thu, 31 Dec 2026 03:31:17 +0000 (UTC)
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19, REQID:f056e0a0-8387-4ce4-bfc7-dee9889d7d0d, IP:0,
+ U
+ RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+ N:release,TS:20
+X-CID-META: VersionHash:7db8b62, CLOUDID:2c61657e752bc29aa88dec9faa9809ff,
+ BulkI
+ D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
+ ,EDM:5|-100,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,
+ OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+ (envelope-from <liupeng01@kylinos.cn>)
+ (Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+ with ESMTP id 222198913; Thu, 31 Dec 2026 11:31:12 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Guenter Roeck <linux@roeck-us.net>,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ liupeng <liupeng01@kylinos.cn>
+Subject: Re: [PATCH v4 0/2] drm/nouveau: Fix memory leaks in debugfs and hwmon
+ init error paths
+Date: Thu, 31 Dec 2026 11:30:52 +0800
+Message-ID: <20261231033052.20929-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261009115151.13877-1-liupeng01@kylinos.cn>
+References: <20261009115151.13877-1-liupeng01@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:19:01 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,93 +60,24 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/nouveau: nv50_sor_dp_watermark_sst() zero check bypassed
-  on failed train
---
+Hi Lyude, Danilo,
 
-commit 3cf3471a090b82acd3a732f026e1685590471d45
-Author: liupeng <liupeng01@kylinos.cn>
+Gentle ping on this series. Both patches carry Lyude's Reviewed-by from
+October, but they don't seem to have made it into drm-misc yet. Is there
+anything else you need from me to get them queued, or did this fall
+through the cracks?
 
-drm/nouveau/disp: use trained link config for DP SST watermarks
+No changes since v4; the patches are unchanged.
 
-This commit updates nv50_sor_dp_watermark_sst() to compute DP SST
-watermarks and blanking symbols from the trained link configuration in
-outp->dp.lt rather than the sink's advertised maximums, and adds an
-early return if link_bw or link_nr is zero.
+Link: https://lore.kernel.org/all/20261009115151.13877-1-liupeng01@kylinos.cn/
 
-> diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/no=
-uveau/dispnv50/disp.c
-> index 9966c02ffeccb..c4f7d62869911 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-> @@ -1618,8 +1618,10 @@ static bool
->  nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
->  			  struct nv50_head *head, struct nv50_head_atom *asyh)
->  {
-> +	const u32 link_bw =3D outp->dp.lt.bw;
-> +	const u32 link_nr =3D outp->dp.lt.nr;
->  	bool enhancedFraming =3D outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED=
-_FRAME_CAP;
-> -	u64 minRate =3D outp->dp.link_bw * 1000;
-> +	u64 minRate =3D (u64)link_bw * 1000;
-
-[ ... ]
-
-> @@ -1645,22 +1647,23 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder =
-*outp,
->  	u64 NumBlankingLinkClocks;
->  	u32 MinHBlank;
-> =20
-> +	if (!link_bw || !link_nr)
-> +		return false;
-
-[Severity: Medium]
-Does this guard catch failed link training from nouveau_dp_train()?
-
-nv50_sor_atomic_enable() ignores the return value of nouveau_dp_train()
-and calls nv50_sor_dp_watermark_sst() unconditionally.  In
-nouveau_dp_train(), outp->dp.lt.nr and outp->dp.lt.bw are written
-before each attempt and left set if all attempts fail:
-
-drivers/gpu/drm/nouveau/nouveau_dp.c:nouveau_dp_train() {
-    ...
-	for (int nr =3D outp->dp.link_nr; nr; nr >>=3D 1) {
-		for (int rate =3D 0; rate < outp->dp.rate_nr; rate++) {
-			if (outp->dp.rate[rate].rate * nr >=3D min_rate) {
-				outp->dp.lt.nr =3D nr;
-				outp->dp.lt.bw =3D outp->dp.rate[rate].rate;
-				outp->dp.lt.mst =3D mst;
-				if (nouveau_dp_train_link(outp, false))
-					goto done;
-			}
-		}
-	}
-
-	ret =3D false;
-    ...
-}
-
-When training fails after trying at least one candidate (for example
-with an unplugged sink or a bad cable), both fields keep the last
-failed configuration.  This check is bypassed, so watermarks for that
-failed link are still submitted to GSP-RM via nvif_outp_dp_sst().
-
-Clearing outp->dp.lt.nr and outp->dp.lt.bw on failure in
-nouveau_dp_train(), or skipping nv50_sor_dp_watermark_sst() when
-nouveau_dp_train() returns false, would avoid configuring an untrained
-link.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231030750.1789=
-0-1-liupeng01@kylinos.cn?part=3D1
+Thanks,
+liupeng
