@@ -2,164 +2,140 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88EE606A684
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 16:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D97606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 16:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KsdXp4kf
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HDpZRMUf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cTZ05D/D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4BFE110E126;
-	Thu, 31 Dec 2026 16:32:11 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B35810E126;
- Thu, 31 Dec 2026 16:32:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D7E0510E2FD;
+	Thu, 31 Dec 2026 16:34:24 +0000 (UTC)
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 709E810E2FD
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:34:13 +0000 (UTC)
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BVG1qcS1610045
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:34:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=qcppdkim1; bh=JBFMtiy8YbmQjo8Zm4DLv6oz
+ FMLQAhuTQZFNFdKjeX4=; b=HDpZRMUf0M5hJdhi2syu6mc1v8zt1FQqrQROnou/
+ 0U8VFHu0HUTm4wYPOmSyVFLR7FpbBeMURYgCn8zIFhAMBS2pmik0Ro6EbNI0E6sU
+ XzCMEWFVnaHUG0aNj3/c6u4006unUKA5pwtMfaWMbE0UWuzj9A5Il6xpk5UtGm2s
+ E5rf5mubgDmzp2lcpgjkitqnC3gR69B7h/KqNs94S5hXi0GErCJC3bzShz5WSdq/
+ sSxcny3qq3BSC9k4F5CP0/ED0SuNEXhZ4L2XV7AzTAAvqn9hkccClyIkeMRBvj55
+ ITpQjBSRcnYiXzYbSCqOIr0pKUAqhq7p9MRB3Bo3jD6xOw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwpkf0m53-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:34:12 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9541f7a9888so1072312585a.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 08:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798734725; x=1830270725;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=sR3ewvaE8FCqkIXnELvXW2nrG5X/WmvNp5H76gbBFu0=;
- b=KsdXp4kfjtDwBpgcN9vekBsMoMVt4VuvzqlTfae2uqJ5l0tD/sMNuTlH
- m+Y8eTh006ORSmg6WG04RQCjKrXoLuiTcBeOoplWl1Iex3fZEFzyVHqog
- 6ewqizswB3a5DBLsKV7NwvNlh/V+rYjDgrC0BvQuvaQ7cSVX95qVKboGu
- 1KVAuMivsXbWH7q8SqVPwH/+Rc6QfoHBLkP/NiBJEg3zHXjj96qHHrmwy
- B2tJp11VpJVKPjsbKxMv6BnbRu4zP0JWmScgMAfda9IFaN2BcSI5rma0R
- FzOUhL0vdDgA+zJ85BgXOZHRW/EnSH6nQYngaZxNLdsXaZzGRTG6/r442 Q==;
-X-CSE-ConnectionGUID: STc5b+7eRtu9eV2r4qXksg==
-X-CSE-MsgGUID: sJzejW1fT4ifJ4hIWkwHFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7681029"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7681029"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 31 Dec 2026 08:32:04 -0800
-X-CSE-ConnectionGUID: /c1XmJr4TAWFoCwBh/NsPg==
-X-CSE-MsgGUID: a0r/G90sRqWQV2NjDNcArw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; d="scan'208";a="21243221"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 31 Dec 2026 08:32:04 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 08:32:03 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 31 Dec 2026 08:32:03 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.9) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 08:32:03 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pG27NBo/WyXR9nPX7xfkcsk1w/wrSZ2L12D3eDr1sOfUB9iyR+Vv8sja6qBMn5965XNjAJWuIgkRx0yNSf2hW4p5q9tFYzmSjaY25aVP8kayTWe727ksO7rhZnX+tewaIQWwNAZ6DPbhILlszOpFOJILtXwU8D4KgsioU590MdXFe3kmoy/HNKcNYv0+OGeyznjSRPqneYLcYWylSwg9tugoJm+ksXMgQLLqTv9d6uNbqYKyQ4B7rEjYCr5QB9m7JzXsA7Jwskj+yJFl2wnxwl6bHhut1lxEwOoLAajyP+fvvaLscEMl/wkNROGw1/ec0sGL8WihEQd6ZktVPbFIkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sR3ewvaE8FCqkIXnELvXW2nrG5X/WmvNp5H76gbBFu0=;
- b=XK3dLK36w64nmEIcjlARrOc5Xrke6JWrGcfB/Ttfxp04G4MpWWRrV7hhGmob9LZ20nXUV9wr+skFi0YWEwDmnVsKIgX/dlwEbnyyPvtFGGzSryDooljlnS1GTO2L96MxHv5oYkgnlgFWKkYR531S0JNRBDUjxqCrYfyk+kPiIFzbpHs+2p0tLlsnWrW0OrLj7QaMF+Y3e8CQWkuxyh0OZoDAtwxJPZcdj8mG8yl07CAF8p8zolziAtIC4Zxh5sm1WBfYRcGF77yLVMAkgFLbQJ3eJER+3ABdnHbZ+deeIjzHS/iHqcdMR1KVm/IvmEtjuIcFQokesEc86GHlY7y1Dw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CY5PR11MB6440.namprd11.prod.outlook.com (2603:10b6:930:33::9)
- by DM3PPFF3DEC9799.namprd11.prod.outlook.com (2603:10b6:f:fc00::f61) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 16:31:58 +0000
-Received: from CY5PR11MB6440.namprd11.prod.outlook.com
- ([fe80::90ea:c216:8cc7:3757]) by CY5PR11MB6440.namprd11.prod.outlook.com
- ([fe80::90ea:c216:8cc7:3757%6]) with mapi id 15.21.0779.004; Thu, 31 Dec 2026
- 16:31:58 +0000
-Message-ID: <183df854-1d21-455b-b1c7-bd8a6a00fc19@intel.com>
-Date: Thu, 31 Dec 2026 22:01:47 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 13/19] drm/i915/dp: Select the symbol TG Data M/N
- matching the active PLL
-To: Arun R Murthy <arun.r.murthy@intel.com>,
- <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- <dri-devel@lists.freedesktop.org>
-CC: Jani Nikula <jani.nikula@linux.intel.com>,
- <chaitanya.kumar.borah@intel.com>, <uma.shankar@intel.com>,
- <suraj.kandpal@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v11-13-e306d093b529@intel.com>
-Content-Language: en-US
-From: Dibin Moolakadan Subrahmanian <dibin.moolakadan.subrahmanian@intel.com>
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-13-e306d093b529@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0326.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:222::7) To CY5PR11MB6440.namprd11.prod.outlook.com
- (2603:10b6:930:33::9)
+ d=oss.qualcomm.com; s=google; t=1798734851; x=1799339651;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=JBFMtiy8YbmQjo8Zm4DLv6ozFMLQAhuTQZFNFdKjeX4=;
+ b=cTZ05D/DckeTavtD+JdPMtZlddIgJOVzywNc5VnoiYx3rQzTIfkOwGXb6oEII6Neoh
+ q2wNcdI8rMs5zLRy5ZpZP+n5zjRpLFKvei1z1rEZBP33dsb/zVYK6BLGupGvPvkA7Izg
+ bGR/NofqDJ5+/A4dtfh5A0aJhu07kNZbwNRne1iZUh9toSMGHjhJP8Mng24hhmmhEmFP
+ U/Rkx/fJCoL9XYvK05v+UhcvNjD5tb63LceLWl7DovAwsXXt7l2hWKj/YjQx/xJrZRnN
+ 7jLlDS8f/lAFU6hoyo+SjcOEi9NqbB28R+EW9Vi+XHNmhL0lcUoitY1RrQWvbWMOMT/T
+ ZTiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798734851; x=1799339651;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=JBFMtiy8YbmQjo8Zm4DLv6ozFMLQAhuTQZFNFdKjeX4=;
+ b=JgMWCvTkl9bKAuilm9eqp9HKIiuxHpD56HppoS3xcSFBtK+ESKB7RUqchRjxuyef5F
+ KX4XMbw+AeuP0M7I3JeTh8ypehmuC+v1sjuH/9/lk9ZD2I5r6Y+2dSRk+0mMY0NLEZch
+ nTHyhGXBAAq4wVmMyRUQZHCxWs8/w6wQV2B9jLCMtLm9aemJ4e5AOGNUPgAmdoVpI8Is
+ FlD4KSI0u6ckxpebmAs8ZeylGyYWWC8OlnzS37Wnnyeu4+gswCE4hbXBzvpa7Eq789s9
+ C7uC117BapmsegiT7hqXeFzMrGzR3BVodnbM2BSZmjDnirYWuFdaNwEPrIaWvwSoErDY
+ 8+Jw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHvswaIGLGMI6V3VS2LYuJ0AEs/lJmeG1xkKjy7CXEk6LI/usWvh2Q6RKth50C3ximiXEk7xVS7ejw=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFgdwsqe9WFWqfbQM6GLc3+yvGRYxCo9p1FUQo/deuIwUEkJWn0
+ fEVh7WYmpGBaw0u+xo9zMerxssKSpmHLCSZcahKOdtHFKvpZitMUI/GKAvulYI+pH955U0/xdXg
+ GyVOBPL5efGXGRI2GkizF2mnqG0pMkJ7nwJYM0Bx1EQHGQf2iBK4UFDMj+j6XJ08YAqRCAIY=
+X-Gm-Gg: AZFdTZfNVUADhtmknps7qMM32S1lzjENOcXTa9vptC5LCSLW8GW/izND5AR344RAIPf
+ 0gOjU+rcZd13No3RgUiMmSzg61txBhYefRN61wg8cAtjCGMXfk7S2Ueg6BFjn9FNN9SMCp5ZRS1
+ EmpQZhYNLHxMz5pKUNvutmy6OxwmyFmkYLCcww7yYFzUThzdHyQ+8Zjh/GEdzKzwHLiWXVL9HKG
+ 4YC5nbBltgiHFK3c0qIbfFcwXHO5wPXGW3S5hmribA6WGWSwNB1529k9d6IcyWknY+h/Qkf9Gxa
+ aS4jF5wuXmzYp17Iso4adTZ3zxKzUiFr42Y02Ymn3VHL/ExJITbrQgscdnFbMzY7UtrXI081i7e
+ P/F80HzG54uYO4SxD2LfsN9HJ/oNafd4KppAqG7bJufIPqFMS79eioUjdiUdIUURiSJVqrpjW8I
+ bpRvpsgwQvOsqLY0ztVLhNAFOFXNGfFORZhxMZgkuHRPwspaH7EFB/Sfx0E5CmzxGkEHrwvPH4
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
+ af79cd13be357-9562e0f21famr5744716385a.58.1798734851402; 
+ Thu, 31 Dec 2026 08:34:11 -0800 (PST)
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
+ af79cd13be357-9562e0f21famr5744712385a.58.1798734850941; 
+ Thu, 31 Dec 2026 08:34:10 -0800 (PST)
+Received: from umbar.lan
+ (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi.
+ [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+ by smtp.gmail.com with ESMTPSA id
+ 2adb3069b0e04-5c5d1efaf93sm3937984e87.61.2026.12.31.08.34.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 08:34:09 -0800 (PST)
+Date: Thu, 31 Dec 2026 18:34:08 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Jun Nie <jun.nie@linaro.org>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/8] drm/msm/dpu: support mapping framebuffer to 2
+ physical WB
+Message-ID: <hnydm3flunqrcx53f4uspxjwavin7g4rirm7jlrhbs4tinwzxg@f3um4okvky5i>
+References: <20261112-cwb-upstream-v1-0-a6a88d928aa4@linaro.org>
+ <20261112-cwb-upstream-v1-3-a6a88d928aa4@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR11MB6440:EE_|DM3PPFF3DEC9799:EE_
-X-MS-Office365-Filtering-Correlation-Id: f8db4825-a0c6-45cd-769d-08df675b9721
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|261102123227099003|10067099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261009221227099003|261009220027099003|261009223027099003|261009221727099003|261009223327099003|4143699003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: QXN41na0jkho+aUvavAILxaclH/Y3siqEkFYjnUGjQwPCt7eODDSH98FOdM4cX/OG+MEKcyUFnpbzK17LKoTduUECnDcj6Fc1xX2RQZVEtYrCFs5/dOv9KAStXxR45sIKW44CbpXchdqEp6N3GDJZyka7C8ZkdshMnKXzYqN0pDs5Yl8anDbyFCOnus+KfS9YmUS+lEj1PJeLcMBUPWyW/xCeYVkgwamJN74ebmovb8RH3NvBuGhSyLHcjC3WjbOZ2ML4wbuJRMCSX6XFqnoZiqkV2pTf2d4Ad/Scgk5w2GoEOd+ha6yRFPc7W/7ZS/mJKF+b25I03rcLWd7eoI0BAO2qm0Y3RD8RNBWvbKGl4Xe2Ci9lMHeBu4eWnFZceulM/PhZMg9so9IeqasSmVL5PnEy/BeS/Act+HPhOJAR88M8QVQM/p1fonXvB0ccfxSxfSMT/LiHRSnxf1JibfI0fLIelpneg6XsPCMYZZBE5wT7aM9v35b+/c/cugmhH2kxL2zT0PkHC05FtT2cyLE15DfXBwU4cc2D0Z+cyzoWc3k2bqH/ZLsHJb5kSMChwhLLHpyHeOJb45l3E3pr0vNCU6kBvwP2W5TJMcXdl5qfkRxRVRfikNzv7tY5/Qx2KoKGf2O1fDS0yx+kd6CYAjJREfttcWphOzLlvkNHYh5enM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CY5PR11MB6440.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(261102123227099003)(10067099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009223327099003)(4143699003)(56012099006)(11063799006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NnUwNEE4bGF3Z0sybHlNUzJsM0kwcUtiZjZGQmk3NXVHWkVnek81SzhzV0Vy?=
- =?utf-8?B?SGg2L1UvTWFsWVY1VFhDanIvWEZPQWZKWkFnYXljZzVVTUxMY2RYR2hYTFVs?=
- =?utf-8?B?bWRnVlFER0JOaEsxT0ZsTDdnK0hjN3NMZFJ2aWJBWWRVM2dLV2c5a1lTdGEz?=
- =?utf-8?B?YThJUHBXL1VyVjcvcDk3bk5JZ1lEbXpzNEtPcmZsMU0vZWIyUmxXZVZNOXdn?=
- =?utf-8?B?LzU3T3RUOElseDhwRHMzRHRlR1N2Sk8zSnZMSTFPV2FzMmp5QkVrTXZGNjMv?=
- =?utf-8?B?N0NaVnVxMlVucU9GMlNGSkFZeVBLMGFRQkJ3UXZLWWlXQ1RyVFRNNTBIMDlj?=
- =?utf-8?B?VGxXaGRtR0tMVDFuRkJSNE43SVRCR3g0RzFIVTR1N3lIY0RKYzNCUFRNTW84?=
- =?utf-8?B?d1MvM3dDeWJGZmFERkVYKzVZc0M4ZzNBOWI5Y0l4M01GbldaQ0ZEbHc2WVJn?=
- =?utf-8?B?RFdqVmpqTmRrUFFKYkNkSHBsUEcyUGFsZnJRcVZ2bk51RGFMSlBVK2xMNjJt?=
- =?utf-8?B?K1c5R0VXc1B3WGdYdEo2THlOSlBpaWlEM0N4SGVFdENPYWFyYTJ4aUl2dVNq?=
- =?utf-8?B?cTdVeFdqQ2N2dWU2dEorWkkwWWpmWHBWS1gybDk3ckVNVm1RN3BPN1dnSWlH?=
- =?utf-8?B?Y3NIZmhmMkNuZWNnY3hPVURFbjBEb0lWWXdVNGYzek0rZFdJUWsreCtsekJZ?=
- =?utf-8?B?TW5SeGxYWVNWUGVTK01qNGx4UWhVUGFqWkQ3eVQ4UVlHTDFkc2tQUitCMyto?=
- =?utf-8?B?cnlFK0taVVpwUmlwbkJWU2ZHb2EzRC9oZUFhVDBBaTlUbHp3bzNMYkNLNmJX?=
- =?utf-8?B?MW9hMjZlc0VmREtxZmhscmxOTWZwYXhWZWp6cERtZUlrYVVvdnh1TnNnQlVi?=
- =?utf-8?B?MGtzNkEwaTBYdEZXYmI5VERnN1RlTjhHUmNhczdpdzRLbG01WDJIWnlhRGtY?=
- =?utf-8?B?dmw0VC9oMG5OYjRlMGNEK0J5MThXTEdCeGd6ajR2OW05UVNjZU55a2l0SFZ3?=
- =?utf-8?B?c09IUkxxMXNJTjBENWUxS0xDY1FYdTZJK2dmMFpDZXdrTFA5QzJJQnoxUHVa?=
- =?utf-8?B?YzdvZjY2YjBoR1dUd2luemV3YkFzbHE5Qmc3VVdWSXUwY053OElrQ3JieGtj?=
- =?utf-8?B?YWV1N25BeDNJNFVFZHBDYWl1RUFEWExtdG4zK0J5Ymg5SS9XelAyRFNaa1pr?=
- =?utf-8?B?TzR6T21UbHVqektBRUdReDBSeWhESHZlVzJGTnhmL0pIOFdmZnNQWWlxQk9a?=
- =?utf-8?B?SldzUkdvSFBrSyt1Sy9XelpzUjRwVjFhYlBwU2JQdXAxS0ZiQXpGMXJpdnBj?=
- =?utf-8?B?RE12b1hIVVR2bVlLd0VnRTI0V1RaK1RkS29Ea0wrSXNvcUl1eUtpeDJmUU1S?=
- =?utf-8?B?SWwrdDZTQnNudkJQZlZYeWtGM2xNemFuQTJZMHZTYVpweHhWZ0ZLSEdWaSsw?=
- =?utf-8?B?U3M4NmllcjZLUlhvM1J0ZDdKQi9Lc3VzTUJDakFFVnVtMTJ0c01ZcEFKTFJL?=
- =?utf-8?B?WGFOQ3ZicmJSYlgxeXo4cmFwaXVrbThsL2pkSHBUYXFXTk9IaXRGcEVkYTVh?=
- =?utf-8?B?UDdaM0dMZ3FBUnA0eUJ6QWRJaXAyeVZpQnlKZUFoSkZqODZNUXpvU002V042?=
- =?utf-8?B?ZTRkcGlaK1ZaTml4UWIrYkJ3WVE2alhPcjJlZVF4ZC9ZVmtuV0NDMFRJN0p5?=
- =?utf-8?B?ZEZmYnA0YUQ5TEpyUVZYT3JpNUNVbnpPdzUvZGdFZXBwb28rNWpZK0lLMlBs?=
- =?utf-8?B?Yy8wUGpEN3lXZ3VsR2FTWGVQZzVLcENjVVkwc2lWbXJqNmp5T0k4b3ZXcHFD?=
- =?utf-8?B?VWo3WlRMZmdlMzhuWVVnejRTaGdjRWxCRm5tQStYK1ZhMnZacmVXaW9pZGRj?=
- =?utf-8?B?bmNUc25GQWdLbjFiYStEZHJWdjh5Y3NjNG1zazlTWVVpMHhVZXZUTkZvVmpL?=
- =?utf-8?B?dll1bU0rNnBrbXlTU3FlNVJ1bFg0VjRMdktHaDZRYmlQV21maHRvc3dCcVJ3?=
- =?utf-8?B?VHFuRzRramgyOWp3SW4zZ2NlMlBsM2J6Y0VNa00valRNVk9ueHlMaDgyQlZR?=
- =?utf-8?B?R2hkWnZ2YUxtVXFoRnhmK0c0MFo1bGpZbWxpUTN2UU41cnptUE5UM2RWZXlQ?=
- =?utf-8?B?QkZUUXVxa0tUYlY5QTVpbk9hOFZFZS91V3FSM0lnQjlvQkZHU3RGZVMwRXFJ?=
- =?utf-8?B?ekx4YW5WM0hvU0VVQjRkemNRRlgyTFllNWcxS1Zhd0lTaTJLbDNmN2d5RjJP?=
- =?utf-8?B?WnA1UHJiT2ZHa0FSNTNCRzdxNDRYeHJGMGd1ZitvNWwwd3BhZkdOM21yZldK?=
- =?utf-8?B?SEw2U0NGQ0prVStseFYwdUxWS3U3OXFSWHZmaGNDYTRQRTRaVnZpRTJ2ZHhk?=
- =?utf-8?Q?0tKiCNZGdBVhr/DboyHcDOJR1f/vIvluVW0RMPBjr0ee6?=
-X-MS-Exchange-AntiSpam-MessageData-1: RzhMalQn0Gb8uw==
-X-Exchange-RoutingPolicyChecked: b763xDjo0hFRKwtwXymTs+uoYwzeWJ7MMdrt+SjK3oBT/lVI6fnV0jrKU0aFjAt50hvT6A04ZbXtN3vesZslUS2PLlhQrSKzkqLWV5rcSFXafmgNDxvtEz1JcfRlzj+x/nFOOAvY0KXpoRf9toPavgQSoTBiZG5COnWOO/TZL3vDmpes0QshZsIEzXGY3qsu5VTq+f8dwUeDN2MlC8miM6DCk8e/hdytXSdA8VLY6NUrgAMmfLVzp5umGE4V5ICGpGFcbMjiZSmrY2crFL95EAGPxzLRRxuacakYS6VxiEPvrKhGvYn9DUFOLQO3w6v086Ng3nrq3BZzOgN5eBInmg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8db4825-a0c6-45cd-769d-08df675b9721
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR11MB6440.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 16:31:58.6493 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: o0OekGULoVf5RG9+d0a2h3qA45eEJmPaMINaTloMUnsJzlWA4bgmBL60xtRNhN1JSG6kceHSXPuI4MIRskY3vH0wy2T0TRqzwZHvsGAensDPeRFisnqE9Ti8hLS3RiZT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFF3DEC9799
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112-cwb-upstream-v1-3-a6a88d928aa4@linaro.org>
+X-Proofpoint-ORIG-GUID: RBeeaoujyiRoWJ3TPc5qQ_PjVmgoBOzp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2NSBTYWx0ZWRfX7uuDxx8HPAp7
+ bZpKtk5UP1dGjIBjxCSZkcYI6/OHVqI2LsfaNqHghB3+8259BcBNupgrXIzgwvnFZJZHnQNDZ9B
+ 6YdhjILM9eaQzZbVc1tuX01k1MJlkAFEWyq5nITHYNZDSuLY/nJFiPxlQ3yjXC3DhLAo2a+Ppvq
+ YdUVpvY6a23LNbP1E5XxYGWllUhWAy35+cRlfFaxhA3XDWWRK8GpdNw/rDFvJM5vW6Ivct08sUR
+ V0W+OR9yeIPbYvizu7dUGBbywuyPeNGzqG95zo0U/cG/5jL511U/c5lniIARrc+XVCNpHGBaOJ3
+ cZAmTN85ad63l0yZXSfloe7sAYKbbJWvo2w5VvzigwXbVa/vnS4BGjrRDFIALD8uVOaKO5s5MJk
+ 984xmKd1FlyTUEq7qkV6AH5ZVmh0ioBCyS6ggxQqo48cWu4utGFkYmKSO0VUi4LnM4xd3C8LRHZ
+ leaLiHAH/NDMVJltkpQ==
+X-Authority-Analysis: v=2.4 cv=Nc5zRGD4 c=1 sm=1 tr=0 ts=6b368404 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=KKAkSRfTAAAA:8
+ a=9BFp1FM76i3VqIGqsSoA:9 a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-GUID: RBeeaoujyiRoWJ3TPc5qQ_PjVmgoBOzp
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2NSBTYWx0ZWRfX01WfLgYe/85x
+ QTg72+dCmN+XL5kf73tYO4S3tAIbeDr1dVsfIIrlhDlUyLWAfs26mHbncux+vAJB1/bXEm0UzzL
+ D3sEftJdwdo3FeUPT2Qg9HdUBD/hWFo=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_05,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ spamscore=0 phishscore=0 clxscore=1015 suspectscore=0 bulkscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310065
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -171,109 +147,107 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/2026 9:07 PM, Arun R Murthy wrote:
-> The Data M/N of the DP symbol based timing generator accounts for the
-> spread of the PLL, so it must match if the PLL actually used has SSC
-> enabled. That isn't the case for the TBT PLL, which is used without SSC
-> when a Type-C port is in the TBT alt mode, and it is known only once the
-> active PLL is selected, which for a Type-C port happens when enabling it.
-> With a mismatch the symbol timing generator drifts relative to the pixel
-> clock.
->
-> Select the Data M/N computed for the SSC disabled or enabled case
-> whenever the active port DPLL is selected.
->
-> v8: Split the DPLL hook and the fastset handling to separate patches
->      (Chaitanya)
->
-> Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+On Thu, Nov 12, 2026 at 03:52:04PM +0800, Jun Nie wrote:
+> Only single WB interface is supported in writeback use case currently.
+> Dual WB interfaces are required in quad-pipe topology. Map framebuffer
+> to 2 physical WBs in low level, with master physical encoder to handle
+> high level communication.
+> 
+> Signed-off-by: Jun Nie <jun.nie@linaro.org>
 > ---
->   drivers/gpu/drm/i915/display/intel_dp.c       | 27 +++++++++++++++++++++++++++
->   drivers/gpu/drm/i915/display/intel_dp.h       |  1 +
->   drivers/gpu/drm/i915/display/intel_dpll_mgr.c |  4 ++++
->   3 files changed, 32 insertions(+)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-> index 46af43514b1b31576ae35806a713fa28e425ccfe..fa80bb147e5a1457ad5b2ae80e177bab3ec76e02 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -4074,6 +4074,33 @@ static int intel_dp_cmp_u128(const u64 a[2], const u64 b[2])
->   	return 0;
->   }
->   
-> +/* Set the active Data M/N from the SSC disabled (0) / enabled (1) variant */
-> +static void intel_dp_symbol_tg_set_mn(struct intel_dp_symbol_tg *tg, bool ssc_enabled)
-> +{
-> +	const struct intel_dp_symbol_tg_mn *mn = &tg->mn[ssc_enabled];
+>  .../gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c    | 29 ++++++++++++++++++----
+>  1 file changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> index 22433bfbea1e..7d3528907670 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> @@ -188,9 +188,18 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
+>  		cdp_usage = DPU_PERF_CDP_USAGE_NRT;
+>  
+>  	wb_cfg->intf_mode = phys_enc->intf_mode;
+> -	wb_cfg->roi.x1 = 0;
+> -	wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay;
 > +
-> +	tg->data_m[0] = mn->data_m[0];
-> +	tg->data_m[1] = mn->data_m[1];
-> +	tg->data_n[0] = mn->data_n[0];
-> +	tg->data_n[1] = mn->data_n[1];
-> +}
+> +	if (phys_enc->split_role == ENC_ROLE_SLAVE)
+> +		wb_cfg->roi.x1 = phys_enc->cached_mode.hdisplay / 2;
+> +	else
+> +		wb_cfg->roi.x1 = 0;
+>  	wb_cfg->roi.y1 = 0;
 > +
-> +/*
-> + * Select the Data M/N matching the SSC state of the active PLL, from the
-> + * variants computed by intel_dp_compute_symbol_tg().
-> + */
-> +void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(crtc_state);
-> +	struct intel_dp_symbol_tg *tg = &crtc_state->dp_symbol_tg;
+> +	if (phys_enc->split_role == ENC_ROLE_MASTER)
+> +		wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay / 2;
+> +	else
+> +		wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay;
 > +
-> +	if (!tg->enable)
-> +		return;
-> +
-> +	intel_dp_symbol_tg_set_mn(tg, intel_dpll_hw_state_ssc_enabled(display,
-> +								      &crtc_state->dpll_hw_state));
-> +}
-> +
->   /* Compute the DP link layer (LL) symbol based timing generator parameters */
->   int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
->   			       struct intel_crtc_state *crtc_state,
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-> index 27e9bd7c40da12b811ec7a1902efb13f34969e25..0f92cf6ad0acd3307b9af662ac43043c63ec6fee 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.h
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.h
-> @@ -232,6 +232,7 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
->   				  int dsc_slice_count,
->   				  enum intel_output_format output_format,
->   				  int link_bpp_x16, unsigned long bw_overhead_flags);
-> +void intel_dp_symbol_tg_select_mn(struct intel_crtc_state *crtc_state);
->   int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
->   			       struct intel_crtc_state *crtc_state,
->   			       const struct drm_connector_state *conn_state);
-> diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-> index 2601c3b903984995d28ba37d84457ced49eba938..eca0189843e1449141f242afefaa38cf9b0940ac 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-> @@ -35,6 +35,7 @@
->   #include "intel_display_utils.h"
->   #include "intel_dkl_phy.h"
->   #include "intel_dkl_phy_regs.h"
-> +#include "intel_dp.h"
->   #include "intel_dpio_phy.h"
->   #include "intel_dpll.h"
->   #include "intel_dpll_mgr.h"
-> @@ -3314,6 +3315,9 @@ void icl_set_active_port_dpll(struct intel_crtc_state *crtc_state,
->   
->   	crtc_state->intel_dpll = port_dpll->pll;
->   	crtc_state->dpll_hw_state = port_dpll->hw_state;
-> +
-> +	/* The DP symbol TG Data M/N depends on if the active PLL uses SSC */
-> +	intel_dp_symbol_tg_select_mn(crtc_state);
->   }
->   
->   static void icl_update_active_dpll(struct intel_atomic_state *state,
->
-Changes look good to me:
-Reviewed-by: Dibin Moolakadan Subrahmanian <dibin.moolakadan.subrahmanian@intel.com>
 
+Merge these two ifs into a single one (covering all three cases).
+
+>  	wb_cfg->roi.y2 = phys_enc->cached_mode.vdisplay;
+>  
+>  	if (hw_wb->ops.setup_roi)
+> @@ -206,6 +215,9 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
+>  				     perf->cdp_cfg[cdp_usage].wr_enable);
+>  	}
+>  
+> +	if (phys_enc->split_role == ENC_ROLE_SLAVE)
+> +		wb_cfg->dest.plane_addr[0] +=
+> +			phys_enc->cached_mode.hdisplay * format->bpp / 2;
+
++= pitch / 2?
+
+>  	if (hw_wb->ops.setup_outaddress)
+>  		hw_wb->ops.setup_outaddress(hw_wb, wb_cfg);
+>  }
+> @@ -369,7 +381,12 @@ static void dpu_encoder_phys_wb_done_irq(void *arg)
+>  	atomic_add_unless(&phys_enc->pending_kickoff_cnt, -1, 0);
+>  	spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+>  
+> -	if (wb_enc->wb_conn)
+> +	/*
+> +	 * For writeback with dual HW WB, only master WB is needed to handle
+> +	 * high level task.
+> +	 */
+
+What if the master has finished writing, but the slave is still writing?
+
+> +	if (wb_enc->wb_conn &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_signal_completion(wb_enc->wb_conn, 0);
+>  
+>  	/* Signal any waiting atomic commit thread */
+> @@ -430,7 +447,8 @@ static void _dpu_encoder_phys_wb_handle_wbdone_timeout(
+>  	/* request a ctl reset before the next kickoff */
+>  	phys_enc->enable_state = DPU_ENC_ERR_NEEDS_HW_RESET;
+>  
+> -	if (wb_enc->wb_conn)
+> +	if (wb_enc->wb_conn &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_signal_completion(wb_enc->wb_conn, 0);
+>  
+>  	dpu_encoder_frame_done_callback(phys_enc->parent, phys_enc, frame_event);
+> @@ -484,7 +502,8 @@ static void dpu_encoder_phys_wb_prepare_for_kickoff(
+>  	drm_conn = &wb_enc->wb_conn->base;
+>  	state = drm_conn->state;
+>  
+> -	if (wb_enc->wb_conn && wb_enc->wb_job)
+> +	if (wb_enc->wb_conn && wb_enc->wb_job &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_queue_job(wb_enc->wb_conn, state);
+>  
+>  	dpu_encoder_phys_wb_setup(phys_enc);
+> 
+> -- 
+> 2.53.0
+> 
+
+-- 
+With best wishes
+Dmitry
