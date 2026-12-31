@@ -2,32 +2,32 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2326B606A68D
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE33606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 19:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCDwbkKE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKXCO4Gz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9189110E69E;
-	Thu, 31 Dec 2026 19:22:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 014E010E69E
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:22:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7702610E2F4;
+	Thu, 31 Dec 2026 19:42:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87A4B10E6B7
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 19:42:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 296B560CBA;
- Thu, 31 Dec 2026 19:22:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4031F000CA;
- Thu, 31 Dec 2026 19:22:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4EA85436BD;
+ Thu, 31 Dec 2026 19:42:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D261F000C4;
+ Thu, 31 Dec 2026 19:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798744963;
- bh=hszGNk0H5AAooyxfd+s5CkAJDl0vWqp7EV/hBy6/H7w=;
+ s=k20260515; t=1798746121;
+ bh=xkCwbvWIHRSQkDoQUIaeBxQzA2h8hhkgNnDsNjezmg0=;
  h=Date:From:To:Cc:Subject:In-Reply-To:References;
- b=eCDwbkKEOUuYJmdrLfyl3sZXosHfeOmT0K5laGSZ+OGJs/iB2yvKZ0ASLOSRjJpgV
- V2dWUq9DLvZFKoaUAGed6fuxL773Wqja/xjf9XV1rn97fwzpYLidIrDE2bBbw4zH3m
- W0vEEzC+b6PjxUt4REBQQpFR2cVYaHp1poNKTDGy5b7JCcBsbiMZOPg4AxEYBRAhaS
- NIDupTgch/SLzB+WbmBd6fKhpHuyi47t3VmiU2SI3uZ3LBSE6N4W5L82OoFOspZUN/
- Cf3ubITFdcr9KhjyUQY5SyuBpR3spxiR0XcdY6VvXHLP0pQY1//xVkzqZYw4WIvKki
- hwTJI970QHycQ==
-Date: Thu, 31 Dec 2026 19:22:28 +0000
+ b=nKXCO4GzAG3+EeNdcIpmV/VJXVARAicvjoFmpDal6mbyDgpvrLnGGCebvEQRPAdtD
+ p+0JKxTzPp0JLDni/XBO0Gsgz4Sh9CugnlOtAuyxAOrKA26/az/8VXqu+7vcX2ag1C
+ hQFHXzdVCzGvKuygCfsiw2tsY1AOg5TzimElaVxvVkNv3lifJoixaYdAYFDDqDv6DP
+ RYQbHiqntbUemouqMBnexnHIGJZLrDE1J/yLyynBqu0QNr9Yg2LG4hDBWTxNBq4t5K
+ IRcBRc84ZgwFiNEl5AA4BCGzq1Zr+SWY0wawMrT9YnTBz5EU3fnGq1qwHwKTCJECAC
+ +egW+Ae0G9ABw==
+Date: Thu, 31 Dec 2026 19:41:45 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Olivier Moysan <olivier.moysan@foss.st.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -47,12 +47,12 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
  <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
  <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 06/12] iio: adc: stm32-mdf: configure cic filters and
- sample rates
-Message-ID: <20261231192228.044e2df1@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-6-62589170d6fd@foss.st.com>
+Subject: Re: [PATCH v3 07/12] iio: adc: stm32-mdf: add direct iio conversion
+ support
+Message-ID: <20261231194145.394c6356@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-6-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -77,267 +77,405 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 18:38:11 +0100
+On Tue, 15 Dec 2026 18:38:12 +0100
 Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> MDF output sample rates depend on the serial clock and the decimation
-> applied by the CIC and reshape filters. Add the calculations needed to
-> derive these settings from a requested sampling frequency.
+> Add single-conversion acquisition and the IIO accessors for raw samples,
+> scale, offset, sampling frequency and channel labels. Obtain analog scale
+> and offset information from the associated IIO backend.
 > 
-> Compute CIC gain and data scaling for the selected filter order and
-> decimation to maximize output signal dynamic.
+> Coordinate the MDF core, serial interface and digital filters when starting
+> and stopping conversions.
 > 
-> Check serial and processing clock constraints, and configure the CCK
-> rate when needed.
+> Initialize channel and analog IIO backends.
 > 
 > Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+There is a bit too much churn due to rewriting stuff from earlier in the series.
+See how much you can reduce that for the next version.
+
+A 4000+ line series is a huge commitment for anyone to review in detail
+so be as nice to reviewers as possible.  I'd also encourage you to help
+out with other IIO reviews when time allows as that will help encourage
+others to look at your code.
+
+Thanks
+
+Jonathan
+
 > ---
->  drivers/iio/adc/stm32-mdf-adc.c  | 359 ++++++++++++++++++++++++++++++++++++++-
->  drivers/iio/adc/stm32-mdf-core.c |  17 ++
->  drivers/iio/adc/stm32-mdf.h      |   3 +-
->  3 files changed, 372 insertions(+), 7 deletions(-)
+>  drivers/iio/adc/stm32-mdf-adc.c | 749 +++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 694 insertions(+), 55 deletions(-)
 > 
 > diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-> index e906bf727257..f4435856de1a 100644
+> index f4435856de1a..75da6742e705 100644
 > --- a/drivers/iio/adc/stm32-mdf-adc.c
 > +++ b/drivers/iio/adc/stm32-mdf-adc.c
-> @@ -21,6 +21,7 @@
->  #include <linux/iio/sysfs.h>
->  #include <linux/iio/trigger_consumer.h>
->  #include <linux/iio/triggered_buffer.h>
-> +#include <linux/int_log.h>
->  #include <linux/interrupt.h>
->  #include <linux/jiffies.h>
->  #include <linux/module.h>
-> @@ -39,6 +40,7 @@
->  #define STM32_MDF_DATA_RES 24
->  #define STM32_MDF_HPF_BYPASS -1
->  #define STM32_MDF_TIMEOUT_MS msecs_to_jiffies(100)
-> +#define MDF_RSFLT_DECIM_RATIO 4
->  /*
->   * Choose a default sampling ratio supported for all filter orders with RSFLT active. 32 is the
->   * maximum decimation ratio for filter order 5, with RSFLT active.
-> @@ -149,11 +151,6 @@ struct stm32_mdf_scales {
->  	int gain_lin;
->  };
->  
-> -struct stm32_mdf_log10 {
-> -	unsigned int raw;
-> -	unsigned int log;
-> -};
 
-You only just introduced this... Clean it up back there not here.
-
-> -
->  enum stm32_mdf_converter_type {
->  	STM32_MDF_AUDIO,
->  	STM32_MDF_IIO,
-> @@ -194,6 +191,55 @@ static const unsigned int stm32_mdf_hpf_cutoff_ratio[] = {
->   * where N is filter order and D the CIC decimation factor.
->   * Following table gives the maximum decimation ratio for filter order [0..5].
->   */
-> +static const unsigned int stm32_mdf_cic_max_decim_sitf[] = {
-> +512, 512, 512, 322, 76, 32
-> +};
 > +
-> +/* Gain (dB) x 10 according to scale value in hex */
-> +static const struct stm32_mdf_scales stm32_mdf_scale_table[] = {
-> +	{0x20, -482, -2558},
-	{ 0x20, -482, -2558 },
-
-I decided on this style for IIO a while ago. No particular reason but
-consistency is good so please use that.
-
-> +	{0x21, -446, -1706},
-...
-
-> +static int stm32_mdf_adc_check_clock_config(struct stm32_mdf_adc *adc, unsigned long sck_freq,
-> +					    unsigned int decim_cic)
+> +static bool stm32_mdf_adc_is_sync_master(struct device *dev)
 > +{
-> +	unsigned long fproc;
-> +	int error = 0, ret;
-
-Generally prefer not mixing declarations with initilization on a line with those
-without. It isn't easy to read.
-
+> +	device_for_each_child_node_scoped(dev->parent, child) {
+> +		struct fwnode_handle *ref;
+> +		bool match;
 > +
-> +	ret = stm32_mdf_core_get_fproc(adc->mdf, &fproc);
-> +	if (ret)
-> +		return ret;
+> +		ref = fwnode_find_reference(child, "st,sync", 0);
+
+Use a __free for this.
+
+> +		if (IS_ERR(ref))
+> +			continue;
 > +
-> +	/*
-> +	 * Mode SPI:    check Fproc >= 4 * Fsck
-> +	 * Mode LF SPI: check Fproc >= 2 * Fsck
-> +	 */
-> +	if ((adc->sitf->mode == STM32_MDF_MODE_SPI && fproc < 4ULL * sck_freq) ||
-> +	    (adc->sitf->mode == STM32_MDF_MODE_LF_SPI && fproc < 2ULL * sck_freq)) {
-> +		dev_dbg(adc->dev, "Wrong Fproc/Fsck ratio [%lu/%lu]. SITF mode [%u]\n", fproc,
-> +			sck_freq, adc->sitf->mode);
-> +		error |= STM32_MDF_ERR_MODE_RATIO;
+> +		match = ref == dev_fwnode(dev);
+> +		fwnode_handle_put(ref);
+> +		if (match)
+> +			return true;
 > +	}
 > +
-> +	/* RSFLT enabled: check Fproc > 24 * Fsck / (MCICD+1) */
-> +	if (!adc->rsflt_bypass && (u64)fproc * decim_cic <= 24ULL * sck_freq)
-> +		error |= STM32_MDF_ERR_DECIM_RATIO;
-> +
-> +	return error;
+> +	return false;
 > +}
+
+>  
+>  static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigned int scale)
+> @@ -338,19 +454,17 @@ static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigne
+>  	/* Apply conf from filter0 to interleaved filters if any */
+>  	if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave) {
+>  		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
+> -			if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc_inter)) {
+If this was needed before and isn't any more, then do it as
+			if (!MDF_IS...)
+				continue;
+
+and reduced the churn here.
+
+> -				adc_inter->datsrc = adc->datsrc;
+> -				adc_inter->cicmode = adc->cicmode;
+> -				adc_inter->decim_cic = adc->decim_cic;
+> -				adc_inter->nbdis = adc->nbdis;
+> -				adc_inter->hpf_cutoff = adc->hpf_cutoff;
+> -				adc_inter->rsflt_bypass = adc->rsflt_bypass;
+> -
+> -				ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
+> -				if (ret)
+> -					return ret;
+> -				cnt++;
+> -			}
+> +			adc_inter->datsrc = adc->datsrc;
+> +			adc_inter->cicmode = adc->cicmode;
+> +			adc_inter->decim_cic = adc->decim_cic;
+> +			adc_inter->nbdis = adc->nbdis;
+> +			adc_inter->hpf_cutoff = adc->hpf_cutoff;
+> +			adc_inter->rsflt_bypass = adc->rsflt_bypass;
 > +
-> +static int __maybe_unused mdf_adc_set_samp_freq(struct iio_dev *indio_dev)
+> +			ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
+> +			if (ret)
+> +				return ret;
+> +			cnt++;
+>  		}
+>  		if (cnt != adc->mdf->nb_interleave - 1) {
+>  			dev_err(adc->dev, "Interleaved filter number [%d] / expected [%d]\n", cnt,
 
-Flow in here is a little complex. Perhaps some docs for what the function
-does and what the restore path is about?
+> +
+> +static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_spec *channels)
+> +{
+> +	struct fwnode_handle *child;
+> +	int chan_idx = 0, ret;
+> +
+> +	device_for_each_child_node(indio_dev->dev.parent, child) {
+> +		/* Skip the child nodes with a compatible. (e.g. DAI node for audio) */
+> +		if (fwnode_property_present(child, "compatible"))
+> +			continue;
+> +
+> +		ret = stm32_mdf_adc_chan_init_one(indio_dev, child, &channels[chan_idx], chan_idx);
+> +		if (ret < 0) {
+> +			fwnode_handle_put(child);
+Use  device_for_each_child_node_scoped.
 
+> +			return dev_err_probe(indio_dev->dev.parent, ret,
+> +					     "Channels [%d] init failed\n", chan_idx);
+> +		}
+> +
+> +		chan_idx++;
+> +	}
+> +
+> +	return chan_idx;
+> +}
+
+> +static int stm32_mdf_adc_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+> +				   int val, int val2, long mask)
 > +{
 > +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	unsigned long decim_ratio;
-> +	unsigned long delta, delta_ppm, sck_freq, sample_freq;
-> +	unsigned long cck_expected_freq = stm32_mdf_core_get_cck(adc->mdf);
-> +	bool restored = false;
-> +	u64 nbdis;
-> +	int decim_cic, ret;
-Where no other strong reason, use reverse xmas tree just to have some
-order to put things in.
-
+> +	unsigned long old_rate;
+> +	int ret = 0;
 > +
-> +retry:
-> +	sck_freq = clk_get_rate(adc->sitf->sck);
-> +	if (!sck_freq) {
-> +		dev_err(dev, "Unexpected serial clock frequency: 0Hz\n");
-> +		ret = -EINVAL;
-> +		goto err;
-
-		return -EINVAL;
-
-> +	}
-> +
-> +	/* A changed CCK can make an otherwise valid sample rate unusable. */
-> +	if (cck_expected_freq && sck_freq != cck_expected_freq) {
-> +		dev_dbg(dev, "Wrong sck_freq [%lu]Hz. Expected [%lu]Hz.\n",
-> +			sck_freq, cck_expected_freq);
-> +		ret = STM32_MDF_ERR_SCK_FREQ;
-> +		goto restore_cck;
-> +	}
-> +
-> +	/*
-> +	 * In analog use cases, the sampling frequency may not be already set in IIO sysfs.
-> +	 * (In audio use cases, the sampling frequency is always provided on stream startup)
-> +	 * If requested sampling frequency is 0, set a default frequency. The default frequency is
-> +	 * computed from the default decimation ratio. This ensures that a filter configuration can
-> +	 * be found whatever the selected filter order. (Most constrained case is order 5)
-
-Please keep comments wrapped to 80 chars unless need to go longer for readability.
-
-> +	 */
-> +	sample_freq = adc->requested_sample_freq;
-> +	if (!sample_freq)
-> +		sample_freq = sck_freq / MDF_DEFAULT_DECIM_RATIO;
-> +
-> +	if (!sample_freq || sample_freq > sck_freq) {
-> +		dev_err(dev, "Invalid sample frequency %lu Hz for serial clock %lu Hz\n",
-> +			sample_freq, sck_freq);
-> +		return -EINVAL;
-> +	}
-> +
-> +	decim_ratio = DIV_ROUND_CLOSEST(sck_freq, sample_freq);
-> +	if (decim_ratio > UINT_MAX)
+> +	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val2)
 > +		return -EINVAL;
 > +
-> +	decim_cic = stm32_mdf_adc_get_cic_decim(adc, decim_ratio);
-> +	if (decim_cic < 0)
-> +		return decim_cic;
+> +	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+> +	if (IIO_DEV_ACQUIRE_FAILED(claim))
+> +		return -EBUSY;
 > +
-> +	ret = stm32_mdf_adc_check_clock_config(adc, sck_freq, decim_cic);
-> +	if (ret < 0)
-> +		return ret;
+> +	old_rate = adc->requested_sample_freq;
+> +	/* Set requested_sample_freq right now, as used by mdf_adc_set_samp_freq() */
+
+Could you just pass it in as an additional parameter and avoid the whole value
+being updated before it necessarily gets written? Will probably simplify the
+code here.
+
+
+> +	adc->requested_sample_freq = val;
+> +
+> +	if (adc->dev_data->type == STM32_MDF_IIO) {
+> +		ret = stm32_mdf_core_lock_kclk_rate(adc->mdf);
+
+If this pattern ends up turning up a lot, might be worth wrapping it up
+in an ACQUIRE()
+
+> +		if (!ret) {
+> +			ret = mdf_adc_set_samp_freq(indio_dev);
+> +			stm32_mdf_core_unlock_kclk_rate(adc->mdf);
+> +		}
+> +	}
 > +
 > +	if (ret)
-> +		goto restore_cck;
+> +		adc->requested_sample_freq = old_rate;
 > +
-> +	delta = abs(sck_freq - (decim_ratio * sample_freq));
-> +	delta_ppm = (1000000 * delta) / sck_freq;
-> +	if (delta_ppm > 1000)
-> +		dev_warn(dev, "Sample rate deviation [%lu] ppm: [%lu] vs [%lu] Hz\n", delta_ppm,
-> +			 sck_freq / decim_ratio, sample_freq);
-> +	else if (delta)
-> +		dev_dbg(dev, "Sample rate deviation [%lu] ppm: [%lu] vs [%lu] Hz\n", delta_ppm,
-> +			sck_freq / decim_ratio, sample_freq);
-> +
-> +	/*
-> +	 * Convert settling time into a minimum number of output sample to discard before releasing
-> +	 * the data. This allows to drop the samples affected by the impulse response of the filter
-> +	 * and wait for stable data.
-> +	 */
-> +	nbdis = DIV_ROUND_UP_ULL((u64)adc->stu * sample_freq, 1000000);
-> +	if (nbdis > MDF_DFLTCR_NBDIS_MAX) {
-> +		dev_warn(dev, "NBDIS [%llu] too large. Force to [%lu]\n",
-> +			 nbdis, MDF_DFLTCR_NBDIS_MAX);
-> +		adc->nbdis = MDF_DFLTCR_NBDIS_MAX;
-> +	} else {
-> +		adc->nbdis = nbdis;
-> +		dev_dbg(dev, "Settling time [%u] us. NBDIS set to [%u] samples\n", adc->stu,
-> +			adc->nbdis);
-> +	}
-> +
-> +	ret = stm32_mdf_adc_set_filters_config(indio_dev, decim_cic);
-> +	if (ret < 0)
-> +		goto err;
-> +
-> +	adc->sample_freq = DIV_ROUND_CLOSEST(sck_freq, decim_ratio);
-> +	adc->decim_ratio = decim_ratio;
-> +
-> +	return 0;
-> +
-> +restore_cck:
-> +	if (restored) {
-> +		dev_err(dev, "Wrong clock configuration after recovery [0x%x]\n", ret);
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret = stm32_mdf_core_restore_cck(adc->mdf);
-> +	if (!ret) {
-> +		restored = true;
-> +		goto retry;
-> +	}
-> +
-> +err:
-Direct return on error preferred to goto err.
-
 > +	return ret;
 > +}
+> +
+> +static int stm32_mdf_adc_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+> +				  int *val, int *val2, long mask)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int idx = chan->scan_index;
+> +	int max = BIT(STM32_MDF_DATA_RES - 1) - 1;
+> +	int dflt_max = READ_ONCE(adc->dflt_max);
+> +	int scale, offset;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW: {
+> +		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+> +		if (IIO_DEV_ACQUIRE_FAILED(claim))
+> +			return -EBUSY;
+> +
+> +		if (adc->channels[idx].backend) {
+> +			ret = iio_backend_enable(adc->channels[idx].backend);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		ret = stm32_mdf_adc_single_conv(indio_dev, chan, val);
+> +
+> +		if (adc->channels[idx].backend)
+> +			iio_backend_disable(adc->channels[idx].backend);
+> +
+> +		return ret ? ret : IIO_VAL_INT;
+Either
+		if (ret)
+			return ret;
 
-> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
-> index 7371e4227875..511f258bca0d 100644
-> --- a/drivers/iio/adc/stm32-mdf.h
-> +++ b/drivers/iio/adc/stm32-mdf.h
-> @@ -225,7 +225,6 @@ struct stm32_mdf_sitf {
->   * @sitf_list: pointer to serial interfaces list
->   * @filter_list: pointer to filter interfaces list
->   * @kclk: kernel clock shared by the core and its children
-> - * @fproc: processing clock frequency
->   * @nbf: total number of digital filters
->   * @nb_interleave: number of interleaved filters
->   */
-> @@ -233,7 +232,6 @@ struct stm32_mdf {
->  	struct list_head sitf_list;
->  	struct list_head filter_list;
->  	struct clk *kclk;
-> -	unsigned long fproc;
+		return IIO_VAL_INT;
+or
+		return ret ?: IIO_VAL_INT;
 
-Seems it was never used given you don't drop references to it.
-If so drop never introduce it!
+> +	}
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		*val = READ_ONCE(adc->sample_freq);
+> +		if (!*val)
+> +			return -EAGAIN;
+> +
+> +		return IIO_VAL_INT;
+> +
+> +	case IIO_CHAN_INFO_SCALE:
+> +		/*
+> +		 * Vconv = (raw + offset) * scale.
+> +		 * (For direct reads, raw value already includes the right shift).
+> +		 * scale = Vref * k / 2^res (denominator is managed through FRACTIONAL_LOG2 type)
+> +		 * k correspond to the ratio between max resolution and actual filter maximum
+> +		 * k = max / dflt_max
+> +		 * max = 2^(res - 1) - 1
+> +		 * max_dflt = D^N * gain_lin * gain_rsflt
+> +		 * scale = Vref * max / dflt_max
+> +		 */
+> +		if (adc->channels[idx].backend) {
+> +			if (!dflt_max)
+> +				return -EAGAIN;
+> +
+> +			ret = iio_backend_read_scale(adc->channels[idx].backend, chan, &scale,
+> +						     NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +
+> +			*val = div_u64((u64)scale * max, dflt_max);
+> +
+> +			*val2 = chan->scan_type.realbits;
+> +			if (chan->differential)
+> +				*val *= 2;
+> +		} else {
+> +			return -EPERM;
+Even with the comment above, I don't understand this.  If backend isn't there
+and we can't provide a scale, then don't expose the interface. 
+If you aren't exposing it, add a note here  /* Unreachable */
+or similar.
 
->  	unsigned int nbf;
->  	unsigned int nb_interleave;
->  };
-> @@ -268,6 +266,7 @@ int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf);
->  int stm32_mdf_core_lock_kclk_rate(struct stm32_mdf *mdf);
->  void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf);
->  unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf);
-> +int stm32_mdf_core_get_fproc(struct stm32_mdf *mdf, unsigned long *fproc);
+> +		}
+> +
+> +		return IIO_VAL_FRACTIONAL_LOG2;
+> +
+> +	case IIO_CHAN_INFO_OFFSET:
+> +		if (adc->channels[idx].backend) {
+> +			if (!chan->differential && !dflt_max)
+> +				return -EAGAIN;
+> +
+> +			ret = iio_backend_read_offset(adc->channels[idx].backend, chan, &offset,
+> +						      NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +
+> +			*val = offset;
+> +			if (!chan->differential)
+> +				*val += dflt_max;
+> +		} else {
+> +			return -EPERM;
+> +		}
+> +
+> +		return IIO_VAL_INT;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+
+> +
+> +static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	struct iio_chan_spec *ch = NULL;
+> +	struct fwnode_handle *child;
+> +	unsigned int num_ch = 0;
+> +	int ret;
+> +
+> +	device_for_each_child_node(dev, child) {
+> +		if (!fwnode_property_present(child, "compatible"))
+> +			num_ch++;
+> +	}
+> +
+> +	if (num_ch) {
+
+How is a zero channel device useful?  Why not just fail the probe?
+
+
+> +		/* Filter0 may have several channels in interleaved mode */
+> +		if (num_ch > 1) {
+> +			if (!MDF_IS_FILTER0(adc)) {
+> +				dev_err(dev, "Too many channels for filter [%d]\n", adc->fl_id);
+> +				return -EINVAL;
+> +			} else if (num_ch != adc->mdf->nb_interleave) {
+> +				dev_err(dev, "Unexpected channels number for filter0: [%d]\n",
+> +					num_ch);
+> +				return -EINVAL;
+> +			}
+> +		}
+> +
+> +		ch = devm_kcalloc(dev, num_ch, sizeof(*ch), GFP_KERNEL);
+
+devm_kzalloc_obj();
+
+> +		if (!ch)
+> +			return -ENOMEM;
+> +
+> +		adc->channels = devm_kcalloc(dev, num_ch, sizeof(*adc->channels), GFP_KERNEL);
+
+devm_kzalloc_objs()
+
+> +		if (!adc->channels)
+> +			return -ENOMEM;
+> +
+> +		ret = stm32_mdf_adc_chan_init(indio_dev, ch);
+> +		if (ret < 0)
+> +			return dev_err_probe(dev, ret, "Channels init failed\n");
+> +		num_ch = ret;
+> +	}
+> +
+> +	indio_dev->num_channels = num_ch;
+> +	indio_dev->channels = ch;
+> +
+> +	init_completion(&adc->completion);
+> +
+> +	return 0;
+> +}
+> +static const struct of_device_id stm32_mdf_adc_match[] = {
+> +	{
+> +		.compatible = "st,stm32mp25-mdf-adc",
+> +		.data = &stm32h7_mdf_adc_data,
+> +	},
+> +	{}
+
+	{ }
+
+> +};
+> +MODULE_DEVICE_TABLE(of, stm32_mdf_adc_match);
+> +
+>  static int stm32_mdf_get_sitf(struct device *dev, struct stm32_mdf_adc *adc,
+>  			      struct fwnode_handle *sitf_node)
+>  {
+> @@ -697,9 +1316,7 @@ static int stm32_mdf_get_filters_config(struct device *dev, struct stm32_mdf_adc
 >  
->  int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf);
->  int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf);
-> 
+>  static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_adc *adc)
+>  {
+> -	struct stm32_mdf_adc *adcm;
+>  	struct fwnode_handle *sitf_node;
+> -	struct fwnode_handle *filt_node;
+>  	struct fwnode_reference_args args;
+>  	int ret, stream, buf_size = 1;
+>  	u32 idx, bsmx, val;
+> @@ -720,24 +1337,12 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
+>  		dev_err(dev, "Wrong filter index [%d]\n", adc->fl_id);
+>  		return -EINVAL;
+>  	}
+> -	adc->node = dev_fwnode(dev);
+> -
+> -	if (device_property_present(dev, "st,sync")) {
+> -		filt_node = fwnode_find_reference(dev_fwnode(dev), "st,sync", 0);
+> -		if (IS_ERR(filt_node)) {
+> -			dev_err(dev, "Failed to get filter sync handle %ld\n", PTR_ERR(filt_node));
+> -			return PTR_ERR(filt_node);
+> -		}
+> -		adc->synced = true;
+>  
+> -		adcm = stm32_mdf_get_filter_by_handle(adc->mdf, filt_node);
+> -		fwnode_handle_put(filt_node);
+> -		if (!adcm)
+> -			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to get filter synchro\n");
+> +	adc->synced = device_property_present(dev, "st,sync");
+>  
+> -		/* The Synchronized master filter is the TRGO trigger source */
+> -		adcm->trgo = true;
+> -	}
+> +	/* The Synchronized master filter is the TRGO trigger source */
+> +	if (stm32_mdf_adc_is_sync_master(dev))
+> +		adc->trgo = true;
+I'm not liking seeing signficant refactors of code that was only added in this series.
+
+Have another go at pushing stuff back to the earlier patches to minimise churn.
+You may end up with pointless look abstractions. If they are really weird put some
+comments in that you remove later. /* TODO, make this work... */ or similar.
+
+>  
+>  	if (device_property_present(dev, "st,delay")) {
+>  		ret = device_property_read_u32(dev, "st,delay", &val);
+> @@ -801,25 +1406,21 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
+>  	adc->datsrc = STM32_MDF_DATSRC_BSMX;
+>  
+>  	/* Configure BSMXCR */
+> -	ret = regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
+> -				 FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+> -	if (ret)
+> -		return ret;
+> -
+> -	list_add(&adc->entry, &adc->mdf->filter_list);
+> -
+> -	return 0;
+> +	return regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
+> +				  FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+>  }
 
