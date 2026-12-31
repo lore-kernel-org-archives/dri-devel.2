@@ -2,44 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD79606A683
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC01606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acoWJzgu
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=pyawhM0B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A39A10E0D3;
-	Thu, 31 Dec 2026 08:50:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF2AB10E0D3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 08:50:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7123A41110;
- Thu, 31 Dec 2026 08:50:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A9A1F000DA;
- Thu, 31 Dec 2026 08:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798707011;
- bh=yReFm6VRDRWspmv/tKqegyeTpP3xvRxraGAziFtYEW8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=acoWJzguxWCxYZ00YsBQ2wP7oKw2V8xoK8iCQhx9d3WpwK/QLbaU3GM4ORCYvAz0w
- iTQ6r89bt3g8znQWu48CyPiUxytBM+sJDnm5nLBI2Q2l7Su17B7spDR2h95i+7DgEF
- +tyXYZ0KEyDmQ/8aXsU3Y1xchldsBPJ+epkIuRrJwyEFoO4rE6/aZ+XgU7ZJIfxOzr
- T8+IfqAS36kQ8to/94yiLC4DgQj+JJlfosumA7fPOv03ordW3+wGPTMpVIvRS7Xy+e
- Wlz8LXhPxLZJf2bjgK+OSFeAg0VyQKMaXFLRqZVrEeNoYwIm4ynQL1VtiuLo8hAEgv
- zFkm66DcAd3Aw==
-Message-ID: <sashiko-outbox-293754@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/vc4: Fail async page flips on drm_crtc_vblank_get()
- failure
-To: "Oarora Etimis" <oaroraetimis@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261231-vc4-async-vblank-failure-v1-1-db004ba696d9@gmail.com>
-References: <20261231-vc4-async-vblank-failure-v1-1-db004ba696d9@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B53810E0DA;
+	Thu, 31 Dec 2026 08:58:24 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1BFE110E1C9;
+ Thu, 31 Dec 2026 08:58:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Subject:Cc:To:From:Date:From:Reply-To;
+ bh=dq2v9oe2mWuPAjKK/ZljUEwpNr7fEoFNFUwTHceO8TI=; t=1798707497; x=2114067497; 
+ b=pyawhM0BLjQY/sMfMJyFQSngqHmk743E2z2+rjMmDLidDb+LyG7+MccEck5Xh1t/hFPzA4JbYT8
+ G+SovslLuE5Iv0fOHhULxHDOYM71hJckjx/Y0Sl9ZVVPLJDZ7Wvg98/qjUFrSAq4i4QbPu/oETXPM
+ LJ+fHw2iqmwFYPUIU8+gSA0ISJ86NAVKZ+/J9/DTWR8nZ+QKrvsBfj2rzGpKvq4xkLICVgBdm7GqH
+ YVGXFv2zN1dQ2vgV4yqTKGoqULpyQYNGChwUHlNJz+ymm1quVDpofD3euxKtxjkEcf/891Yp2TiEL
+ XIX77Ogyf+Hrz6KbRwcKGCVBcfFdwmPFrxhg==;
+Received: from [81.79.79.1] (helo=localhost)
+ by fanzine2.igalia.com with utf8esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <tursulin@igalia.com>) id 1xjBzA-0000000Bf6X-41sY;
+ Thu, 31 Dec 2026 09:58:13 +0100
+Date: Thu, 31 Dec 2026 08:58:11 +0000
+From: Tvrtko Ursulin <tursulin@igalia.com>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-intel-next-fixes
+Message-ID: <azYZI2qQyHUucAHY@localhost.localdomain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:50:10 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,46 +58,87 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/vc4: missing Fixes trailer for commit ee7c10e10b63
---
 
-commit cfa4daae23dacd82b027f91fe530bd451a8ba7bc
-Author: Oarora Etimis <oaroraetimis@gmail.com>
+Hi Dave, Sima,
 
-> drm/vc4: Fail async page flips on drm_crtc_vblank_get() failure
->
-> Add failure handling for drm_crtc_vblank_get() in the async page flip
-> path, so a failed reference acquisition aborts the flip and cleans up.
->
-> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+Some more changes on top of drm-intel-next-fixes-2026-12-24 which hasn't
+been pulled yet.
 
-[Severity: Low]
-This looks like a userspace-reachable bug fix rather than a theoretical
-path.  drm_mode_page_flip_ioctl() only checks that plane->state->fb is
-non-NULL, not crtc->state->active, and async flips in vc4_page_flip()
-call vc4_async_page_flip_common() directly.
+In this batch only some display fixes for things like VSC DSP when
+PSR/PR is enabled, fixing out of bound access in pmdemand port clock
+readout and fix for HDR panels using Intel AUX HDR.
 
-On a DPMS-off CRTC where drm_crtc_vblank_off() has disabled vblank,
-drm_crtc_vblank_get() returns -EINVAL; without this fix, WARN_ON() fires
-and vc4_async_page_flip_work() still executes an unmatched
-drm_crtc_vblank_put(), corrupting the vblank refcount.
+Tvrtko
 
-Should this include:
+drm-intel-next-fixes-2026-12-31:
+- Fix VSC DSP when PSR/PR is enabled [dp] (Ankit Nautiyal)
+- Avoid out of bounds access in pmdemand port clock readout [display] (Arun R Murthy)
+- Fix HDR or eDP panels which use Intel AUX HDR (Yitian Shao)
+The following changes since commit d38fec6627e2e412506457d1c17f38a68e9bce38:
 
-  Fixes: ee7c10e10b63 ("drm/vc4: Fix drm_vblank_put/get imbalance in page f=
-lip path.")
+  Merge tag 'drm-xe-next-fixes-2026-12-17' of https://gitlab.freedesktop.org/drm/xe/kernel into drm-next (2026-12-21 07:14:39 +1000)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-vc4-async-=
-vblank-failure-v1-1-db004ba696d9@gmail.com?part=3D1
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-next-fixes-2026-12-31
+
+for you to fetch changes up to 7fb62c6b1121482d6ccbaac9e7209f16739bb14a:
+
+  drm/i915/dp: Compute VSC SDP late (2026-12-29 09:34:55 +0000)
+
+----------------------------------------------------------------
+- Fix VSC DSP when PSR/PR is enabled [dp] (Ankit Nautiyal)
+- Avoid out of bounds access in pmdemand port clock readout [display] (Arun R Murthy)
+- Fix HDR or eDP panels which use Intel AUX HDR (Yitian Shao)
+
+----------------------------------------------------------------
+Alan Previn (1):
+      drm/i915: Fix OOB access of reset_engine_count for compute class
+
+Ankit Nautiyal (1):
+      drm/i915/dp: Compute VSC SDP late
+
+Arun R Murthy (1):
+      drm/i915/display: Use crtc->pipe for pmdemand port clock readout
+
+Jesus Narvaez (2):
+      drm/i915/huc: Validate the CPD entry offset before manifest read
+      drm/i915/gsc: Validate the CPD entry offset before manifest read
+
+Umesh Nerlige Ramappa (1):
+      drm/i915/guc: Sanity check GuC-reported hwconfig table size
+
+Ville Syrjälä (3):
+      drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on SKL/derivatives
+      drm/i915: Bump surface alignment to 32k on MTL for async flips
+      drm/i915/fb: Fix error handling onion in intel_framebuffer_init()
+
+Yitian Shao (5):
+      drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+      drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+      drm/i915/display: Check gamut metadata DIP support in LSPCON HDR detection
+      drm/i915/dp: Always write the HDR content luminance
+      drm/i915/display: Force a full modeset on HDR metadata change
+
+ drivers/gpu/drm/i915/display/intel_atomic.c        | 19 ++++++++-
+ drivers/gpu/drm/i915/display/intel_cdclk.c         | 16 ++++++--
+ drivers/gpu/drm/i915/display/intel_dp.c            | 48 ++++++++++++++++++----
+ .../gpu/drm/i915/display/intel_dp_aux_backlight.c  |  9 ++--
+ .../gpu/drm/i915/display/intel_dp_aux_backlight.h  |  3 ++
+ drivers/gpu/drm/i915/display/intel_fb.c            |  2 +-
+ drivers/gpu/drm/i915/display/intel_lspcon.c        |  5 +++
+ drivers/gpu/drm/i915/display/intel_modeset_setup.c |  6 +--
+ drivers/gpu/drm/i915/display/skl_universal_plane.c |  9 ++++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c          | 27 +++++++++---
+ drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.c    | 18 ++++++++
+ drivers/gpu/drm/i915/gt/uc/intel_huc_fw.c          | 14 ++++++-
+ drivers/gpu/drm/i915/i915_gpu_error.h              |  2 +-
+ 13 files changed, 147 insertions(+), 31 deletions(-)
