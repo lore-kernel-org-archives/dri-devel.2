@@ -2,83 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB5A606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 10:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF4E606A683
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 10:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRrVGwih
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmDgGltK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE58310E05C;
-	Thu, 31 Dec 2026 10:39:44 +0000 (UTC)
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
- [209.85.221.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D152D10E05C
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 10:39:38 +0000 (UTC)
-Received: by mail-wr1-f45.google.com with SMTP id
- ffacd0b85a97d-4ef523ef9aeso7035114f8f.1
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 02:39:38 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BCF4810E175;
+	Thu, 31 Dec 2026 10:41:32 +0000 (UTC)
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
+ [209.85.221.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ACA7D10E175
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 10:41:26 +0000 (UTC)
+Received: by mail-wr1-f49.google.com with SMTP id
+ ffacd0b85a97d-4f1416dd8a2so3683245f8f.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 02:41:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798713577; x=1799318377; darn=lists.freedesktop.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ d=gmail.com; s=20260707; t=1798713685; x=1799318485; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=9xansLgoYCs4eNZGoAZvOzvGf40ipi/sIoaj4BuRf10=;
- b=FRrVGwihUYx4NJRBE42eniFv0JCHzBPuKCV16XAtjQkJSUwVBnxNxS1ebZOyXTySWp
- KMYqxT/F5GxN9FYBTh1TFwOklzcrxs+ya/ay2Of8SXlI8EUWEPviuhnI8F95NZGg8pOi
- O0eTH32WgkuuAF/0mygI61zbJfmez8qUqAmd9ep7GYzcs4vfHGnLlnyWNZCSxd34nZvr
- lvSW/JIwmmDM3nMj33ozD5nK7txpNi1H2EQLQdw2TKQe7sy9Voe8EhnPBUnJ/CQm2SvK
- InRnSjYjN4+qs10XdnE9oId3Sz8oxkpnOBqmREKXoyAEoTUYw7xH50so+aot6S97A9xm
- DAFA==
+ bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
+ b=WmDgGltKDnNlD0pFsEWLZvaD77uxTLHpUhOrEgnJEcvYojd66mObzleB27vdXGtUbb
+ 8P5IiZbcMWv5P5Kssdatx/EP4nSfGJhN254NILKbu2Hz4j6hdr9n0ID9MyRnlwYhOofb
+ Mp+HGACVoB5AjtSshuPMLyMrZdLB3GqvxvhhyIZ7n1Iefke+d5zMZVSFOb8EmgZanBDJ
+ ncjYZlYxC6mymCyk4OkO7QfMclkXx2HHqVEk/A9sEnURoFVvfK5raXqTbuNoe1FXoTDq
+ JTipnp4IubFD0Ep35o9/E4BE0hD91Pk1MeBi6WRyTI+NmUrrnRD+pza0MW+kTSOmNUQJ
+ 5y7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798713577; x=1799318377;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=9xansLgoYCs4eNZGoAZvOzvGf40ipi/sIoaj4BuRf10=;
- b=P5dFsp0PZ0cNcqR/R8c1YlG+EIvSPgkaxSaAmuUl7f65KMtPp937g9EpuHt5lZLunO
- Jm9vCrGaznFsRQfM1DIlNN1gqb3UUljfJzd0MhZtkZbfPjvTs+6Ek1lSbSVLf4NqsfgK
- Jar5f2+Q37xAeAOeYUGhUvozf1xoJ4uPCi8fRevKDyh9P0yHwQhMCfxQ6DWXoragpKaN
- KdgrwsJkIoFknpdMQ7GMJC4BbfQ4ovzwJmsUBYpKl2PUeruBrZ6wY9PYw4DX4txUEikE
- vrJE2uSvG/DHME4UByxekkjt29yyhhLWYU2u66eIm/jjE/7zILR3/VG6/nKiTl0+GpB3
- LZ6A==
-X-Gm-Message-State: AB4q+uGr1vi5zEyaXnQBvyweBH5H6O/qfqSh86pp7uFmsmTn2vyRm8Wq
- rGSw7HD8C0Q4kVVAz/Nbyn3qHxjKkErZ237xIxGeoqtU5PBDqFa2GbQh
-X-Gm-Gg: AZFdTZeN4/mPvDBP1CeFUMH5jKjAkVEVsuFGXdCztINennePJEvR6+NSDUPPIRMz1M4
- Hszf2xbH1r3xXqes69jpsnaX1xmHiDIKYSjX70rvlgxodC5cc/L+/f6W/LV3+LyjBXAQNaEycIc
- Amc/V61pGi32w5U8rHmBQv+FC7BDT2Pyv7wykGqcJSLJxVS0O4O+V9u5rhVINKxOtRWpG+0Erv1
- W+8s0cdcFWjy/IDfx+ycpR5aTcs7c0zXZvnKT+qYeQupCc14NocquXAh8FdcJntgj51rPzMqbDj
- 7P3FIpArb5GbS8k6n9kyIRMTFHuT4Qv+MtlJl1Stg+khetjJ1dAJmJ6ssEwtdlPxxcISzBjRshH
- xegWfEs5rHwDEDa157wYijDQMPV1+5yJs1QAbb7hwPSqhRoAktrTIXpkOx8bud6BycuF50LRju0
- kfd6fJeytWmIb7gRchiYwbaUOETf6eE39HzU0e9tYJGleWYvO6aauCqD/2ki+QWawwVACIW9nkx
- zJrpUNDEqPWhTNtRDPMCGMJmU8ykacuDyQgI+un4Dn3NF2eXECXRK/nA1RNqvh3qtgzfwBvzVZ/
- Vu6ZPA5nOjr4cE5VIITtPneYfAFEP0qW0yos/DyjKfCPSs3jz9ZCCBXD
-X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id
- ffacd0b85a97d-4f00e1d850fmr43989313f8f.55.1798713576615; 
- Thu, 31 Dec 2026 02:39:36 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798713685; x=1799318485;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
+ b=nlGF4TbLdI7s3ikFwlARtUKtS+SWVdOS35ljZuVGvzdsf1tk9N7y0smnXa0pifAKZf
+ v3gGTjhduTTVFjUTP3YBv7jWVsxy9caVu1yJAqTcgdCYA6YSPvbY5Nv7XtUpzC5Hlx23
+ 1mju4RPlRMK/+CM+uEEvN/lDHmydeIKKA2poz+QPLoh8kJeEYvHCLhP4tEIOtGNcDcAA
+ nlsWfqzawi2eFgCpy7yIIYZeInuLYebll/ta2sdnRyav80boKToHYgS1pK2HomUdrCDs
+ h62dL+Aoa2U/iaXoq7/DF9HyQjGTaV27IEUu6ZiLSXV1SYtRyZglalaC3Dcwa1qXr0xL
+ /1jA==
+X-Gm-Message-State: AB4q+uFf6TfPtey84RhFPi4ttrmS2BbUYFHx8IY6csXKvByHHcqOpFab
+ q4nAS4qJ+u5p+7YVRqN5bDIwx/kVD1OZuOAmE72A9n3C8mN2NJHoK/36
+X-Gm-Gg: AZFdTZdhA1SZtcL41XKrJ6lYrlZJ84SCrOHz8AIiYsOAqPM3a5TjDpqcp+738OX6Hr8
+ u6EtuJ27SHXuQ2v7jR32+S4ssbj/wtJPtoigSV0+vr4FonrItvROWE+DlkDw05FmKBdmjs7njXa
+ uMTHtoB7uLMmn/1jRJY17zkHr87WFZu60Cwx0d+e3pc8LdWUt2JSINye1A7psRLWXsduzTXmGw+
+ GdVWQqJKSz06sBzckkF3zVGhxR7G1oQi5dcc8VQzYHNrwz7YW3lnghzXBpYUyF8trMdp838coPS
+ wm6InSpNYUwbY+O6v4gubci7DnOJ9dxbteePdwx1o4JZ8m4zBbeIDYXIE+jOjMF2bPbw3NbXjbR
+ ffAMBMLhccNjX3VSudtacMvD2u6OsFzKyWe/YbLH1ol9YBSuzri/RWcxFzM0x4uLCt6rvh0m7AC
+ 9RHv2X0MB3w07pwmodYdD/muirEZoX6MG4vatS8epqlTGEFFwni7gJ/jqFRnXftBb3NZ1i9trc9
+ MqEWUwbZfMB83M5etsrs/J7IgtdBq6tcWkrVEFYdIw1I5axXymJkPCHlmKJuYIydjgzNcRfTcsu
+ MREMnXpJlIKKJ9KiyNGPV0oSAUU2c2aGXwuTPIZ7E7RD6dbL9OjaB9xy
+X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id
+ 5b1f17b1804b1-4bdcf85bb9bmr402127205e9.4.1798713684854; 
+ Thu, 31 Dec 2026 02:41:24 -0800 (PST)
 Received: from [192.168.1.1] ([95.179.249.152])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13f133095sm40765745f8f.14.2026.12.31.02.39.31
+ 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 02:39:36 -0800 (PST)
+ Thu, 31 Dec 2026 02:41:24 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Thu, 31 Dec 2026 11:39:21 +0100
-Subject: [PATCH v2] drm/vc4: Fail async page flips on drm_crtc_vblank_get()
- failure
+Subject: [PATCH v2 0/5] drm/vc4: Fix async page flip lifetime and
+ validation
+Date: Thu, 31 Dec 2026 11:41:04 +0100
+Message-Id: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-vc4-async-vblank-failure-v2-1-59da3d314820@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNSw6CMBRFt0Le2GfaQgo4ch+GQX9AFYtpoZEQ9
- m5Bpw5P7uesEIy3JsAlW8GbaIMdXQJ2ykD1wnUGrU4MjDBOGeMYVYEiLE5hlINwD2yFHWZvkLA
- qL0tZVqzSkOYvb1r7Pq5vzZfDLO9GTfvf3uhtmEa/HO5I995Pk9P/mkiRopaEFFLwmuv62j1Td
- FbjE5pt2z55eyP00gAAAA==
-X-Change-ID: 20261226-vc4-async-vblank-failure-028377b7828d
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAyF4atI1gY0WBdeRboYZ5I2IlOZWFHEu
+ zuty4/H/w4wTsoGXXFA4lVNPzGDygL828UXo4ZsoIramohw9Q0626NHmXRG0Y0N2yCPIUjFTgh
+ yOif+D7nsn7ftO4zsl98XnOcF82o9zHgAAAA=
+X-Change-ID: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
 To: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
  =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
  Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Iago Toral Quiroga <itoral@igalia.com>, Eric Anholt <eric@anholt.net>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, Simon Ser <contact@emersion.fr>, 
+ Mario Kleiner <mario.kleiner.de@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Oarora Etimis <oaroraetimis@gmail.com>
 X-Mailer: b4 0.15.2
@@ -101,58 +104,43 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_mode_page_flip_ioctl() only checks that plane->state->fb is
-non-NULL, not that crtc->state->active is true. Async flips in
-vc4_page_flip() call vc4_async_page_flip_common() directly, so on a
-DPMS-off CRTC where drm_crtc_vblank_off() has disabled vblank,
-drm_crtc_vblank_get() returns -EINVAL.
+I was planning to complete the vc4 async page flip support, but once I
+started, some existing issues surfaced. Fixing them turned up more:
+checks were not strict enough, some behavior did not match the
+contract, and there were other problems. I decided to fix these first
+and complete async page flips after that. :)
 
-Without failure handling, WARN_ON() fires and
-vc4_async_page_flip_work() still executes an unmatched
-drm_crtc_vblank_put(), corrupting the vblank refcount. Handle the
-failure by releasing the references and aborting the flip.
+This series:
+1. Creates the workqueue on first use so it is destroyed before the
+   vblank state.
+2. Validates that async flips match the current framebuffer layout and
+   keeps them from overtaking pending async/atomic commits.
+3. Fixes the GEN_6_D async pointer layout.
+4. Rejects atomic async page flips with -EINVAL, since an async request
+   must either complete asynchronously or be rejected.
+5. Rejects async page flips on inactive CRTCs.
 
-Fixes: ee7c10e10b63 ("drm/vc4: Fix drm_vblank_put/get imbalance in page flip path.")
+The last patch was added later, after it came up in the review of the
+separate vblank failure fix:
+https://lore.kernel.org/all/sashiko-outbox-293754@kernel.org/
+
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
-When WARN_ON(drm_crtc_vblank_get(crtc) != 0) was written, this call could
-not fail. Later vc4 added new paths where it can fail, so the failure
-must be handled according to the contract.
----
-Changes in v2:
-- Add the Fixes tag, as Sashiko suggested. The leak itself is already
-  fixed in another patch, but just in case there are any paths I haven't
-  thought of, let's add the tag anyway~
-- Link to v1: https://patch.msgid.link/20261231-vc4-async-vblank-failure-v1-1-db004ba696d9@gmail.com
----
- drivers/gpu/drm/vc4/vc4_crtc.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Oarora Etimis (5):
+      drm/vc4: Create the async page flip workqueue on first use
+      drm/vc4: Validate framebuffer layout before async page flips
+      drm/vc4: Fix async page flip pointer update on GEN_6_D
+      drm/vc4: Reject atomic async page flips
+      drm/vc4: Reject async page flips on inactive CRTCs
 
-diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 4b6d4a5f7bc9..de3782c46805 100644
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -1005,7 +1005,15 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
- 	if (flip_state->old_fb)
- 		drm_framebuffer_get(flip_state->old_fb);
- 
--	WARN_ON(drm_crtc_vblank_get(crtc) != 0);
-+	ret = drm_crtc_vblank_get(crtc);
-+	if (ret) {
-+		drm_framebuffer_put(flip_state->fb);
-+		if (flip_state->old_fb)
-+			drm_framebuffer_put(flip_state->old_fb);
-+		dma_fence_put(flip_state->fence);
-+		kfree(flip_state);
-+		return ret;
-+	}
- 
- 	/* Immediately update the plane's legacy fb pointer, so that later
- 	 * modeset prep sees the state that will be present when the semaphore
-
+ drivers/gpu/drm/vc4/vc4_crtc.c  | 50 ++++++++++++++++++++++++++++++++++++-----
+ drivers/gpu/drm/vc4/vc4_drv.h   |  7 ++++++
+ drivers/gpu/drm/vc4/vc4_kms.c   | 10 ++++++++-
+ drivers/gpu/drm/vc4/vc4_plane.c | 48 ++++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 108 insertions(+), 7 deletions(-)
 ---
 base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
-change-id: 20261226-vc4-async-vblank-failure-028377b7828d
+change-id: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
 
 Best regards,
 --  
