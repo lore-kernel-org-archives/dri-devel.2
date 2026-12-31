@@ -2,46 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F66606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BE7606A6A9
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 09:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ev5DzRYT
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=RaQUKgBG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27E9610E24C;
-	Thu, 31 Dec 2026 08:59:02 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 07FA510E24C;
- Thu, 31 Dec 2026 08:58:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=NO
- ULqic9ul9fGZjAUbrjh2PNiXCPJBpA8oWgPzBmkuE=; b=Ev5DzRYTFiJWj9PhUf
- jeCWzr30MBCu3hVVSEKmBRSE6Ac9+DvSZE9zfR/ftAdPt1SZfGFD+H+ydkP2LGgY
- Jjs8U1ejjY23/PPfWkMrjMfHhlZeZcRrxk+GOazy+2Ol1E26TGM+P7b5ICFaHi5u
- cvpxY1W9oauzoBnceG+7ayH5I=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
- by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id
- _____wDX3yRAGTZrnD0OSg--.24693S2; 
- Thu, 31 Dec 2026 16:58:41 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2] drm/amdkfd: fix race freeing process_info on VM destroy
-Date: Thu, 31 Dec 2026 16:58:40 +0800
-Message-ID: <20261231085840.2924636-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6B10610E1AB;
+	Thu, 31 Dec 2026 09:13:36 +0000 (UTC)
+Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.154.155.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3D4F10E1AB;
+ Thu, 31 Dec 2026 09:13:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+ s=mxsw2412; t=1798708357;
+ bh=gH9xLaNwOQB/2hRvTPAlOUFGJeDGeAxqtAq5yFF1J8c=;
+ h=From:Date:Subject:MIME-Version:Message-Id:To;
+ b=RaQUKgBG7pj4+BeQqHS3YjCP2ED6fuOOXQvesb5SGzXqgFMZCWzvdt22h82QKAFHY
+ iZl4JzRoCfGBgvpe8RSwaP3V3dlqz4WkC0viJ3+GHrg67/KaokwlvNoU74MCx9CIDf
+ 9wpwf/ARTxr+zUMg/vSx6+TGT71mp8qc0A4/aaMQ=
+X-QQ-mid: zesmtpgz7t1798708355t4474f3b6
+X-QQ-Originating-IP: Hvfs2c9Iy0hmoJo7AHOEs44pzCAQaMyX3daXY189mUI=
+Received: from LT-LIANGBAIHUI.dc.com ( [120.237.158.181])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Thu, 31 Dec 2026 17:12:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13183565530235466
+EX-QQ-RecipientCnt: 14
+From: Baihui Liang <liangbaihui@linux.spacemit.com>
+Date: Thu, 31 Dec 2026 17:12:28 +0800
+Subject: [PATCH v5] drm/imagination: re-check firmware idle state before
+ runtime suspend
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDX3yRAGTZrnD0OSg--.24693S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZFy8Kw45Kw4fCF18ZF45Awb_yoWrCFyDpF
- sa9ryUJr4ruF40kr9rAay8ZFWSy3WxWa1fGr9FgryS9w13AryFq3sxJryj9343ArZakay2
- qrsrX3yUAFsFvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjApnUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QG+D2s2GUFQJQAA3t
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-img-pm-autosuspend-v5-1-6220bba7b48f@linux.spacemit.com>
+X-B4-Tracking: v=1; b=H4sIAHscNmsC/33Ny27DIBAF0F+JWJcIBsyjq/5H1QWBIZmqfsjYV
+ qrI/16cLtKF09ld6c65N1ZwJCzs9XBjIy5UqO9qaF4OLF5Cd0ZOqWYGAowU4Dm1Zz60PMxTX+Y
+ yYJe4tRaSU1qabFl9HEbMdL2j7x+/ucynT4zTJm2NC5WpH7/vq4vcev8OLJJLDsY10mkRlMa3L
+ +rm67EMIWJL0zH2LduWFnhY9XYtqJYGa5zPJkP2Ty31xwK7a6lqqWAaRIDkT/DU0g8LhNq1dLV
+ SjsJZLb3DZtda1/UHzMwWILMBAAA=
+X-Change-ID: 20261029-img-pm-autosuspend-7772d83416f7
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, gye976@gmail.com, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, Brajesh.Gupta@imgtec.com, 
+ Baihui Liang <liangbaihui@linux.spacemit.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708354; l=6409;
+ i=liangbaihui@linux.spacemit.com; s=20261015; h=from:subject:message-id;
+ bh=dSn2JL3LwBd52AVCK+86JPwlFxSo2NTpMlvfPJ0/V7I=;
+ b=k41fN1SjxzdugUBPNJdbbUGQ0ctb2+lNHWURKPfIP1UARgvmpWG17j62p62pVPbhd2oQA126f
+ 5MWsZggeOqrB7b6M4IFd2WZd3JC7+gyQQaajTGVY1OxIAicsWsgc9SZ
+X-Developer-Key: i=liangbaihui@linux.spacemit.com; a=ed25519;
+ pk=L9Pa1YBHFuJrRPNu/FfSW/likBvv9j2dUrR3r+YyJ5M=
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NZVLzTnYZEWkmORLQZHu6acJWq6nCMqyIl7CBn84NwYf0KZlopDNw34w
+ 7vyutFCosH2fMHvIVoM1H8Evu0d46YaDg6mTKfbOVweyfQZk5FLsMVCrRB/HB1JEaGPIoGl
+ pOiMck10EDMa0e38F4XD6zpWb45sbPQ4cTZ/R61hPSm6AcwGkCAhaJTpZUh1tDeAl0BlJst
+ FCSLvZTtrrTX0noGKz1n6ZLlwt06aj2StGynio8SofQQG4ga0kZHoHHe6aVj67zioYnvwxf
+ L/kTb8Te70LfB4Bstc5LrdlZ8xSsnjfTDICCAUNXYu5n6i+pA/FU/NdoY0vfNleXqrClCcC
+ rktIRmyvVs5EzOUCU/Kfooyh68XZI71es1IdN4BXSi5jQOv+JSZEpJnSkz5sXsSuMLGICal
+ WflT5qkwkXdfceWwRnYdoyWKoU7XABjlRPFWxOCwso+bnWqlnD0c/QdHElw+TIBuAN8QfJP
+ 8ARpl3K4lxQ7LEMGHAbPSp+7NVb117aVXEzH6VjgnTFcxnqJ5Ug1BWFTF4T0WVkfY4NtkHl
+ f84Lp2YOU/FhPtK/mWAIbCSPvO5f8n22aFq2adzbVGcKwl7TFTVmBbF3De6j06+SOkyRrbV
+ p2Z5uhSjfxIJNEeNbMLLNqCL2pwrmyw64iIn9fbZjH5ibNvfa3OnJSlFDUCwrlpdPj08iwe
+ XefW/biVjYbIl6HaooUKOzAPujo8ennTGIK+d+khLzblbzcJ3FmQdRb3PhOuHXf9W7b2r4Y
+ G5gaaz0eeRrR+BFihZl24VourGU37sIfj1pDSu2S31YRbDUsoNbQt73IiKAKDR25RzxBBWV
+ fK7f9jP1B4k5WKHwOPaMtA/mFqPACtNccga6apTWdQ2tJdODdkqiu08DqxV+uCMvAkpL/In
+ f1wVIXKBk9ZPp3XsiiFh1IInzzzoREloNg1+HQtkxjSogRAK2+4wKAMQ5etlKBA479z78of
+ OE27VV2hPViC2E2my3W2tVrwXsmGFUwOSqQNvpSQQX9VFECFwhkxX8whvr6oz0xqSY5SQ+R
+ 3U3wXJpBDapi/rJCB7cUs9LiCecls3tjaNnht0gW2NpE1FGcoAsGu5e51uUAMb12gXVolF9
+ pMT4jBp5VgZIgBKOH50KqTJVYadkEN0Qg==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,112 +92,165 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_amdkfd_gpuvm_destroy_cb() decrements process_info->n_vms under
-process_info->lock, unlocks, and re-reads n_vms without the lock.
+pvr_power_device_idle() rejects runtime suspend while the firmware
+hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
+idle notification after rejection, so no further pm_runtime_put()
+arrives on an idle GPU and the device stays powered indefinitely.
 
-On multi-GPU systems, two compute VMs sharing one amdkfd_process_info
-can be destroyed concurrently (from amdgpu_vm_fini() on separate render
-fds, or against kfd_process_device_init_vm() error cleanup). Both
-threads can drop n_vms to 0, unlock, and observe n_vms == 0, freeing
-process_info and its eviction fence, pid, and mutexes twice (or reading
-n_vms after free).
+Move the idle check into pvr_power_device_suspend() and return -EBUSY
+after pm_runtime_mark_last_busy() so the PM core reschedules the
+autosuspend timer and retries until the firmware is idle.
 
-Even capturing (--n_vms == 0) in a local bool under process_info->lock
-is not enough. Once the first thread clears lock->owner inside
-__mutex_unlock_slowpath(), the second thread can acquire and release
-the lock, call mutex_destroy(), and free process_info while the first
-thread still touches lock->wait_lock.
+Skip the firmware-idle check during removal so the existing synchronous
+pm_runtime_suspend() can still request forced firmware idle. This
+preserves the runtime PM usage-count check and the DRM unplug guard.
 
-Convert process_info->n_vms to refcount_t. Initialize or increment it
-in init_kfd_vm() and call refcount_dec_and_test() after mutex_unlock()
-returns so process_info stays alive until every unlocker finishes.
-
-This bug started in amdgpu_amdkfd_gpuvm_destroy_process_vm() and was
-moved into amdgpu_amdkfd_gpuvm_destroy_cb() by commit ede0dd86f45a
-("drm/amdgpu: Add kfd2kgd interface to acquire an existing VM").
-
-Found by LLM-assisted static analysis.
-Compile-tested on x86_64; not tested on real hardware.
-
-Fixes: a46a2cd103a8 ("drm/amdgpu: Add GPUVM memory management functions for KFD")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Fixes: 727538a4bbff ("drm/imagination: Implement power management")
+Signed-off-by: Baihui Liang <liangbaihui@linux.spacemit.com>
 ---
-v1 -> v2:
-- Convert process_info->n_vms to refcount_t and drop the reference after
-  mutex_unlock() returns, fixing the __mutex_unlock_slowpath() UAF
-  flagged by Sashiko AI review.
-- v1: https://lore.kernel.org/r/20261230065329.2567307-1-zihengw03@163.com
+Changes in v5:
+- Keep pvr_remove() on the runtime-PM path; skip only the firmware idle
+  check during removal.
+- Check drm_dev_enter() before the firmware idle state to avoid retrying
+  autosuspend after the device has been unplugged.
+- Link to v4: https://patch.msgid.link/20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       | 5 +++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 8 +++++---
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Tested on SpacemiT K3 (PowerVR Rogue BXM-4-64) by running vulkaninfo
+repeatedly in a loop. Without this change the device intermittently
+stayed runtime-active after the last user went away, because the
+firmware had not yet reached ROGUE_FWIF_POW_IDLE when the idle check
+ran. With the change the device reliably suspends.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-index 9890b64362e7..17cf8e4240b2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-@@ -32,6 +32,7 @@
- #include <linux/workqueue.h>
- #include <linux/mmu_notifier.h>
- #include <linux/memremap.h>
-+#include <linux/refcount.h>
- #include <kgd_kfd_interface.h>
- #include <drm/drm_client.h>
- #include "amdgpu_sync.h"
-@@ -152,8 +153,8 @@ struct amdkfd_process_info {
- 	/* Lock to protect kfd_bo_list */
- 	struct mutex lock;
- 
--	/* Number of VMs */
--	unsigned int n_vms;
-+	/* Reference count of attached VMs */
-+	refcount_t n_vms;
- 	/* Eviction Fence */
- 	struct amdgpu_amdkfd_fence *eviction_fence;
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-index 694ef0722ae6..dbd7d7a62eee 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -1495,7 +1495,10 @@ static int init_kfd_vm(struct amdgpu_vm *vm, void **process_info,
- 	mutex_lock(&vm->process_info->lock);
- 	list_add_tail(&vm->vm_list_node,
- 			&(vm->process_info->vm_list_head));
--	vm->process_info->n_vms++;
-+	if (info)
-+		refcount_set(&info->n_vms, 1);
-+	else
-+		refcount_inc(&vm->process_info->n_vms);
- 	if (ef)
- 		*ef = dma_fence_get(&vm->process_info->eviction_fence->base);
- 	mutex_unlock(&vm->process_info->lock);
-@@ -1625,14 +1628,13 @@ void amdgpu_amdkfd_gpuvm_destroy_cb(struct amdgpu_device *adev,
- 
- 	/* Update process info */
- 	mutex_lock(&process_info->lock);
--	process_info->n_vms--;
- 	list_del(&vm->vm_list_node);
- 	mutex_unlock(&process_info->lock);
- 
- 	vm->process_info = NULL;
- 
- 	/* Release per-process resources when last compute VM is destroyed */
--	if (!process_info->n_vms) {
-+	if (refcount_dec_and_test(&process_info->n_vms)) {
- 		WARN_ON(!list_empty(&process_info->kfd_bo_list));
- 		WARN_ON(!list_empty(&process_info->userptr_valid_list));
- 		WARN_ON(!list_empty(&process_info->userptr_inval_list));
+Changes in v4:
+- Inline pvr_power_device_shutdown() into pvr_remove() and drop the
+  interface; move drm_dev_enter() into pvr_power_device_off().
+- Destroy the job and free-list ID arrays after pvr_device_fini(), so
+  they outlive the IRQ handler when power-off fails.
+- Guard the fwif_sysdata access in pvr_power_is_idle() with initialised.
+- Add the missing Fixes tag and the K3 reproduction steps.
+- Link to v3: https://patch.msgid.link/20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com
 
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
--- 
-2.43.0
+Changes in v3:
+- Factor the shared power-off sequence out of the runtime suspend callback.
+- On driver removal, disable runtime PM and bypass the firmware idle check.
+  Power off the GPU before destroying the job and free-list ID arrays.
+- Link to v2: https://patch.msgid.link/20261111-img-pm-autosuspend-v2-1-427689f6f2f9@linux.spacemit.com
+
+Changes in v2:
+- Move the pvr_power_is_idle() check into pvr_power_device_suspend()
+  and return -EBUSY after pm_runtime_mark_last_busy().
+- Drop pvr_power_device_idle() and pass NULL in RUNTIME_PM_OPS().
+- Link to v1: https://patch.msgid.link/20261029-img-pm-autosuspend-v1-1-26851840a34e@linux.spacemit.com
+---
+ drivers/gpu/drm/imagination/pvr_device.h |  3 +++
+ drivers/gpu/drm/imagination/pvr_drv.c    |  3 ++-
+ drivers/gpu/drm/imagination/pvr_power.c  | 24 ++++++++++++++----------
+ drivers/gpu/drm/imagination/pvr_power.h  |  1 -
+ 4 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
+index d51c57cf933..f0a1a197174 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.h
++++ b/drivers/gpu/drm/imagination/pvr_device.h
+@@ -315,6 +315,9 @@ struct pvr_device {
+ 	 */
+ 	bool lost;
+ 
++	/** @removing: Skip the firmware idle check during device removal. */
++	bool removing;
++
+ 	/**
+ 	 * @reset_sem: Reset semaphore.
+ 	 *
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 5c965ef0274..a8204923a73 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -1475,6 +1475,7 @@ static void pvr_remove(struct platform_device *plat_dev)
+ 	xa_destroy(&pvr_dev->job_ids);
+ 	xa_destroy(&pvr_dev->free_list_ids);
+ 
++	WRITE_ONCE(pvr_dev->removing, true);
+ 	pm_runtime_suspend(drm_dev->dev);
+ 	pvr_device_fini(pvr_dev);
+ 	drm_dev_unplug(drm_dev);
+@@ -1516,7 +1517,7 @@ static const struct of_device_id dt_match[] = {
+ MODULE_DEVICE_TABLE(of, dt_match);
+ 
+ static const struct dev_pm_ops pvr_pm_ops = {
+-	RUNTIME_PM_OPS(pvr_power_device_suspend, pvr_power_device_resume, pvr_power_device_idle)
++	RUNTIME_PM_OPS(pvr_power_device_suspend, pvr_power_device_resume, NULL)
+ };
+ 
+ static struct platform_driver pvr_driver = {
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index eb4b6ecdf4f..51f5a40fccd 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -378,6 +378,20 @@ pvr_power_device_suspend(struct device *dev)
+ 	if (!drm_dev_enter(drm_dev, &idx))
+ 		return -EIO;
+ 
++	/* Removal must still be able to request a forced firmware idle. */
++	if (!READ_ONCE(pvr_dev->removing) && READ_ONCE(pvr_dev->fw_dev.initialised) &&
++	    !pvr_power_is_idle(pvr_dev)) {
++		/*
++		 * The firmware has not drained the GPU yet. Refresh last_busy so
++		 * the PM core reschedules the autosuspend and retries this callback
++		 * until the firmware becomes idle.
++		 */
++		pm_runtime_mark_last_busy(dev);
++		drm_dev_exit(idx);
++
++		return -EBUSY;
++	}
++
+ 	if (READ_ONCE(pvr_dev->fw_dev.initialised)) {
+ 		err = pvr_power_fw_disable(pvr_dev, false, true);
+ 		if (err)
+@@ -427,16 +441,6 @@ pvr_power_device_resume(struct device *dev)
+ 	return err;
+ }
+ 
+-int
+-pvr_power_device_idle(struct device *dev)
+-{
+-	struct platform_device *plat_dev = to_platform_device(dev);
+-	struct drm_device *drm_dev = platform_get_drvdata(plat_dev);
+-	struct pvr_device *pvr_dev = to_pvr_device(drm_dev);
+-
+-	return pvr_power_is_idle(pvr_dev) ? 0 : -EBUSY;
+-}
+-
+ static int
+ pvr_power_clear_error(struct pvr_device *pvr_dev)
+ {
+diff --git a/drivers/gpu/drm/imagination/pvr_power.h b/drivers/gpu/drm/imagination/pvr_power.h
+index c34252bda07..7d8df45c7b1 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.h
++++ b/drivers/gpu/drm/imagination/pvr_power.h
+@@ -18,7 +18,6 @@ bool pvr_power_is_idle(struct pvr_device *pvr_dev);
+ 
+ int pvr_power_device_suspend(struct device *dev);
+ int pvr_power_device_resume(struct device *dev);
+-int pvr_power_device_idle(struct device *dev);
+ 
+ int pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset);
+ 
+
+---
+base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+change-id: 20261029-img-pm-autosuspend-7772d83416f7
+
+Best regards,
+--  
+Baihui Liang <liangbaihui@linux.spacemit.com>
 
