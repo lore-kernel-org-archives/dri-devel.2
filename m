@@ -2,79 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DC4606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A260606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 20:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QxxdiXxz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dyq6QGxf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1EECB10E834;
-	Thu, 31 Dec 2026 20:32:12 +0000 (UTC)
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
- [74.125.82.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3861810E825
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:32:06 +0000 (UTC)
-Received: by mail-dy1-f172.google.com with SMTP id
- 5a478bee46e88-38adaf3b69aso9154966eec.0
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 12:32:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798749125; x=1799353925; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+TVYrb8rZLznv0enV2Stypt0p0aOd5jO7/egDoYJ1kQ=;
- b=QxxdiXxzwnDPsemqiw5O1pbp1euID2BIwyYRTWEjjRkFnAuynxuiC5xr3TIeBw9c21
- 2ErpnBr/SLPfoyBZKLEWW+fZau51lrtlMiUVBG2hzpJUmVKLEExcmq76BWGY6wqzAdlk
- YLnXAtjFEk3bKAL64dzpQ4EWmmQVg+avGjtnaPNn9GtVPeztUyMXc2l1VEMblc/oB0eN
- abL4WQA6aMdLBFA3NLP/x98B8eQa6fbOMBktIGwYSOjB+arPlf/PHPlLh+Peg4KtGt4w
- QH1Gv0Szry8RsEhJDmIU14yVmOSIIIfjnL/9qHit50394/90/mX7IYZ3jtt/z4kdAwsq
- eGeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798749125; x=1799353925;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+TVYrb8rZLznv0enV2Stypt0p0aOd5jO7/egDoYJ1kQ=;
- b=Yj84tU193qGghkveCtyOObSYU3dL4XFHa4RZ0RZCPQSQaDAyh97nePs6s/Vy5lJYZC
- JA/vgfmwt+Z6mMDk1YKTVnaIFC9mOc2tF6bLgdE/uSSz3vTJeUesXqpwHJNyyLbDgzVQ
- ZFCevLh+f1wk56o9lJ8bw2Y/4oukLneq8CC4Ah7d8SnNruhqUzacldtNCsgUuHzKlymU
- Sk57AlFh8W4z5oDx//zGoOKaKXSrv+jL+7uxpMuU0lWxXOxx/MqaRjNtwJ7X7572owgE
- qyy4jAjgJWWalWjiAmXZ47wHFTwT5sR/C0QJpB6EVzzSFUxv3aoplLVEGB0Ps2L3aT/b
- 6Rzg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEqIBT6UBoVQx2ip6DQ5qgjMo7FDCAzm3gDLu56UeXukeE0FcoGgHb6nTYPjXrUrqSvSchyu2lYGkU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGZpyJO9t+gECkEq8RgBAPkw9Mn6R9sshbMM5I33KJ6k0ofXNuS
- jH1G4lZ0qrxEG/WdUoaSkauysI+9i87mVZQ0BtJMrwkm4Ruyi3etPghV
-X-Gm-Gg: AZFdTZfbTKw2bimS3/eFPEClegtmz3GpVU7/nHFn6p6z4OLSHCqyUnyHH1+oHxzhqpG
- UUeI48r2I13iXLen8xtfWlPSvL4hEtYKdKmFpCuu+CCi2++S3KFEn0NLSzV33h8RF1DoIJeixak
- 8s6Ultt+bL0lk32TBE8caGgZvLuGduLMW9IFWo9SAhSXXG9Fy80WeSxLhYsqVF6rVYCd60LcgxW
- ewm5yPy338D+dcFmZ3+SPZMezwZJ8vzZahbthZgkVYZKCk3ddEblGqidgkL3urYz+cnKS4PrD0h
- NZXtiEpYQDjSX/vsy/HloLNLTeERorNRz8/E8J8Ufg/9xIuDDEmc6RXlzOKoBVbt7c4obC6PF6D
- qgDkynjOL0I0vfvdV/bS8745vMGE9BnxzlMwe18g14LS0FY6HuHr6BN5rvORa9+5RQTUSkkCt+g
- FJJqMS+i5Kom/o6JlNKs9cxBz+gg1wHKVA1+1XbDO/Djloz2nvBDX0dn7nQ2uyDIBykROOUc9HP
- jvoTqKnYVZQJ5h2NQSJSVFWI3sgLRl8d00XdQs2pjhpf8selTstDgxiv4fXlr+reaF4jtdpLsup
- aEUC8KYflnvS8Ne4eVziMMNrvJwG/SJDxMvi+EembWU0p4YeZGdPBZ1V
-X-Received: by 2002:a05:7300:7312:b0:385:fa10:ee3d with SMTP id
- 5a478bee46e88-38b182e1c5fmr41968985eec.19.1798749125327; 
- Thu, 31 Dec 2026 12:32:05 -0800 (PST)
-Received: from dell ([82.117.226.23]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d372e570esm60555160eec.21.2026.12.31.12.32.01
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 12:32:04 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: clear runqueue_node after G2D wait timeout
-Date: Fri,  1 Jan 2027 04:31:58 +0800
-Message-ID: <20261231203158.3229135-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A3A6D10E825;
+	Thu, 31 Dec 2026 20:39:34 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30C6E10E825
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 20:39:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id DF3654109D;
+ Thu, 31 Dec 2026 20:39:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF80C1F000CA;
+ Thu, 31 Dec 2026 20:39:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798749567;
+ bh=v4tSFagMZU53LIRsqnT2p9hzmk2YuTdSk14BP8ylrQ0=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Dyq6QGxfp7oUJjj/Tc8TlN/1U1cWrEOHylrlL7wLncqv67yUUFdAdLi3l8XPNLfNL
+ xDV7sedPWDY0sVaLxVjgPoggiEGnc8f4T9RUmK2+POBAuCXHhYg+/Sx6wV2UQDLr91
+ mzKKCLa8LEItRyP89BStBEBogKcVY9941tRVjHZolR+hX0hD1zkT2UegXs/pe5TMSa
+ QOXWLsUdNyUAT3cvT8Aq5ZkNJOuytLewASlXcFzHGNRaAdAatKPY9D+XCpTFmM6Bn+
+ iuuMkOBjYgzD1tDRWQ6IWdj2fbK04SevEMS97c+s7vXsC9pcYMi3Mguu79Y/qmlxHE
+ U8rHo/dlhjQRw==
+Message-ID: <sashiko-outbox-294247@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/sched: stop workqueues after cancelling timeout work
+To: "Yuansheng Yang" <0xbeac@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261231202943.3226501-1-0xbeac@gmail.com>
+References: <20261231202943.3226501-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 20:39:27 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,41 +49,79 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When g2d_wait_finish() times out it resets the engine, completes the
-runqueue node and, for async jobs, frees it with g2d_free_runqueue_node().
-g2d->runqueue_node still points to the freed node, so a later
-g2d_runqueue_worker() completes and frees it again.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/sched: drm_sched_fini() allows workers to re-arm work_tdr
+  after cancel
+--
 
-Clear g2d->runqueue_node before completing/freeing the timed-out node.
+commit 319015cfe85a64904578da1d0df7a2fed4663ba0
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-Fixes: 134a0fe98471 ("drm/exynos: g2d: wait for engine to finish")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 1 +
- 1 file changed, 1 insertion(+)
+drm/sched: stop workqueues after cancelling timeout work
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a4..5dde591 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1004,6 +1004,7 @@ static void g2d_wait_finish(struct g2d_data *g2d, struct drm_file *file)
- 
- 	dev_err(dev, "wait timed out, resetting engine...\n");
- 	g2d_hw_reset(g2d);
-+	g2d->runqueue_node = NULL;
- 
- 	/*
- 	 * After the hardware reset of the engine we are going to loose
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.53.0
+This commit adds a second call to drm_sched_wqueue_stop() in
+drm_sched_fini() after cancel_delayed_work_sync(&sched->work_tdr) to stop
+work_run_job and work_free_job if a running timeout handler re-queued them.
 
+> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/sch=
+eduler/sched_main.c
+> index 1ebda48059c13..0046e889150a1 100644
+> --- a/drivers/gpu/drm/scheduler/sched_main.c
+> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> @@ -1220,6 +1220,7 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+> =20
+>  	/* Confirm no work left behind accessing device structures */
+>  	cancel_delayed_work_sync(&sched->work_tdr);
+> +	drm_sched_wqueue_stop(sched);
+> =20
+>  	/* Avoid memory leaks if supported by the driver. */
+>  	if (sched->ops->cancel_job)
+
+[Severity: High]
+Can work_free_job or work_run_job re-arm sched->work_tdr after
+cancel_delayed_work_sync() returns?
+
+cancel_delayed_work_sync() re-enables work_tdr when it returns.  When a
+running timeout handler calls drm_sched_start(), work_free_job and
+work_run_job are already queued on submit_wq before work_tdr finishes, so
+they can execute before the second drm_sched_wqueue_stop() cancels them:
+
+CPU0                        CPU1
+drm_sched_fini()
+                            drm_sched_job_timedout()
+  cancel_delayed_work_sync()
+                              drm_sched_start()
+                                drm_sched_wqueue_start()
+  /* work_tdr re-enabled */
+                            drm_sched_free_job_work()
+                              drm_sched_get_finished_job()
+                                drm_sched_start_timeout()
+                                  mod_delayed_work(..., &sched->work_tdr, .=
+..)
+  drm_sched_wqueue_stop()
+  ...
+  /* driver frees sched */
+                            drm_sched_job_timedout()  <-- use-after-free
+
+Since drm_sched_wqueue_stop() does not cancel work_tdr again, the timer
+stays armed across drm_sched_cancel_remaining_jobs() (which walks
+pending_list unlocked) and after sched is freed, causing use-after-free
+and timer-wheel corruption.
+
+Permanently disabling work_run_job, work_free_job, and work_tdr with
+disable_work_sync() and disable_delayed_work_sync() would prevent the
+workers and timeout handler from re-arming each other during teardown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231202943.3226=
+501-1-0xbeac@gmail.com?part=3D1
