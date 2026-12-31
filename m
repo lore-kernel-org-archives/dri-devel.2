@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D706606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3195606A683
 	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tcjpr8uO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E74D510E8FB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ECC3810E911;
 	Thu, 31 Dec 2026 01:16:23 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FCE710E8D9
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6A0710E3C9
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 01:15:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1798679723;
- bh=buiYtF6ynypUKbyBmuiJVa4XhYMOprGEjCZ1bXnmLnM=;
+ s=mail; t=1798679716;
+ bh=7QyTgTQZxUCG63V1L/9xziPDQzMLpxj89I+eCcpCmxY=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=l8JbeE7Mz1CH4rvD2QgZKm8NN4Brgn3+mzS5MaSgsaaEE7MSwhejy11sO5+BYscDI
- x0YDjxJ0orOx5lkg0/f7U2f8mkN1z79WTwzdA073nQzhSGoMa2OrZpZ/0BknvwEgTl
- rh/i7vf/S+Pldjdnuem3HFlCv6qZIMPU7F1vQpEFCsjHFTPkH3/U0eqWNTyyPTIC3B
- x5z0Oid0RpGQCcch8wTJpEJSQ/+1t+C51zUyN2gmZ2E3hLnd9Hd3HMPBy58Q1Qx9bU
- Q6kAhMCFZ7Mj8aUNeq2HpA5B60aeYXNegfSWzCUYWE29TAHfBBLblJ9j38QF75tq43
- DInFGi5kH9qtA==
+ b=Tcjpr8uOvS/CQdQy45EA5IXKUsCegPp1nodTZkSMtqCdTxN+WcLfHJ/+kKfMKdma5
+ /CnSAthNxwM4DspcFaWkuhSlxxgvu1ga/tsn/2vH/gmb8J46qcpM5RW0bHtPLDWW2A
+ xZX5qfqfahB4Do1d/YR9OPbbd9vHwYcMz0MXXLzYwpk5Bl3FJ8U55iQ0PDW5vrxBMq
+ Lj3+GyNGUiBJiPIeoY4Jot1kgKuV/5PFkTzHcj46wh2Nrzb28MliURhZeZMvJJX4Xx
+ OGh4lqvRzcSqa+rdn2dSsuhJfGuZV001jeQQG2oNUUcfzy3z0Q3rvnDs4eXoPWyqj8
+ DDGGOIbm2ohyA==
 Received: from localhost (unknown [100.64.0.241])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
  (Authenticated sender: cristicc)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C17917E0FE4;
- Thu, 31 Dec 2026 02:15:23 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 31D4817E0EE1;
+ Thu, 31 Dec 2026 02:15:16 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:22 +0200
-Subject: [PATCH 11/11] drm/tests: bridge: Check allm_mode property exposure
- on HDMI bridges
+Date: Thu, 31 Dec 2026 03:14:13 +0200
+Subject: [PATCH 02/11] drm/edid: Add helper to build HF-VSIF from display mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-11-e7318ba37732@collabora.com>
+Message-Id: <20261231-hdmi21-allm-v1-2-e7318ba37732@collabora.com>
 References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -71,141 +70,95 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Verify that HDMI bridge connectors expose the "allm_mode" property,
-defaulting to "Auto", only when the bridge supports HDMI 2.0 or later.
+Add drm_hdmi_forum_vendor_infoframe_from_display_mode(), the HF-VSIF
+counterpart of drm_hdmi_vendor_infoframe_from_display_mode().
 
-To allow that, add drm_test_bridge_hdmi_init_ver(), a variant of
-drm_test_bridge_hdmi_init() taking the supported HDMI version, along
-with a set of bridge funcs providing the scrambler callbacks required by
-HDMI 2.0 bridges.
+The helper only populates the 3D structure fields derived from the
+display mode.  The other HF-VSIF fields (e.g. ALLM, CCBPC) depend on
+connector state and are left to be filled in by the caller.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_bridge_test.c | 79 ++++++++++++++++++++++++++++++++-
- 1 file changed, 77 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/drm_edid.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+ include/drm/drm_edid.h     |  5 +++++
+ 2 files changed, 47 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index 92f8be8c65dc..e095c756b146 100644
---- a/drivers/gpu/drm/tests/drm_bridge_test.c
-+++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -152,6 +152,24 @@ static const struct drm_bridge_funcs drm_test_bridge_bus_fmts_funcs = {
- 	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
- };
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index cb1e9e522d28..a3511e7b5214 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -7823,6 +7823,48 @@ drm_hdmi_vendor_infoframe_from_display_mode(struct hdmi_vendor_infoframe *frame,
+ }
+ EXPORT_SYMBOL(drm_hdmi_vendor_infoframe_from_display_mode);
  
-+static int dummy_scrambler(struct drm_bridge *bridge)
++/**
++ * drm_hdmi_forum_vendor_infoframe_from_display_mode() - fill an HDMI Forum
++ * vendor infoframe with data from a DRM display mode
++ * @frame: HDMI Forum Vendor InfoFrame
++ * @connector: the connector
++ * @mode: DRM display mode
++ *
++ * Initializes @frame and populates the mode-derived fields, namely the
++ * extended 3D structure / 3D_Valid fields, from @mode.
++ *
++ * The HF-VSIF is used to signal HDMI 2.x features such as Auto Low-Latency
++ * Mode (ALLM) and the colour content bit depth (CCBPC). Only the 3D-related
++ * fields are derived from the display mode here; the remaining feature-specific
++ * fields are expected to be filled in by the caller based on connector state.
++ *
++ * The caller is responsible for making sure the sink supports the HF-VSIF, i.e.
++ * it advertises an HDMI Forum Sink Capability Data Structure (HF-SCDS).
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int
++drm_hdmi_forum_vendor_infoframe_from_display_mode(struct hdmi_forum_vendor_infoframe *frame,
++						  const struct drm_connector *connector,
++						  const struct drm_display_mode *mode)
 +{
++	int err;
++
++	if (!frame || !connector || !mode ||
++	    !connector->display_info.has_hdmi_infoframe)
++		return -EINVAL;
++
++	err = hdmi_forum_vendor_infoframe_init(frame);
++	if (err < 0)
++		return err;
++
++	frame->s3d_f_struct = s3d_structure_from_display_mode(mode);
++	frame->s3d_valid = (frame->s3d_f_struct != HDMI_3D_STRUCTURE_INVALID);
++
 +	return 0;
 +}
++EXPORT_SYMBOL(drm_hdmi_forum_vendor_infoframe_from_display_mode);
 +
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_2_0_funcs = {
-+	.atomic_get_output_bus_fmts	= drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
-+	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
-+	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
-+	.atomic_create_state		= drm_atomic_helper_bridge_create_state,
-+	.hdmi_write_avi_infoframe	= dummy_write_infoframe,
-+	.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,
-+	.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,
-+	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
-+	.hdmi_scrambler_enable		= dummy_scrambler,
-+	.hdmi_scrambler_disable		= dummy_scrambler,
-+};
-+
- /**
-  * struct fmt_tuple - a tuple of input/output MEDIA_BUS_FMT_*
-  */
-@@ -578,8 +596,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- }
- 
- static struct drm_bridge_init_priv *
--drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
--			  unsigned int supported_formats, int max_bpc)
-+drm_test_bridge_hdmi_init_ver(struct kunit *test,
-+			      const struct drm_bridge_funcs *funcs,
-+			      unsigned int supported_formats, int max_bpc,
-+			      enum hdmi_version supported_hdmi_ver)
+ static void drm_parse_tiled_block(struct drm_connector *connector,
+ 				  const struct displayid_block *block)
  {
- 	struct drm_bridge_init_priv *priv;
- 	struct drm_encoder *enc;
-@@ -629,6 +649,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
+index a2617aa34edf..677f993e4f06 100644
+--- a/include/drm/drm_edid.h
++++ b/include/drm/drm_edid.h
+@@ -32,6 +32,7 @@ struct drm_display_mode;
+ struct drm_edid;
+ struct drm_printer;
+ struct hdmi_avi_infoframe;
++struct hdmi_forum_vendor_infoframe;
+ struct hdmi_vendor_infoframe;
+ struct i2c_adapter;
  
- 	bridge = &priv->test_bridge->bridge;
- 	bridge->type = DRM_MODE_CONNECTOR_HDMIA;
-+	bridge->supported_hdmi_ver = supported_hdmi_ver;
- 	bridge->supported_formats = supported_formats;
- 	bridge->max_bpc = max_bpc;
- 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
-@@ -656,6 +677,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	return priv;
- }
+@@ -369,6 +370,10 @@ int
+ drm_hdmi_vendor_infoframe_from_display_mode(struct hdmi_vendor_infoframe *frame,
+ 					    const struct drm_connector *connector,
+ 					    const struct drm_display_mode *mode);
++int
++drm_hdmi_forum_vendor_infoframe_from_display_mode(struct hdmi_forum_vendor_infoframe *frame,
++						  const struct drm_connector *connector,
++						  const struct drm_display_mode *mode);
  
-+static struct drm_bridge_init_priv *
-+drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			  unsigned int supported_formats, int max_bpc)
-+{
-+	return drm_test_bridge_hdmi_init_ver(test, funcs, supported_formats,
-+					     max_bpc, HDMI_VERSION_UNKNOWN);
-+}
-+
- /*
-  * Test that drm_bridge_get_current_state() returns the last committed
-  * state for an atomic bridge.
-@@ -903,10 +932,56 @@ static void drm_test_drm_bridge_helper_hdmi_output_bus_fmts(struct kunit *test)
- 	kfree(out_bus_fmts);
- }
- 
-+/*
-+ * Test that an HDMI 2.0 bridge connector, initialised through
-+ * drmm_connector_hdmi_init(), exposes the "allm_mode" property, defaulting
-+ * to "Auto".
-+ */
-+static void drm_test_drm_bridge_helper_hdmi_allm_property(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_property *prop;
-+	u64 val;
-+	int ret;
-+
-+	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_hdmi_2_0_funcs,
-+					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					     HDMI_VERSION_2_0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	prop = priv->connector->allm_mode_property;
-+	KUNIT_ASSERT_NOT_NULL(test, prop);
-+
-+	ret = drm_object_property_get_default_value(&priv->connector->base,
-+						    prop, &val);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, val, DRM_ALLM_MODE_AUTO);
-+	KUNIT_EXPECT_EQ(test, priv->connector->state->allm_mode,
-+			DRM_ALLM_MODE_AUTO);
-+}
-+
-+/*
-+ * Test that an HDMI 1.4 bridge connector doesn't expose the "allm_mode"
-+ * property.
-+ */
-+static void drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_bus_fmts_funcs,
-+					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					     HDMI_VERSION_1_4);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	KUNIT_EXPECT_NULL(test, priv->connector->allm_mode_property);
-+}
-+
- static struct kunit_case drm_bridge_helper_reset_crtc_tests[] = {
- 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic),
- 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic_disabled),
- 	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_output_bus_fmts),
-+	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_allm_property),
-+	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property),
- 	{ }
- };
- 
+ void
+ drm_hdmi_avi_infoframe_quant_range(struct hdmi_avi_infoframe *frame,
 
 -- 
 2.56.0
