@@ -2,45 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67E8606A31F
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 15:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B02B606A683
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 16:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkFY5RY/
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yMdljwnJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0EB0810E508;
-	Thu, 31 Dec 2026 15:53:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1109310E419
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 15:53:05 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0894060A70;
- Thu, 31 Dec 2026 15:53:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6E61F000CA;
- Thu, 31 Dec 2026 15:53:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798732383;
- bh=h52dkqlo+7CKSibbSkICK9nUiE2jioyJYq+nLg4na1I=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=QkFY5RY/e9l3L/PWtDL3ZNSWJz97kRX4WNQbe5ctczDNn8tnlh6G7vyTjyMXiqogt
- wm4ugh+giRyu27n+T8xmynogE9tAJG4811H7htU2G1hn3P9E0bHSVrwyoxfyvtEJLI
- h0fA1uBYRv9g+NmtmGKZWehNiEuU8h0sGMbfpBEWdPPT+skgREEVrfd4hRPOpVSCh9
- 1JOrWyZwLXl5NPhx/XXLmXGttpRVOCTPgovaHAIxFuP1CSJS/544NdSbuNQYtUnME+
- uX1CB3PbKMtVK9i7xbA6FbiaYj55chou7ITbKXeqSf20EPV7y+aGDQ8dzoaCyrhOtG
- 6eZvlnRsB6wRw==
-Date: Thu, 31 Dec 2026 09:53:01 -0600
-From: Rob Herring <robh@kernel.org>
-To: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-Cc: tomeu@tomeuvizoso.net, ogabbay@kernel.org, Frank.Li@nxp.com,
- tzimmermann@suse.de, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] accel: ethosu: Read the NPU ID before configuring AXI
-Message-ID: <20261231155301.GA410846-robh@kernel.org>
-References: <20261231065259.266496-1-congthanh.ml.2509@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4A4210E0FF;
+	Thu, 31 Dec 2026 16:25:46 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A56710E0FF
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:25:41 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 860614E4039A;
+ Thu, 31 Dec 2026 16:25:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 51A33608A6;
+ Thu, 31 Dec 2026 16:25:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id B3F6811550051; Thu, 31 Dec 2026 17:25:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1798734332; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=pC++ORFBpYgE8LFCl13oJ+Tw44wIZtbyPAPWcTKErfY=;
+ b=yMdljwnJrtq1vOwKPcsSpYMc9wO0tAq5YUtgiaki4Nrt15uvYHhQkfMXswDMUC2lwVezZa
+ Wc6Mu9lX0WiZW1hHfOLip4gC5rWPgD8XZ0QiKZrWMBrvvdF3fVlpu5H7DaxZFNgGx4sfZd
+ 40/kNi6RNz08Kk0vtrR83h/xU0vgAIaGF4IzxwIdicNtFmIXLdCtaHMIpo0HBtK4YN3iM8
+ oHvqpYjD/o2zM9i/GjBL85Cj+5b2fu05fydVAAWRAen233vc/ytm2ZXj/A3j/vPsAD+6i0
+ iEDSrf5XUm7ozAsWNlWkRUn1xWsMRJs1uTkYw+WUqiULS2RbhsPP2mokyj1A9g==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231065259.266496-1-congthanh.ml.2509@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/4] drm/bridge: Add THine THC63LVD827 LVDS encoder
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Francesco Dolcini <francesco.dolcini@toradex.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-bsp@toradex.com
+In-Reply-To: <20261223164437.382072-3-francesco@dolcini.it>
+References: <20261223164437.382072-1-francesco@dolcini.it>
+ <20261223164437.382072-3-francesco@dolcini.it>
+Date: Thu, 31 Dec 2026 17:25:20 +0100
+Message-Id: <179873432090.741037.4316501106842749011.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,41 +71,29 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 31, 2026 at 01:52:58PM +0700, Nguyen Cong Thanh wrote:
-> ethosu_reset() uses the NPU ID to tell a U65 from a U85. On probe,
-> ethosu_init() can read the ID only after ethosu_device_resume() has
-> enabled the clocks, and that call already runs ethosu_reset(). A U65 is
-> then set up as a U85: AXILIMIT0 and AXILIMIT2 get the values meant for
-> MEM_ATTR0 and MEM_ATTR2.
-> 
-> They stay wrong until the next reset, normally the first runtime resume.
-> On i.MX93, inferences that read their weights from SRAM hung at the first
-> convolution when submitted before that:
-> 
->   NPU sched timed out: NPU running, cmdstream offset 0x14c: 0x2
-> 
-> By default, jobs can hit this before the first runtime suspend. The
-> driver sets a 50 ms autosuspend delay. With power/control set to "on"
-> before probe, the settings stay wrong until something else resets the
-> NPU.
-> 
-> Set npu_info.id and npu_info.config in ethosu_reset(), before the ID is
-> used there, instead of in ethosu_init(). ethosu_reset() also runs on
-> every resume, so read the two registers only if npu_info is not filled in
-> yet.
-> 
-> Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+> Add THC63LVD827 DPI to LVDS bridge driver. The driver supports
+> configuring the LVDS data mapping. As of now only single link LVDS is
+> supported, dual link support can be added if/when needed.
+>
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Applied, thanks.
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Rob
+However this v3 does not apply to drm-misc-next. Can you please send a v4
+updated to apply?
+
+Thanks,
+Luca
+
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
