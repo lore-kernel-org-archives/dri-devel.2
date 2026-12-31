@@ -2,89 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67794606A696
-	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 22:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D161C606A31F
+	for <dri-devel@archiver.kernel.org>; Thu, 31 Dec 2026 22:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LptDMHiy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfeUJLgw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8007210E1A0;
-	Thu, 31 Dec 2026 22:47:11 +0000 (UTC)
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com
- [209.85.160.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2812810E1A0
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 22:47:05 +0000 (UTC)
-Received: by mail-qt1-f176.google.com with SMTP id
- d75a77b69052e-56078cd1033so126681781cf.3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 14:47:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798757224; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46CB410E897;
+	Thu, 31 Dec 2026 22:52:20 +0000 (UTC)
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com
+ [209.85.222.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5931310E897
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 22:52:14 +0000 (UTC)
+Received: by mail-qk1-f174.google.com with SMTP id
+ af79cd13be357-9545d18b1bdso930256085a.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 14:52:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798757533; cv=none;
  d=google.com; s=arc-20260327;
- b=SQ5c8+eG71nG8gx0tSnCL4WDzdMZvvBFJsMHgiWZwhdxV72xqn+0vouWi0nYMni7ug
- z9m2ojkS9V9tqNSnA0BujpZHUvvyhp+sWdqL+e0D/cPd1I7CejK/A//U6Efksk+T/0xf
- /2wkRmIzIrHbA/G51t/CyqArEJJL7IT1i/DSBpY3gC1hhB45QuHkNdBxFArMD2M/mWAm
- oPgpGzxu7di9SIhyTxzDPODBHhup4lLHSOf/PqMMMuF2yIoACmKg2+WhLX64BpMcwVLy
- he65fPknX4y5GKXRDwFGG0o4xnRuEyDgkirS92f7svYJBCpRqqbiaCxLr35CwOGfARrm
- cKiA==
+ b=SA2O7m2dHJuNlh7fjaO+8O+TWGbbifY9kcSs1z6ocF6abS4NVMV2qqMNIG2p9iYSWQ
+ yY6IvGlbr4CuMUdFI3k3ZdruBYJDlHLsL5KFLG5kO01ofzk3NL9BWevwHY4sSFqjqXkr
+ Jk687bsyybloQ8A9YIwiIH54bbnQIqvnUVbREtdduiO0jmw6DYiQzpzENA2E6Fwwt51g
+ AkmmiKM8k4ANj/LjEqHlrRCQ0uTtcVgDJywmk39lLa78mhH2ikEbxMN1RTMjbRTSs43Z
+ 0QfLlZwgYQ8b2tFjnZBh56hKc9U8CASs49zydCie/cLZch7WHTrD3s8lMONdHGj+vma4
+ WrxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :mime-version:dkim-signature;
- bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
  fh=HQwGS/tgfrjuEQ8NZOhWLiLZo088fJVbEezIgNGsHOo=;
- b=gEdduJoMqf/dEwabWR1w8qEYIHi1QDlsV6p6D+PExSiAufAGWdwyjGEuZx89xSwAlB
- lwua++7vN0CzLxz3gGCVgFSnT4yM4Gl6mFJbCXI/UUwgHjg3y8ljylOY618dn9o1wOQk
- 2TH4RliljoZJrs+PtINesoOCjcA9V+njwU22ezlkECSOxV2I02gs0BHEh9koJC/Z+m7b
- wtO8omkhZAFUqHiW5kFy8XoJGGq3VgCTbGiDBFadMIAxFyVuCLZtKjF09UwSAcgfoQnX
- mH1fe/xnXMeof71HmgDG6bw8qwA3uV7End3v9q9FbLW7tD9ByxwMosbqmI0N+tlYOJCg
- 7MQw==; darn=lists.freedesktop.org
+ b=hGN++0zFomhjsxKO1Ll5A7Ox4l2M4IqjxU4+SqoHxtzpBkPvy9xZENmrNj6nSsqJja
+ KN+5DTOrPnQgpef6fReg8Yki65OiXORG0xPfCySVGTTEhpH1tc7r/OnZYCIrRzHrtsux
+ 4doXPp6dJw/I0Du73SiHuQm9Sgja9T/uf9GICoGkAqhiglxhCgXjZXnMngLS06zBa/8f
+ UOIGl2lTjiM/CtKXG/VAkagPezUU70o8aWcRSGJfOJ/TQ6kpsZ63pxUNnXKzp7vnKtsZ
+ 3hI8ySVxv++r+qesw54G32aS9G3kw8AxGqf1qt2nRd/EcutBn95DL1cnta+sKp8RERUn
+ +0pw==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798757224; x=1799362024; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
- b=LptDMHiyNwTDiRJjWL/cceefOrQcSt9O+kzvwJlD2OXPh9vjOQIRFKuFx+zTtjLYJS
- F1eaGAu0ch34rxqZb3/Q/ThpDTmjomhrW5PQDiCAMa+m3oOiuevL4Yjan5u5fGgcS75x
- YZzqFXvJezEVJ05GPMGBp4ejSkFuLP7zPJJCBDQinu7wQGimOpvsNqu2Ud8uZfMxeECW
- CevFnUu9jFZQkbTijLWLpgmfsWmXgfE9lcP8IIPbSLrs2HVrGF0ePWZ+7ATu17OBdiMK
- A5GB4Kw5MWwoCH8Bh69DoNZYZZPAOfykI5Eyy5/4G6ZY0wAt35ZQe1nnHxRFrotkX7+V
- YRng==
+ d=gmail.com; s=20260707; t=1798757533; x=1799362333; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
+ b=dfeUJLgw8/q2xTNJ3Sh44EcNOn5mVM++A1G8Ci7PEStuGRtrWNVBOha6IPHxGOL5aZ
+ JnA9PVHt3vCiMHXM5I33f8rr2yz0yIJVTJdoTXDcaeXYH+eqQmm9IvwqRa7UO4kR/U7P
+ FYsQLk/cIDvyWyX9p/VV3h53GOrLg7pLC8paPF9PhkKk6f4m2f/DQ/KHhZHY+Oha/Q4v
+ DimAW2CUhSXZ9C3YZQsf5vd/2xohR7PDFmZymu6lbEW6Y2Gq9aEfWcnx9CizPW68vWZz
+ 9+bRsO4qP/t0lt7uIYvecprRoVxmunUQsIaVHX36tjOliwOMZTJJKa4u2lV70Cmv7pHc
+ 8o/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798757224; x=1799362024;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
- b=rhBZdFtALXAbOc35I53LC91lRSOztODUQ2v2TRuRaTKPp23NwhzBVwwnphjWLppqOz
- mpJ3otUEZ6dxVxa7l8c3mAd33lrWlIIJuoCqAARNXKlwsvFfH2OmDOA7/GAZn9rPG8Ga
- s8rsfWTH245/bgjPUojkG2Q7qq0G2LnnJKEwvMdkNq5HtHqBNcHOXOpPqz7XjYmWBnXy
- MzNHpMZ9Y0nx8s4V7n01OdKtH0TncZUkz/01j/p5cvuklzUd/HGYMuaiUk3B1h6tRWPQ
- N8Y41Z7397Hgp76caVCLP0Cq9Pu/1+CPtY70lwE/DPs7KnTjgB9xovZ9HTln2pLNnu2L
- uJHw==
-X-Gm-Message-State: AB4q+uEfl1O3yGVlleVWfLFKJf43awLQd7EooDRMv7B/+0r4omPAHGFv
- U8PHs9xtBPtSappTeO73wjz80yx58fwYHKn4EI1RNTi6Wcprm1Rp5S2NOrcDaLe/c2el5LCqDOp
- /a5DTR1WZen3wTcL0d4v+hVf5CfpIMW8=
-X-Gm-Gg: AZFdTZcfU9/uFA92fl7Hsp1pI070T8jeES3kkRTJ7veM4gUDKYM/7cIFlt4av2ZwGEX
- 14UcEij0SAO0bobd8QlijtWWjKnm6OoWvZQRf7KnYzphq9EXDTHacJoCDHuC0y6x2IJ2QwX4V9A
- m4SqpVtkzu2sFTOVfO48BP7X2I244fGurOrrDe4knJlc0H+txQvM4WNwJjMpBsBysVGB28OqdsM
- QXzXms/oSM3IRsT2qkcg97owGwfw9Mhd/gntEnQB/qTAniVOGgmtwovVM4M46quzSDioYQPZbK4
- /TMzAfsuoK8CRWEDjZwa37ggsT2Uf6A2CU3gbNVun7l5ht1MD/WhmI0W6JIT8QQUoFp+RnY4x9A
- p4I/o/iBET6MYGax9Q65CIUFHwdG7jdu5RVgF0a46wDI5VAch3YHwfh47g2FzH1E6nlj8WyriXn
- yuQ9b/Hldc+adZSKv+uiwvZIU7okPko32SigPRNglC2qU=
-X-Received: by 2002:a05:622a:560d:b0:533:983b:e53f with SMTP id
- d75a77b69052e-5608f49b108mr433416801cf.59.1798757223860; Thu, 31 Dec 2026
- 14:47:03 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798757533; x=1799362333;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
+ b=RK0SInDS2+gdOKnesZ6OkK9ZN791p0wFfxMNSFyDBCPnvDCUMsRm1kha58u5sidVj5
+ uVy8a2RdDvFPAU/4VMGNykub8Sr9JRkPYRi9RzF6bzy/KrTJ8xE/J4Z1NDaajYWr3ZyB
+ euMSwr2IitYoqbnEzU+bWcensQGQac3U58YLuIQz6gc7bufKSK+6UtACrv91I1/ZLenV
+ 5RtUnogdkj8jEc8ZwxZFwYlkEF5iFdbhp+XUvcCzTPISMxIhZH3nJDJKcNHX9vKcrAlj
+ dNKPuZsE/ba4ink+uUZjPV8CUhAaF113a+hnURCNXmVW3gco4a3dtaRd+ECVGlQ3rHhN
+ jHmQ==
+X-Gm-Message-State: AB4q+uHZPhBgO9N0/82fuo59D+SR3SK+GHNIaOXCz/4htQnBHFR5oAoD
+ OImEL5Tjx53+BrjiO60GHO6Xuw9Xi0CYQj88EGesFWrS4l2wgyuarK+NyolKley1lzF4iCA3Jq7
+ drlHB7ldkIo/j1OtqI8UO6Bk4G7zU5Xs6zIEuU28=
+X-Gm-Gg: AZFdTZcwdUzt9iqDkahR7A7yBNQCrMPyjQhk/jT5YazQSfsHl0VweGS5M1KE8ByBink
+ 7VmuIayxJht9nWLYn3/vgx/7wp5x7FqBfd59DtevBH2R+Zuu9toRw0bHlRdtOoyHgEstf2PzJEa
+ J6fW9UT1A7KT07sWTa29dhe1F0J4Dl3ZG+U95EQ4w1w9JJBEcgORX8H40XGX3ZgZc1XyPhxjrD7
+ w4epXWahqHuoDCo9LafCyLzFyix10W5GBvd8DyPgO4Q0iGGZecE8nECfnEKPO/0zu0yLtVncM76
+ CdjTZ22gJR8CnWUsSFYURMrKVRKr5YzHSu8I4m/1jRFG/+9NTz2vo9ZiSQ1NwWeWGAFL6mbkpL4
+ PbPLx4doA25E5q9xPc6La7phfFblP//PUknVR1TjNeNKrToQerSADUraSZKXMWY45+oWVn5Lspu
+ ThWOzh05aOHHjZDP4X/B5MKW3Yb7XkTE6Ov+Yz1nkRKb4=
+X-Received: by 2002:a05:620a:2892:b0:96f:60c1:b10f with SMTP id
+ af79cd13be357-96f60c1b22emr331112885a.83.1798757533147; Thu, 31 Dec 2026
+ 14:52:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Dave Airlie <airlied@gmail.com>
-Date: Fri, 1 Jan 2027 08:46:50 +1000
-X-Gm-Features: Aa3M54oSaODc9p0VFJn6nQWdrtDd_vc8v9JpaNFSnHjzEHhgP96GZ9mVdls4NI8
-Message-ID: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
-Subject: [git pull] drm next fixes for 7.5-rc1
+Date: Fri, 1 Jan 2027 08:51:59 +1000
+X-Gm-Features: Aa3M54oylYZo8Ck1RyiBPsqLHF3vhDq5Vr1v96Nx4GQ9U4yq9wrszW6gu2wHVp8
+Message-ID: <CAPM=9tw16ka9eCQxqXx7_8ZFZJudd3DcBV18WHi=U91c6ka_Wg@mail.gmail.com>
+Subject: [git pull] drm fixes for 7.5-rc1
 To: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>
 Cc: dri-devel <dri-devel@lists.freedesktop.org>,
  LKML <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,203 +104,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Linus,
 
-Happy New Year for down under, might not have caught you yet. This is
-the I've no idea what day it is pull request for whatever was sitting
-in the queue.
+These are fixes from the -fixes timeline, a couple of core fixes and a
+couple of driver ones.
 
-It's mostly xe/i915 with a couple of patches to finally enable GV11B
-tegra support on nouveau.
-
-I've got a follow up fixes pull from the other timeline, will send it after=
-.
-
+Thanks,
 Dave.
 
-drm-next-2027-01-01:
-drm next fixes for 7.5-rc1
+drm-fixes-2027-01-01-1:
+drm fixes for 7.5-rc1
 
-xe:
-- dma-buf, prefetch and BO migration fixes
-- vm bind/unbind and user fence fixes
-- GuC PC frequency bounds fixes
-- vm/bo teardown ordering fixes
-- VF bo sleep evict fix
-- SVM get pages retry limit fix
-- parallel WQ snapshot fix
-- fix resume racing a pending suspend
+core:
+- sched: Preserve entity->rq when no schedulers are ready
+- vblank: Fix vblank count jumps
 
-i915:
-- Sanity check GuC-reported hwconfig table size
-- Don't WARN for a missing DPLL0 override bit on SKL/derivatives
-- Validate the CPD entry offset before manifest read for huc
-- Validate the CPD entry offset before manifest read for gsc
-- Fix OOB access of reset_engine_count for compute class
-- Bump surface alignment to 32k on MTL for async flips
-- Fix error handling onion in intel_framebuffer_init()
-- Fix VSC DSP when PSR/PR is enabled
-- Avoid out of bounds access in pmdemand port clock readout
-- Fix HDR or eDP panels which use Intel AUX HDR
+amdxdna:
+- Fix several use-after-free problems
 
-nouveau:
-- add fuse clock enable fix for tegra
-- final tegra GV11B devicetree enable
-The following changes since commit d38fec6627e2e412506457d1c17f38a68e9bce38=
-:
+vkms:
+- Do not lock up with multi-CRTC commits
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-  Merge tag 'drm-xe-next-fixes-2026-12-17' of
-https://gitlab.freedesktop.org/drm/xe/kernel into drm-next (2026-12-21
-07:14:39 +1000)
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
 are available in the Git repository at:
 
-  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-next-2027-01-01
+  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2027-01-01-1
 
-for you to fetch changes up to 3cdc1429d35b9986c28708010e7d5f432b37286f:
+for you to fetch changes up to 37f23d0c103e4c7baf8f1667e5e66150bbad4e5f:
 
-  Merge tag 'drm-intel-next-fixes-2026-12-31' of
-https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
-(2027-01-01 08:21:14 +1000)
-
-----------------------------------------------------------------
-drm next fixes for 7.5-rc1
-
-xe:
-- dma-buf, prefetch and BO migration fixes
-- vm bind/unbind and user fence fixes
-- GuC PC frequency bounds fixes
-- vm/bo teardown ordering fixes
-- VF bo sleep evict fix
-- SVM get pages retry limit fix
-- parallel WQ snapshot fix
-- fix resume racing a pending suspend
-
-i915:
-- Sanity check GuC-reported hwconfig table size
-- Don't WARN for a missing DPLL0 override bit on SKL/derivatives
-- Validate the CPD entry offset before manifest read for huc
-- Validate the CPD entry offset before manifest read for gsc
-- Fix OOB access of reset_engine_count for compute class
-- Bump surface alignment to 32k on MTL for async flips
-- Fix error handling onion in intel_framebuffer_init()
-- Fix VSC DSP when PSR/PR is enabled
-- Avoid out of bounds access in pmdemand port clock readout
-- Fix HDR or eDP panels which use Intel AUX HDR
-
-nouveau:
-- add fuse clock enable fix for tegra
-- final tegra GV11B devicetree enable
+  Merge tag 'drm-misc-fixes-2026-12-23' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
+(2027-01-01 08:47:27 +1000)
 
 ----------------------------------------------------------------
-Alan Previn (1):
-      drm/i915: Fix OOB access of reset_engine_count for compute class
+drm fixes for 7.5-rc1
 
-Ankit Nautiyal (1):
-      drm/i915/dp: Compute VSC SDP late
+core:
+- sched: Preserve entity->rq when no schedulers are ready
+- vblank: Fix vblank count jumps
 
-Arun R Murthy (1):
-      drm/i915/display: Use crtc->pipe for pmdemand port clock readout
+amdxdna:
+- Fix several use-after-free problems
 
-Balasubramani Vivekanandan (3):
-      drm/xe/guc_pc: Make pc_get_max_freq return u32
-      drm/xe/guc_pc: Refactor pc_adjust_freq_bounds
-      drm/xe/guc_pc: Clamp the minimum frequency to RP0
+vkms:
+- Do not lock up with multi-CRTC commits
 
-Baoli Zhang (4):
-      drm/xe: Reject binding a VM-private BO into another VM
-      drm/xe/sync: Do not WARN when a user fence address is not writable
-      drm/xe: Fix notifier_lock assert when unbinding a never bound userptr
-      drm/xe: Don't add fences to the BO of a never bound VMA on unbind
+----------------------------------------------------------------
+Dave Airlie (1):
+      Merge tag 'drm-misc-fixes-2026-12-23' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
 
-Bommu Krishnaiah (1):
-      drm/xe/hw_engine_group: Fix resume racing a pending suspend
+Kory Maincent (1):
+      drm: of: Fix drm_of_get_data_lanes_count_remote() return value
+documentation
 
-Dave Airlie (4):
-      Merge tag 'drm-xe-next-fixes-2026-12-22' of
-https://gitlab.freedesktop.org/drm/xe/kernel into drm-next
-      Merge tag 'drm-intel-next-fixes-2026-12-24' of
-https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
-      Merge tag 'drm-misc-next-fixes-2026-12-30' of
-https://gitlab.freedesktop.org/drm/misc/kernel into drm-next
-      Merge tag 'drm-intel-next-fixes-2026-12-31' of
-https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
+Li Sheng (1):
+      drm/sched: Preserve entity->rq when no schedulers are ready
 
-Himal Prasad Ghimiray (3):
-      drm/xe/guc: Skip unallocated LRCs in exec queue snapshot
-      drm/xe/guc: Skip parallel WQ snapshot when LRC is unallocated
-      drm/xe/svm: Limit get_pages retries in the SVM page fault handler
+Oarora Etimis (1):
+      drm/vkms: fix CPU lockup when a commit spans two CRTCs
 
-Jesus Narvaez (2):
-      drm/i915/huc: Validate the CPD entry offset before manifest read
-      drm/i915/gsc: Validate the CPD entry offset before manifest read
+Quinn Valencia Cecil (1):
+      drm/vblank: Fix vblank count jumps from early restore timestamps
 
-Matthew Auld (6):
-      drm/xe/bo: check placement before early return in xe_bo_migrate()
-      drm/xe/dma-buf: keep non-p2p imported buffers in system memory
-      drm/xe/vm: make PREFETCH to TT sticky
-      drm/xe/dma-buf: propagate xe_bo_pin_external() errors
-      drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
-      drm/xe/vm: fix off-by-one in prefetch region assert
+Ziyue Luo (2):
+      accel/amdxdna: Fix hwctx use-after-free in amdxdna_cmd_submit()
+      accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
 
-Mikko Perttunen (1):
-      drm/nouveau/tegra: Add device tree compatible for GV11B
-
-Sanjay Yadav (2):
-      drm/xe/vm: Do the final GPUVM put from the VM destroy worker
-      drm/xe/bo: Put the parent BO and VM last in xe_ttm_bo_destroy()
-
-Sasha Levin (1):
-      drm/nouveau/tegra: Keep the fuse clock enabled while the GPU is power=
-ed
-
-Umesh Nerlige Ramappa (1):
-      drm/i915/guc: Sanity check GuC-reported hwconfig table size
-
-Ville Syrj=C3=A4l=C3=A4 (3):
-      drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on
-SKL/derivatives
-      drm/i915: Bump surface alignment to 32k on MTL for async flips
-      drm/i915/fb: Fix error handling onion in intel_framebuffer_init()
-
-Yitian Shao (5):
-      drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
-      drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
-      drm/i915/display: Check gamut metadata DIP support in LSPCON HDR dete=
-ction
-      drm/i915/dp: Always write the HDR content luminance
-      drm/i915/display: Force a full modeset on HDR metadata change
-
-=C5=81ukasz Sobala (1):
-      drm/xe/pm: Keep BO eviction for VFs on non-hibernation sleep
-
- drivers/gpu/drm/i915/display/intel_atomic.c        |  19 ++-
- drivers/gpu/drm/i915/display/intel_cdclk.c         |  16 ++-
- drivers/gpu/drm/i915/display/intel_dp.c            |  48 ++++++--
- .../gpu/drm/i915/display/intel_dp_aux_backlight.c  |   9 +-
- .../gpu/drm/i915/display/intel_dp_aux_backlight.h  |   3 +
- drivers/gpu/drm/i915/display/intel_fb.c            |   2 +-
- drivers/gpu/drm/i915/display/intel_lspcon.c        |   5 +
- drivers/gpu/drm/i915/display/intel_modeset_setup.c |   6 +-
- drivers/gpu/drm/i915/display/skl_universal_plane.c |   9 ++
- drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c          |  27 ++++-
- drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.c    |  18 +++
- drivers/gpu/drm/i915/gt/uc/intel_huc_fw.c          |  14 ++-
- drivers/gpu/drm/i915/i915_gpu_error.h              |   2 +-
- drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |   1 +
- drivers/gpu/drm/nouveau/nouveau_platform.c         |   8 ++
- drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c |  22 +++-
- drivers/gpu/drm/xe/xe_bo.c                         | 132 +++++++++++++++++=
-++--
- drivers/gpu/drm/xe/xe_bo.h                         |   7 ++
- drivers/gpu/drm/xe/xe_bo_types.h                   |   7 ++
- drivers/gpu/drm/xe/xe_dma_buf.c                    |  42 ++++---
- drivers/gpu/drm/xe/xe_guc_pc.c                     |  38 +++---
- drivers/gpu/drm/xe/xe_guc_submit.c                 |  64 +++++++---
- drivers/gpu/drm/xe/xe_hw_engine_group.c            |   4 +-
- drivers/gpu/drm/xe/xe_pm.c                         |   6 +-
- drivers/gpu/drm/xe/xe_pt.c                         |  17 ++-
- drivers/gpu/drm/xe/xe_svm.c                        |   5 +-
- drivers/gpu/drm/xe/xe_sync.c                       |   2 +-
- drivers/gpu/drm/xe/xe_vm.c                         |  89 +++++++++++---
- drivers/gpu/drm/xe/xe_vm.h                         |   6 +-
- drivers/gpu/drm/xe/xe_vm_types.h                   |  15 ++-
- 30 files changed, 524 insertions(+), 119 deletions(-)
+ drivers/accel/amdxdna/aie2_ctx.c         | 42 +++++++++++++++++++++++++++-----
+ drivers/accel/amdxdna/aie2_message.c     | 34 ++++----------------------
+ drivers/accel/amdxdna/amdxdna_ctx.c      |  3 ++-
+ drivers/accel/amdxdna/amdxdna_ctx.h      | 12 ++++++++-
+ drivers/gpu/drm/drm_of.c                 |  4 +--
+ drivers/gpu/drm/drm_vblank.c             | 21 +++++++++++++---
+ drivers/gpu/drm/scheduler/sched_entity.c | 14 ++++++-----
+ drivers/gpu/drm/vkms/vkms_crtc.c         | 18 +++-----------
+ 8 files changed, 85 insertions(+), 63 deletions(-)
