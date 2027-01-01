@@ -2,82 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE2D606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 15:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C1C606A684
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 16:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHHmZ0vO
+	dkim=pass (2048-bit key, unprotected) header.d=ravnborg.org header.i=@ravnborg.org header.a=rsa-sha256 header.s=rsa2 header.b=AT15r/Kz;
+	dkim=pass header.d=ravnborg.org header.i=@ravnborg.org header.a=ed25519-sha256 header.s=ed2 header.b=2WPlu70b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A4F1510E529;
-	Fri,  1 Jan 2027 15:45:42 +0000 (UTC)
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
- [74.125.82.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4DCD910E045
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:45:36 +0000 (UTC)
-Received: by mail-dy1-f175.google.com with SMTP id
- 5a478bee46e88-38aa42d64daso14838470eec.0
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 07:45:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798818335; x=1799423135; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=GYhlNqMSCpbueLEBNyYQ7r1ZTSB+131vsl1s3RH21uU=;
- b=LHHmZ0vOvJhKcpDmr1+pNvSKlp0SgivB8xhLe2Jeofry+ynP0yrANCmmGUBHtuDaHS
- sdKJrgBZ/4JW9CfUlLL23TOiUNuGzRFl0AzkR3hwQUZddTVn9GUiioVfOpcOAi+qULMo
- Yq4UMeQnZPhJm0hWfddhd1QOsansYxDMy82TmAqL3zNneeZCTx+o4Dk1WLPKHrnXAQgO
- 4M04ApYBb0Vp0x5hcvB7X1PTTAHi4RwIlDquxsf9MnmL4qrsc1VCLAGuCT4YxJm0lj30
- P2ggrqCf698QUzkZCM7t337ysv8CBnqafkqv9fAyUZHmxgrfeka6tmi2Li3iHcLxV5cS
- TiGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798818335; x=1799423135;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=GYhlNqMSCpbueLEBNyYQ7r1ZTSB+131vsl1s3RH21uU=;
- b=l7g9J/znNfbprRaQ2tMDcYRzGbf6eSEilS33sddcPr05EdMeFGAhLvKgBSM96fhC7r
- wEof1LUprJEWEdEaQhlU4GUfGTKGacdbpd5ldxzldjlBRzs30UbmsCpTybZWDxEApiRE
- Y58hKH/TxfRXq8mJZQBwAXB+JJ1xgqxzOMHmE30ozo1TJ5daQl4J9/nsIFRtgP6TT1Rp
- GRE0lkq+ncrj2hvYlFyqiT1n+Oc2vqI9JzkVWTb1I1f78k+u9dEVR9wWgqMBBhF2wO0D
- CmaNa1xtylX/GaxzHVosfuTe6uTYNbGmztc35Xpg5IK/WFrTxOsi/feKnh4BYSXvDMQO
- plOw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFpTCMsUjPixOVqF61itaO4NI887UzNHdF1IBfvF/mxIGZg8X5uc4iyyUT1+Mskxp7s6q4DCNBmFfA=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHhwHBgXu+b2xZKrbmfQ7pSjURzbibq/gjlZkEELktRwyN3l4Pq
- z1PkaENIXqFJh1NUHjqpYyFbA3y/pqlG03SSMNlV33ltTmoEkDcRnevNbNwV
-X-Gm-Gg: AZFdTZdHbPEdvy2HblmjWxT7MYXVFpf9v3p4sit81ccaewVReST0AAeSFKlVh1qUakd
- iO80hlc6QtlzhMrnRyoa8RrzkuS20pHGvV4ET3+Nfix2+oqljrejAHSAXFvuD/ss/AoIwwWC1Vy
- IbHdhdnSSjIn9C2i3pGfbqvrkAQSOGQhYqJ0Dof0avee03HuSbcUm0Hcl+jB8BvlF+WxRZvGFPG
- eJ6p4rhnkkssXM1iiYVda7XG+rATW9O0gqb/d8RZ9kEqCL5kvVSQF32DYsxXWcorpQs/Q3RY9Bj
- SNIcREw0KRLmb8dKURgiqwFwXMDX4pBXvt37i2bKJApyW1VLTgKEUHZblI8lADJ/bYeFUln0ANj
- GIZihRFb9vS2gmU2fh+ltMTx+b1hOgzv9br4XVKP2PShYkSItlfkaLeoCyIpWznIkGZh/UEzTC9
- pPr+SpLHraR6QaJGHu+tbePouui+8JIGqfXDRQLnkYaNCoXIElsWXdQQvP5EyTIzNiqa5oP3v7o
- 2Z0oMSGUNdxasOPevKWPtqHbY8ZDzgA0eOD27bUiJh6Es53tLX88XiGAfDl1dJTmm1dv8CxhIN1
- 6eA3MDbqUlYktw02fhMuVIxxVbVy5RFSKDzz7k4d0q5uu3mOQsJWGYG/mpRRqw==
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id
- 5a478bee46e88-38b27835666mr48174807eec.25.1798818335340; 
- Fri, 01 Jan 2027 07:45:35 -0800 (PST)
-Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d0f373596sm103855842eec.16.2027.01.01.07.45.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 07:45:34 -0800 (PST)
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13A7D10E045;
+	Fri,  1 Jan 2027 16:16:12 +0000 (UTC)
+Received: from mailrelay-egress18.pub.mailoutpod3-cph3.one.com
+ (mailrelay-egress18.pub.mailoutpod3-cph3.one.com [46.30.212.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3734D10E045
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 16:16:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798820162;
+ x=1799424962; d=ravnborg.org; s=rsa2;
+ h=in-reply-to:content-type:mime-version:references:message-id:subject:cc:to:
+ from:date:from;
+ bh=x5A6qIMJCk4A+ELHUYQQv0Zp8QigpEUoX+f7Y9gn2ic=;
+ b=AT15r/KzpTMScXmccysVN0hduNGEALgvMimqiXM0VBpJiPLdWNNrLzyRxrcL4ipVm/WDaO25g84+j
+ dq0Boc8ioTDoJ2p1CgSa+hwC/Jpk/PZP/HNDfdXaIywNWmoj0VLx6vLTW3ym9xM2CGJ8M2FdZKr8Y5
+ RMpW9c/DL7oy+VEcoklr1kBQ+zMnOJMDDBW/xlJK7eTbDXGUSAgKFFzQsz5550obXDTGDD7sppvQH7
+ JZWysjr1tDBg5DxHaPrKuNDrloBXkKGf2scVsKqobTrGbdQDB1idFZoy+Un+Jdw6DHq8GCPrLCvu2u
+ B973V9N4UtwDu4StPxVfJkzQOqTOLlA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798820162;
+ x=1799424962; d=ravnborg.org; s=ed2;
+ h=in-reply-to:content-type:mime-version:references:message-id:subject:cc:to:
+ from:date:from;
+ bh=x5A6qIMJCk4A+ELHUYQQv0Zp8QigpEUoX+f7Y9gn2ic=;
+ b=2WPlu70bkRprig0uQddYmDkeh+CVCRJsJ3u7KakdrK17BK2h5G6PejzLDWUvV4UZMGNQI1+ifwGYy
+ sFV6IQqCQ==
+X-HalOne-ID: a22780f8-05fe-11f2-a456-ef77cf593507
+Received: from ravnborg.org (unknown [2a00:fd01:81e9:6100:1db9:99a:b12f:1a57])
+ by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+ id a22780f8-05fe-11f2-a456-ef77cf593507;
+ Fri, 01 Jan 2027 16:16:02 +0000 (UTC)
+Date: Fri, 1 Jan 2027 17:16:01 +0100
+From: Sam Ravnborg <sam@ravnborg.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: robh@kernel.org,
-	tomeu@tomeuvizoso.net,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v2 1/2] accel: ethosu: Fix race between job timeout and
- completion
-Date: Fri,  1 Jan 2027 22:45:28 +0700
-Message-ID: <20270101154528.696486-1-congthanh.ml.2509@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.2
-In-Reply-To: <sashiko-outbox-294824@kernel.org>
-References: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
- <20270101152414.685388-2-congthanh.ml.2509@gmail.com>
- <sashiko-outbox-294824@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/etnaviv: flush the texture TLB on MMUv1
+Message-ID: <20270101161601.GA527605@ravnborg.org>
+References: <20270101134641.GA383686@ravnborg.org>
+ <sashiko-outbox-294762@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-294762@kernel.org>
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,19 +61,72 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 01 Jan 2027 15:37:58 +0000, sashiko-bot@kernel.org wrote:
+Hi Sashiko
+ 
 > [Severity: High]
-> Can leaving dev->irq enabled after synchronize_irq() still allow a late IRQ
-> to perform unclocked MMIO during pm_runtime_force_suspend()?
+> Is it safe to write VIVS_MC_MMU_TX_PAGE_TABLE via MMIO in
+> etnaviv_buffer_queue() while earlier jobs are still executing on the GPU?
 
-This race is not new: the current code also power cycles the NPU with the
-IRQ enabled. Patch 2 avoids the power cycle unless the soft reset fails.
+Tested this with a patch that wrote 100 times to the register, and
+counted how often the texture was busy.
+Did this with a full dEQP run.
 
-Disabling the IRQ is what v1 did, and it led to the enable_irq() issue you
-reported there.
+Everything looked good.
+
+My LLM said:
+                                     GC2000 r5108   GC880 r5106
+  wrong textures without the patch   53 of 6391     12 of 8406
+  wrong textures with the patch       0 of 12926     0 of 16395
+  wrong textures, 100 writes per job  0 of 6386      0 of 8788
+  writes with a busy texture unit     56901          115680
+
+No GPU hangs and no MMU faults. 3259 dEQP tests with 100 writes per job
+gave the same result as without the extra writes.
+
+
+> Triggering an asynchronous TX TLB invalidation over MMIO while an earlier
+> job's texture unit is active risks translation faults or hangs on untested
+> MMUv1 revisions (etnaviv_gpu_enable_mlcg() disables TX clock gating on
+> GC2000 r5108, while most other MMUv1 GPUs leave it enabled).
+
+GC880 does not disable TX clock gating, at here is was OK.
+I also tested on a GC860 r4621, and no new hangs here.
+I have no other MMUv1 available to test with, this is the data point I
+can give.
+
+
+> Even when the hardware tolerates the mid-flight write, flushing at CPU
+> enqueue time causes mid-render TX TLB misses on the running job and allows
+> it to refill stale TX TLB entries before job N begins.
+
+This is what my LLM said:
+I do not think this can happen. The mappings for job N are in the page
+table before the job is queued, and writel() makes sure they are visible
+before the register is written. So what is loaded after the write is
+up to date. Mappings used by a running job are not changed.
+
+
+> Previously, VIVS_MC_MMU_*_PAGE_TABLE registers were written only in
+> etnaviv_iommuv1_restore() while the front-end was stopped, and
+> etnaviv_iommuv1_context_alloc() notes that MMUv1 page-table updates require
+> a stop-the-world operation.
+The comment:
+        /*
+         * MMUv1 does not support switching between different contexts without
+         * a stop the world operation, so we only support a single shared
+         * context with this version.
+         */
+
+In our case we are not switching context, the pagetable is the same.
+Also, all experiments with flushing in other ways did not help.
+
+Your comment triggered several extra rounds of testing and everything
+looked good. So I am more confident in the patch now.
+
+	Sam
