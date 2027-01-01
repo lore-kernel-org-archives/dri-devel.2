@@ -2,54 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46725606A683
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 21:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFC1606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=sM74Msit
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=PBz6HhZp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 88DD910E634;
-	Fri,  1 Jan 2027 21:41:32 +0000 (UTC)
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A3D110E634
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 21:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru; 
- s=dkim;
- h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
- Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=rc8P4rJXkxcF7eqphuUHCb6IClh2TkBmMvPsGYL6cd0=; b=sM74MsitC+DxNDXF4Te23Hi8RJ
- wrK2NjSnHzpmlKE2BWsjsKJj/oS3SrZcDY4ex5Ccvf2Mqrm6t5w3FvqpcDuQrIjicjjq4FTRWAdmX
- chasAjgDjpRpzICouJ/jP7aHXOmX/OjBZkeGJ5NeyfZMV3IpMeFg6s89KdVuX0Xdd9O4=;
-Received: by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls
- TLS_AES_128_GCM_SHA256 (envelope-from <alexeymin@minlexx.ru>)
- id 1xjkN9-00000008uuF-2lFA; Sat, 02 Jan 2027 00:41:16 +0300
-Message-ID: <3067aabf-264c-44a4-a782-084305fa419a@minlexx.ru>
-Date: Sat, 2 Jan 2027 00:41:14 +0300
+	by gabe.freedesktop.org (Postfix) with ESMTP id C8E4310EA03;
+	Fri,  1 Jan 2027 22:06:26 +0000 (UTC)
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9111610EA03
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:06:20 +0000 (UTC)
+Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de
+ [87.189.144.87])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id CD0364C442F80E;
+ Fri, 01 Jan 2027 23:05:58 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Dafna Hirschfeld <dafna.hirschfeld@collabora.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>, Chen-Yu Tsai <wenst@chromium.org>,
+ Ryan Brue <ryanbrue.dev@gmail.com>, dri-devel@lists.freedesktop.org,
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: [PATCH 1/2] drm/mediatek: mtk_hdmi: Fix NULL pointer race when
+ reading the ELD
+Date: Fri,  1 Jan 2027 23:05:49 +0100
+Message-ID: <20270101220552.159228-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] drm/msm/a5xx: Use the downstream GPU idle timeout
- on A508, A509 and A512
-To: fabricioakio@gmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
- Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Paul Sajna <sajattack@postmarketos.org>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-References: <20261107-a5xx-gpu-pm-v3-0-e2480408abea@gmail.com>
- <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
-Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de;
+ s=20260906; t=1798841160; 
+ h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding;
+ bh=TYBhMz3J8GON6b+dto2+vgPdyKk4//U2HAP5x7A2giA=; 
+ b=PBz6HhZp2p6LNJWNxB65DCAj//nz7olzthp7XixkzIBIdcpv+NBKyX7A6yMUXevVppzm0JVaQfbr
+ GHdf7uUARzc1m1WnkTp5i06YOmMw8kRuSskITgLzxEw2nFrEGKNnUfFYic85mdMJNjK5lOmu8VurlM
+ S4JoQ4VDUJCUIqwCoA2zx4v40ovp45LgcygkGptKfO8MRDOpdZFF2SOkkgs3lzdU7bJbPHLy4oDuas
+ tkUPaMz7ByQnMGePAWG6rdl4nWn40n8AhK0mTM7Ht1UkUsXIRydHhUnIoDkPnLGWCD+K3O48/n93Bp
+ xhkJ49GJnjRjUiDQaJDyfzYMlFNgnaTA==
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,45 +58,85 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/7/26 23:26, Fabricio Akio via B4 Relay wrote:
-> From: Fabricio Akio <fabricioakio@gmail.com>
-> 
-> The A508, A509 and A512 took the 250 ms runtime-PM autosuspend delay
-> of the A530, raised there because quickly cycling that GPU's power
-> hung the system. Qualcomm's downstream driver powers these GPUs down
-> after 80 ms idle, qcom,idle-timeout, on SDM630, SDM636 and SDM660
-> alike.
-> 
-> Use 80 ms for these three, so the GPU powers down, and releases its
-> CPU latency request, sooner after its last work.
-> 
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> 
-We've received some not very well explained complaints about this change
-(although I didn't see any issues with 80 ms so far) in some AI-assisted
-PR [1]. Only this:
-"Raise the Adreno 508 (A508) GPU idle suspend timeout from 80 ms to 250
-ms to prevent premature GX/CP power-collapse transitions between
-interactive Wayland compositor frames on SDM630."
+mtk_hdmi_bridge_atomic_disable() clears `curr_conn` before `enabled`, while
+mtk_hdmi_audio_get_eld() dereferences `curr_conn` if `enabled` is set. The
+audio codec calls the latter when a stream is opened, and nothing
+serialises that with a modeset. Opening a stream while the output is being
+disabled can therefore dereference a NULL pointer.
 
-Could there be some difference between how compositing works in android
-and linux/wayland?
+Swapping the two assignments alone would only narrow the window. So also
+read the pointer once, and check it before using it. The connector itself
+lives as long as the DRM device.
 
-Waiting for further clarifications for now, but I just wanted to leave a
-note here, maybe do not apply it yet..
+Found by code review, the crash has not been observed.
 
-[1] https://github.com/sdm660-mainline/linux/pull/292
+Tested on the Acer Chromebook R13 (MT8173) with an emulated display: a
+test module signals the hotplug, and the EDID is overridden through
+debugfs. Opening 112 HDMI audio streams while the output is switched off
+and on 134 times logs no oops or `WARNING`. This only shows that the patch
+does no harm, as the crash has not been reproduced without it.
 
---
-Regards,
-Alexey Minnekhanov
+Fixes: 2e4773915223 ("drm/mediatek: Don't support hdmi connector creation")
+Cc: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Developed with the help of an LLM coding assistant (Claude Code, claude-opus-5-6).
+    
+    The test kernel was based on v7.4-23034-g4282ca8931bb with unrelated device patches. It also contained patch 2 and an ASoC hdmi-codec patch, which I send separately.
+    
+    The test module points the MediaTek CEC driver at a fake register page with the hotplug bits set, and calls its hotplug callback.
+
+ drivers/gpu/drm/mediatek/mtk_hdmi.c        | 5 +++--
+ drivers/gpu/drm/mediatek/mtk_hdmi_common.c | 6 ++++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+index 781177a1f190f..0001542f42027 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+@@ -1010,9 +1010,10 @@ static void mtk_hdmi_bridge_atomic_disable(struct drm_bridge *bridge,
+ 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
+ 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
+ 
+-	hdmi->curr_conn = NULL;
+-
+ 	hdmi->enabled = false;
++
++	/* Pairs with the READ_ONCE() in mtk_hdmi_audio_get_eld() */
++	WRITE_ONCE(hdmi->curr_conn, NULL);
+ }
+ 
+ static void mtk_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
+index 8e8ea4111351f..0d3d5db441602 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
+@@ -179,9 +179,11 @@ EXPORT_SYMBOL_NS_GPL(mtk_hdmi_audio_params, "DRM_MTK_HDMI");
+ int mtk_hdmi_audio_get_eld(struct device *dev, void *data, uint8_t *buf, size_t len)
+ {
+ 	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
++	struct drm_connector *conn = READ_ONCE(hdmi->curr_conn);
+ 
+-	if (hdmi->enabled)
+-		memcpy(buf, hdmi->curr_conn->eld, min(sizeof(hdmi->curr_conn->eld), len));
++	/* The bridge can be disabled at any time, so check the pointer, too. */
++	if (hdmi->enabled && conn)
++		memcpy(buf, conn->eld, min(sizeof(conn->eld), len));
+ 	else
+ 		memset(buf, 0, len);
+ 
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.56.1
+
