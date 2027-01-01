@@ -2,40 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF4F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB377606A31F
 	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I0u458rX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8p74r46
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9774E10E70E;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ACAF410E970;
 	Sat,  2 Jan 2027 10:47:59 +0000 (UTC)
-X-Greylist: delayed 395 seconds by postgrey-1.36 at gabe;
- Thu, 31 Dec 2026 13:38:25 UTC
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7111410E03A
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 13:38:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:Date:Message-ID:To:Subject:MIME-Version:
- Content-Type; bh=LjGTnU3XBiCY3F1S4EyBwccN5pRiiZhsMGDjEsW6A0s=;
- b=I0u458rXlJyiwKZttx65Um2IB3TPe+SnfgG8AeUNoVFSPN073BpSWrUz5S6lz8
- jVxvu4G+4ru03QYEJhKKrF8KMWpNbNM+HtMOKU7UB/if3bZU6TWHX/vy7FIC1HSe
- Qcl/9CrX1o0FV7EtRWrAbj574rjj7TQId/rD0cpBhCn6g=
-From: Hao Liu <15515732093@163.com>
-Date: Thu, 31 Dec 2026 13:31:44 +0000
-Message-ID: <0ad7be56f14f4b89a66ca97327eb8ba4.v2.15515732093@163.com>
-To: Rob Herring <robh@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v2] accel/ethosu: cap the number of jobs in a submit ioctl
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
+ [209.85.221.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 096AD10F541
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:14:57 +0000 (UTC)
+Received: by mail-wr1-f44.google.com with SMTP id
+ ffacd0b85a97d-4f156d4b91cso3542332f8f.3
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:14:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798762496; x=1799367296; darn=lists.freedesktop.org;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=NaBJhlhALBZ3ZJ5UYh5CsCKHmX4/LKDN2KMNdXMPDek=;
+ b=i8p74r46H8Su1rZEOTaj3ZtecnpJ27HQPL4nk8vhYLushCjM6i053O6KXVmZgaqc3B
+ mXBa6l9pC+4CR0mYlM/3KH6/ox0E08Bnsx7NvFq2UzcoqjLVqI1jvn4GM7UXLE82Ui4I
+ 5iLxRAx12tOFS9FxF8jqXJLhDbDsbnVbuFN7IK34hpg6qJZbutSnBnjkebA5WNl1h4V4
+ kGgk4vdhBoEI/1OZ8ZstgxVuqLcue4cJd0+6Iv0QiqoPFIQp4JkEIGTpl2J1Pfpt2vqu
+ 20iEZFquZAmUIvTpJY0gibNFeGweIQ5j9mXaZKrtNWsBtKn4ACxQbqtTNM6MK8ZBCntA
+ CXYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798762496; x=1799367296;
+ h=cc:to:message-id:content-transfer-encoding:content-type
+ :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=NaBJhlhALBZ3ZJ5UYh5CsCKHmX4/LKDN2KMNdXMPDek=;
+ b=pNU0iyiDrEU8ZuHzSTzrxHiUit+mczrzv21x+BwSReJ2rryXJ21AKtY90WNfSbme4F
+ hYvS4a4ETnufkpXMB/isWa5WY6OONVW2a+z8P1986AplEFKcbRreAPd1ydkRlprcy1Gt
+ XDEu7aWtMk5PJzmSKBH7HksC3bt3j0P3uig+KMcNL8ssHPUgWj6pF1bURSSVn3+wjAeQ
+ kx8MJMU5SIw9qwXu0T01miJde8wN0pcFfLpj56t96HwgEwqzezlUVD5/YGB9h1XyfDdx
+ LVT3hOlLT6pe/Ulp5SxdlHmUcBCKbiC51aa3CG/ttf8X4aKOUHlzawKddG+2sL1mRRjd
+ H08A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEfbBpzkYxX+x25Jyi4cAkQZ/oWzgfhYjXPWyP1XdAHvAcBbjUbpCrogZdrKHHNMS1FyBpsiaN4bdA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uG240WO4BC58wO5zKa4tmdoTEp6LiQZrNj2Xq7R5Ol2vK8TKY32
+ AzP3CECz6llQjKJbc1EZyXwpqju/UCDyt6n3KOuOtkBesCboyTuspwB3
+X-Gm-Gg: AZFdTZet2phRoynerFuNmnoggGhIZ4CGXyGYrzbDFRhAjhSH61XDC+vR+OF5ypHLZWP
+ g6C7kf7C4DDjz3FkCuZ/nHS8VianMN9Sm+Lw6R4xYdwZSuuqhboe1CTV86Ef6JsgQOSpIrIDmpy
+ ZU0MrZOmv1zAf74y7/xnMsg+5qzm0CE0rPGP4PEJZFs9RKRBQZH0CR8tW3nfyYybVieI1pEQc20
+ sL2yyIe4MC0WjanKFqRsRFzxJpx8Xx7ywfQYBhKV8rTqeNP+9/VozE/v9uBIatA/nvV64mVWL3V
+ yvlBudHt4afu34ODp1xpveX6tKl/XtyVA1y2IZZkoCH5JZ7eYUVcSXudVSwwh7nuRi8js1UneEa
+ T3/wwCrvrbrpL6Xdl52cfUzeR9PrzYkrt1/cTj15bpA/YETUVOOUbdjAcLkkaru632BJPDh6/Aa
+ Ydj3OV8/u1biVfuh8u7n0ZTgeELbgYZ9IEpkV2Uf/DppcXd4nzEuOIph3hwbo4z7/dlMzDJccvR
+ hbAlLbGTScnGfu6cctfKG/2sCgumGPy8HZAgASJDeQlUFmEDWF3PMZWKj2uqy9CHkjP3YPj8vFO
+ Xoj5fC/cUDMfTIuYgZ7k4Wy7RZVcj5ymp6sCEkkFLHLwn55kwEi205nqLg==
+X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id
+ ffacd0b85a97d-4f00e1d850fmr46436694f8f.55.1798762496260; 
+ Thu, 31 Dec 2026 16:14:56 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efd74898d5sm72194126f8f.25.2026.12.31.16.14.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 16:14:55 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:14:49 +0300
+Subject: [PATCH] drm/amdgpu: drop the runtime PM reference on fault reserve
+ errors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID: QCgvCgDHDZpCWTZrI5b3Ow--.225S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyrAw13Ww4xtw43GryUWrg_yoW8Kr1fpa
- 1qvFW3Wr45Ar4xKasrZwsFkFyrWa17Jr1UKrZ2g3yjvr1agFyak3ZYkFy5XF9FqFWxGF13
- JFyj9as8Ga1jyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDOz3UUUUU=
-X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbC5QXPx2s2WUUGAgAA3t
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-amdgpu-fault-pm-leak-v1-1-806137e13113@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTsJVCzRqxgX0zLgIGDTH0JCu
+ DtFl9/ivQ0Ce+EAj2IDz4sE+c4Z1aUA+6a5Z5Q2G1SpdKWuJdLU9i5hR2mM6CYcmT6ojTX61tT
+ 3WhHk1HnuZP1tn6+/QzID23i+YN8PuzqUpngAAAA=
+X-Change-ID: 20261230-amdgpu-fault-pm-leak-6bcb6574942a
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762495; l=1506;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=RmtPlrqo0WW1U4jOpv+fScdcgL1R14qytamysMZJR2g=;
+ b=yIUvsUI5wMOSr4pz9lqctxWWyIFrRmQoN1BGUVgmw0gPuvQx2fiJ95VJ/QeKz3naVTfYyQMuX
+ YZRylRUAvXJA0znZ+KF/i74CIrOJPIAFJHWV4h8HHNFE/TKJ/Jqs/1Q
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -48,70 +100,51 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ethosu_ioctl_submit() takes a user-controlled job_count and uses it,
-unbounded, to size a kvmalloc_objs() allocation, a copy_from_user()
-of job_count * sizeof(*jobs), and the loop that creates and submits
-one job per entry. kvmalloc() requests above INT_MAX bytes trigger
-the allocator's WARN, so a local user with access to the accel
-device can splat the kernel log at will (e.g. job_count =
-0xffffffff); below that, a merely huge count still forces a
-multi-hundred-MB allocation and copy before any job is validated.
+amdgpu_gem_fault() takes a runtime PM usage reference before calling
+amdgpu_bo_fault_reserve_notify(), but returns without dropping it when
+that call fails. The call returns VM_FAULT_NOPAGE when moving the BO to
+CPU visible memory is interrupted or busy, and VM_FAULT_SIGBUS for a
+pinned BO in invisible VRAM. A NOPAGE fault is retried, so every retry
+leaks another reference and the GPU can no longer runtime suspend.
 
-Cap job_count at 1M, the same bound drm/syncobj applies to its user
-handle arrays. That keeps the copied array at 40 MB worst case and
-far above any real submission batch -- jobs run sequentially on one
-NPU, so batches anywhere near the cap are not useful. Counts above
-the cap are rejected with -EINVAL before any allocation.
+Drop the reference on that path too.
 
-Signed-off-by: Hao Liu <15515732093@163.com>
+Fixes: 0bef0a6c2cb3 ("drm/amdgpu: prevent suspend in fault handler")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-v2: split from series (the two patches are unrelated); resend with fixed mail formatting (v1 was corrupted by quoted-printable encoding)
+No reproducer was run. Build-tested with LLVM=1 W=1 and DRM_AMDGPU=m.
+The code is unchanged in mainline and amd-staging-drm-next (15.12).
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/accel/ethosu/ethosu_job.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+index 3962b9f08d..b3c607a58a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -133,6 +133,7 @@ static vm_fault_t amdgpu_gem_fault(struct vm_fault *vmf)
+ 
+ 		ret = amdgpu_bo_fault_reserve_notify(bo);
+ 		if (ret) {
++			pm_runtime_put_noidle(ddev->dev);
+ 			drm_dev_exit(idx);
+ 			goto unlock;
+ 		}
 
-diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
-index d4fc714..741077b 100644
---- a/drivers/accel/ethosu/ethosu_job.c
-+++ b/drivers/accel/ethosu/ethosu_job.c
-@@ -8,6 +8,7 @@
- #include <linux/iopoll.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/sizes.h>
- 
- #include <drm/drm_file.h>
- #include <drm/drm_gem.h>
-@@ -20,6 +21,13 @@
- #include "ethosu_gem.h"
- #include "ethosu_job.h"
- 
-+/*
-+ * Upper bound on the number of jobs a single submit ioctl may carry.
-+ * Matches the 1M cap drm/syncobj applies to its user handle arrays;
-+ * keeps the copied job array allocation bounded.
-+ */
-+#define ETHOSU_MAX_JOBS_PER_SUBMIT	SZ_1M
-+
- #define JOB_TIMEOUT_MS 500
- 
- static struct ethosu_job *to_ethosu_job(struct drm_sched_job *sched_job)
-@@ -516,6 +524,9 @@ int ethosu_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
- 	int ret = 0;
- 	unsigned int i = 0;
- 
-+	if (args->job_count > ETHOSU_MAX_JOBS_PER_SUBMIT)
-+		return -EINVAL;
-+
- 	struct drm_ethosu_job __free(kvfree) *jobs =
- 		kvmalloc_objs(*jobs, args->job_count);
- 	if (!jobs)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261230-amdgpu-fault-pm-leak-6bcb6574942a
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
