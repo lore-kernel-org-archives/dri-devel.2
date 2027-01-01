@@ -2,77 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF812606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F029D606A683
 	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:52:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXJROfXa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJ/fVgAO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 024E810ECD6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C56D10ECD7;
 	Sat,  2 Jan 2027 10:52:32 +0000 (UTC)
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com
- [209.85.208.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 097C710E1B4
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 07:56:44 +0000 (UTC)
-Received: by mail-lj1-f176.google.com with SMTP id
- 38308e7fff4ca-3be8dc1fb10so55934401fa.2
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:56:43 -0800 (PST)
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
+ [209.85.128.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA94810E478
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 18:58:18 +0000 (UTC)
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4ba013938d7so75363795e9.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 10:58:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798790202; x=1799395002; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=rch7qqqcXdYSMOdKbxiixN9FKxnhMfOzggo+MZUZs9E=;
- b=yXJROfXa0ynWtnZeDu2LOTlBB2d3WKUu3N5b1c7uKmC80utOZMOTX56iOBMWUHhc7V
- yL+s1I/JifZv1FO11Xus7HV71pV8b8/9m6Nb2fyw2YpZr7AH3JVfSn5W58upEWbGuAOq
- /u3CYI5zQUp2OrQTke/01JlR4guCQCS2R9UwjCuyvWrQj5jeM0K2NjX0a+dNv/JwK4TN
- W6HDjUnE2XPgZAW7OGRVngcyyaLbgG7kVzFgEakpAZOn+jHfzIS6aYoWFStZvfe8rJbM
- GCcv30EQVGPsm/H5xSgIvFBqsOyNKUwHyQYb04fBEXLNfrB220+8FX5ymQyrmkLODD3s
- r+mw==
+ d=gmail.com; s=20260707; t=1798829897; x=1799434697; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=qLNXR2NKnZ5SuESL6UfhyWN/0it8mjJgwM4YyCD9DRw=;
+ b=SJ/fVgAOSMX5Md2Iu69VubSak/UxFiHIP22OBcvDMSQqLMVOB9V0GHs8huepqGRNME
+ nT3YTUAfJY360pDdrHZSkQhamwbsDWmJUgN/GP6zXpfJfwaTWYF+EEHSWmKKvXviIjb1
+ MXr/S9AeQoNCa+wi9hlrrfUkejQrrYmTlV6tjsWOjL2kktR2s2/H+nYqncWeUv7/oXRl
+ Jm6iAPpzAQCu4fUd8U1wXe2GHXCLcb37ptjxN6waV5/wyK47/JEyPySYuoRqjq6DTsMk
+ +A9cXxv7Eza7CAldFjErSVNNRuh4kV1Oc7gVMSPNZ4p3YsLnFANns3V2EnjBfg8BO+/s
+ Pv/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798790202; x=1799395002;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rch7qqqcXdYSMOdKbxiixN9FKxnhMfOzggo+MZUZs9E=;
- b=Kh2v0rRlTgrQr3PplUsLh1yGbIBAj9KL3txe3TU3ZbSxTW0ZLbEeFloXB6uPtlR2F3
- ZXcRvWN6s/C2O/F9t4SxbakR/zduP8abyvd9GM9/KUmgsa8Y0B1kjZhYO6pSq5VEvt0A
- qyE15oYC+YZtxq3uuHAXvjIZrABDWTeOeHtcFlWV89HXFDkMOeDEVFg6JA7CqQtKO5LM
- xB0geSUZ87va2brja01jlFPH8E6GGWT4K+MlV5w2oMfkXp7TlAnqXVhIe9NxbnjIJxm0
- A0cbG1iTn63y17Lgp2qjD2K1w3gmhPbJMbvM7yA2wDV85jEhzC9MRcJEeayK64ABbyb2
- xtrw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEBhmeiCIMEj35m+CoPLAFM4xoTRRCvO+oCRi2kZk0v3DIH+q3xX/0/wWklRcEuuRadvl8eLV5fdUI=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGVKOdWl/QKg/RhwKk1itPViTKHL6WlmkqC/D9MY1LkH1DZ77y5
- DSS5OY/BpWmmUFJIFkM82mob3qK3PkC6N51k+Ol1Gmf0KXLf3AINP0hl
-X-Gm-Gg: AZFdTZdGl8SdmdM8TtknvXSRGoUnXmDUzm9tBdBXHpvZ5XupTIFHhRp9yqGV+MftZFY
- fZJK/jEh4HgVICxRYFUN0F5O5kgaoJSN98xJMwr+CmPg+er4JFbVGjcAJ9qF+nwUHsuCA7IG94j
- o7COGhk4bQON8Sha2NB0akNwTpgzUhGFiviZhocZRFQX7s5PfAWBR29LVdXf1C9wQyI2g1IOXZV
- tDgonf/bDpA96S+moFNVIXmbqQQFax1GLMqalqIMg1q05mjetg0axYfZHBMRxdGiOU9VebPH4NK
- 7rqQz5MMzLNxUVfY97A7KAd8UZG5/JUb367n4t5Gp8Q5lyh7TdeSYprIZzJ6BrxYxvLFTJv1YF0
- RvebG+CTIcsm84zvkU4qcpccKRqJNWAsnMU+tlTiFHE3CL15XY4b0yFuMb6l0P/RQgfBOn6q+ln
- mN85IBlDtBFzcpVEdy3YhO0161o1i7vHsQlRbk7duWEPO9mMhHQSxKGS3WXrATd1mqc2WLJ4LNe
- aHix2pbv753+RnJmBRs/+NysB42QRasOOfezG8FbUWgOYspXMmlJQBepev83EbYkNZnH/bAe7iy
- sOSqgT/okxXAhBaGog3iSYWUmOqXDLsYRaqB3LdcW0pbpcQtA8XN
-X-Received: by 2002:a05:651c:1543:b0:3af:9d9a:650d with SMTP id
- 38308e7fff4ca-3c2518f65f5mr65981241fa.1.1798790202049; 
- Thu, 31 Dec 2026 23:56:42 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145]) by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.56.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 23:56:41 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Liu Ying <victor.liu@nxp.com>, Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH 0/2] drm/bridge: ite-it6263: handle DDC and HPD errors
-Date: Fri,  1 Jan 2027 11:45:54 +0400
-Message-Id: <20270101074556.154-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+ d=1e100.net; s=20260707; t=1798829897; x=1799434697;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=qLNXR2NKnZ5SuESL6UfhyWN/0it8mjJgwM4YyCD9DRw=;
+ b=OMsQIwllLIQKqWv/2IupJiHIXqtV1JaTGXT3bwlyWu/G6h/1ligsF4m5On9xs1uLNu
+ WETxZLGGRtPJvfhjy8Srv0GbuJ09SAtuaLM28whaKPYYLdZ8PA+MUuV0N0q4uOQGGEDt
+ lI2mkSkgwE4mCNTvGw1J7g2a9Cy8t6kfvJuj+mzX2PWIOzHjovw8qoT5GVurNzgJ6+qy
+ inGncu1XNVJGDsFdtG68rt1E/JJjEe/ZQFx+zOQOn4Q8UL/aXzkJvT/8tHO+Rv7GZr1r
+ ssR1wOMOV+1YUSBM6jBYNaYSGPCON1WVVhi+LIVLKyXdDvP3R1dJRreKtPa0xRkaycZr
+ lqpQ==
+X-Gm-Message-State: AB4q+uHIy6er58GvkU9VnLhJUCFgoPDTQevi2tSLRfqhUfxmcybI+TmJ
+ PmPo19yuafUIP3ZBvlkHkigJ6sfeuQliSwbvxQHICr14wKAIp9v5l85j
+X-Gm-Gg: AZFdTZc/WT397q7z9e/chL4572SjnuGXq80TL7eJu91RHja3A/zWpN/SGtSo79YTfq6
+ 9YVc2ui4twKt0t7rzgVI2ZCtqE9iSmN82vIKCjururznyNCsQjPNFp/+mJzN4PUGVFD0r/gIsIL
+ /PLe09VLUnADWYSPCzrkE+8kOY7vNwiGiWG+jopM0YqDjmr8SDM8Ofi60OvTjZk45ZCAtthEeeV
+ fITaoWgmWfU0JAci03eV75+hwbxkSpJaEUD6Tx8Mmw8xaDyjQw7RvUzwOoaSezoacf9NbvKUnTx
+ w9zizY/cUKo1G69GOM3SB8djRZHro/vgZ2/axr1m6vpj1CpaUcqUc4tqY2O3ITnvCd+p6oHEp6P
+ 20c2tWelFshD0XEBAXaE2D4BbyVfceVUEdnz6vPSJ5YpmWQZ6wSySMEs8NepcnR6wH2ng09zOuQ
+ h1AZ9RGKdwF+B9fDdgJK3mSnZ/pqFOtxCmTS4sgOKSF6YtiUh4TeV/0JzJ/eGtJXtf1pu7P2UqE
+ BjOVkM3HgcsrYE9WnvqaOjcJH2FKMn2aH1pun5qUKnlJ4jE8WiUEzOTxRSRZzyRxZJquggeBMKO
+ 7D20GEHs0gvth8yAOvP197VoCtV/CRn+bjTSlsZe4+l316wyxTGE0YKvpW1ghkmO2KQvh5NFAoJ
+ +LPCo0Z0R5e8BS8f3+2OJYFTOI4fAsaYqlN9oPNiR2Vy+FCKtBx1nc+K/1o1ygg7OdBN39NtumU
+ +8m+aQRRYm+XeBB8YIfeAvZ6uZS84OqIuVqCFf6omj4/hLsuOcoJoIZxA3OpyFczXZhzOD5ERk/
+ xk/sOC92cobH5d471v/1JhNOY8wYw==
+X-Received: by 2002:a05:600c:8b84:b0:4bc:245f:67ab with SMTP id
+ 5b1f17b1804b1-4bdcf8c0617mr471556995e9.35.1798829896979; 
+ Fri, 01 Jan 2027 10:58:16 -0800 (PST)
+Received: from localhost.localdomain
+ (p200300f4af3bf000c813c5f2bfb2feb9.dip0.t-ipconnect.de.
+ [2003:f4:af3b:f000:c813:c5f2:bfb2:feb9])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bf3baa405dsm384603325e9.14.2027.01.01.10.58.16
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 01 Jan 2027 10:58:16 -0800 (PST)
+From: Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-staging@lists.linux.dev,
+ Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
+Subject: [PATCH 3/3] staging: fbtft: small style and delay cleanups
+Date: Fri,  1 Jan 2027 19:57:02 +0100
+Message-ID: <20270101185705.34878-1-adityadhruva2003@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,18 +88,33 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Patch 1 stops EDID collection when an IT6263 DDC transfer fails.
-Patch 2 reports unknown connector status when the HPD read fails.
+This series contains three small cleanups in drivers/staging/fbtft/
+found with scripts/checkpatch.pl --strict:
 
-AI helped review and draft the changes. QEMU/KUnit injected I2C errors;
-no IT6263 hardware was tested.
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+- Fix continuation-line alignment in fb_tinylcd.c.
+- Replace busy-wait udelay() calls with usleep_range() in process
+  context in fb_ra8875.c and fb_upd161704.c.
+
+Note: These patches passed checkpatch.pl --strict.
+
+Aditya Dhruva Bhaskara (3):
+  staging: fbtft: fb_tinylcd: fix alignment in init_display()
+  staging: fbtft: fb_ra8875: use usleep_range() instead of udelay()
+  staging: fbtft: fb_upd161704: use usleep_range() instead of udelay()
+
+ drivers/staging/fbtft/fb_ra8875.c    |  4 ++--
+ drivers/staging/fbtft/fb_tinylcd.c   |  2 +-
+ drivers/staging/fbtft/fb_upd161704.c | 18 +++++++++---------
+ 3 files changed, 12 insertions(+), 12 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
 
