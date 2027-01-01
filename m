@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2F0606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E5FB606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kpKnk0Fv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PCxEGdRF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AC3B910EB05;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D85BF10EB09;
 	Sat,  2 Jan 2027 10:50:19 +0000 (UTC)
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com
- [209.85.208.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FED310E1B4
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 07:56:05 +0000 (UTC)
-Received: by mail-lj1-f181.google.com with SMTP id
- 38308e7fff4ca-3c9992c6956so37678621fa.0
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:56:05 -0800 (PST)
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B84A10E1F9
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 07:05:30 +0000 (UTC)
+Received: by mail-dl2-f9.google.com with SMTP id
+ a92af1059eb24-14548712bfcso174584c88.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:05:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798790164; x=1799394964; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798787129; x=1799391929; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=o7M3eKjswiieHz188pFiZ4LiTpwWUkgNYXPQNPF0dK4=;
- b=kpKnk0FvKDbCHGjUp7qdOmDxqk0EiSPH8aNVedUfOeQ3/HdB3jT4d+DtuDEmryZimq
- Uo/KZz05VXJL5iLrJaosN+GNEbE6hXxQXTg8jjO4uUvYf82b83IwsP5m6HlmfW0NEpOy
- vAb1++TIucKMIwydnYt4eQnVFFoCaDO4Yu2e83F8qMPKw4XqndL010LDSUgThU0HCnRV
- H1zZAB4gFCqv8/v0Yjr4yX+zA+3DdlaUnOXCbh/m8kRzUN7hPObWgrlMhK8o6v7gG6Fw
- Gl1tV7bYRNeHR6ekKacaTSRf/SjO7aUdSqHGk/moRh26MfuTkh+p0n314ktYHhRoteIz
- U1fA==
+ :content-type; bh=vqgUTRIWXfoDI/fFKV9TzaIhpzMcnuv+GLD81RztRIU=;
+ b=PCxEGdRFv75497razUj57F0sQ7VWK7tDRFBjLjNG93NMHxHs7Z0c+rtcya+ib/eyLc
+ 4Xk49E6uUHxpNoQb5PSEhTjkMZM+QrVKvRlpmGi18p1N69dFEkE+dsrnouQA3pFvanZX
+ YJCM+i7oApx8YbV0mSyWqAt3cavc5sdS7Dn3RbzpajwgS3IaXMCwjrTqQyTqLt743j9k
+ 3K/yKWY6g3H4sxH4etrWjgJZ0S6v9C584PoOZClDMvydnTbzeNykYNvmYVHsSIhtEzKN
+ BmsbgpjtaWEao9O6xHEtvbin+lu41FPYCVavvtxNFlOTnk3g3EbE3zij5327pbU5jpiK
+ 12FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798790164; x=1799394964;
+ d=1e100.net; s=20260707; t=1798787129; x=1799391929;
  h=content-transfer-encoding:content-type:mime-version:message-id:date
  :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=o7M3eKjswiieHz188pFiZ4LiTpwWUkgNYXPQNPF0dK4=;
- b=n6N2By55UKZRuncw8XWMfnL4mLIasPtTli8cx5T/YJX37SUHl3Qyuko2/WnbXdFjmn
- LOnUFXxbiThLtDU2V4mTrHvOHfFYmlKfkS5SB8spg93/2lTF4vQOtWuaAxObUT8J6o5s
- ftI7YiPv+UsjTc0vdD0RczVZ1b1CtRWzPi94wDIBZ++ReDdgMP5pfwZmxqy4GsP7ApJf
- u+vNvhFwhiKh2mpOcrSu1GQ/cE3svsnq/25KTgtPogl94ahwn/S5CD/+DdTNCE2xVrHT
- MyeTDBHZZk5SfQOgmoOXeu6+kHzskBwTeivsqAMeAUnGFon1MkKjx1nQkHkCuudUmB5t
- yIwA==
+ bh=vqgUTRIWXfoDI/fFKV9TzaIhpzMcnuv+GLD81RztRIU=;
+ b=xXVqDzu5XlP06j1S/G8GtRebZlINfou5Yj6YF2CbrKYMCaGI55OH0JtViYAWu+RHoY
+ 5kCfUpp58brZ2M5NtfInV3uOuTU3JKXOs2w0hq/AiwtDQduijV1+jW1JOJa7utKOIsb5
+ 4PH/+F7qPWm/23Devrxxo4HsASjAlEdtYMBIlAZYo+hyLnLgUFkNDTPnbVNN6XzsuuFP
+ dze74WfW8jlO7sz+46miiHYA+CZe4XnsnVlw1y+TeBzccCpxqH0iQ0RpFfVGEYvUUGPA
+ Sx0yT12gLj9GixSnutUPO1n+oewfAWzQ+OmR/WRdchyH5PkTSm8M4P/+RaPuwzbOF3m6
+ StIQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErG3+iT25BM11iFBo4JUHwOvFxM7Xt0huy1+vmlp542J1WDJlpX3A3zi5isiH3HkYZJwii1Mx57WXcw=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHX0vJP7bkpGUlWZ9wOCdWlGH+pX3m1k3J6XaZp47sG/6Wid9Jb
- M5WfW659KQq6dpHNZedNkTLruf0LMZ4z6oAHMG4xgDz7DredmXNKbocu
-X-Gm-Gg: AZFdTZdt1o3w2uetotK3XsTPpec/p7v5ntNMrHKwJjhczzaRTXuOCY+6br+h0n9Up0Y
- 8lR5dOSwnknmDfOyEMIGfx+rwwf/hwVR4oNIUyn6r8kTKGkIbQ5QDbudETUsaGR08b/MPD4JhcT
- CSwBTlX/fOu8PIJd6J085O2XAhQ+IN0UR5pBLNdvDOIfLGxCWVADygUOt4IWiMBVLbi4JQI3tNr
- gBoZgDMcXTuQOFSmIRyU7+uYF+Yio9oOeXYcBBEg9mWNOgE8kammS4bUKoZosnyo1lehOclON1m
- zDsW/RnxC2UzrDvE9GAOxx2DncJ4l4THjMcndKDOzqYfbdRwPxRL8tXaUigHgSH9mW3WwijgSIJ
- gUUgFtCKDtaqmGdn1CbIhZ2AZQ4dKCVriiwOW5ENdNdkqlx7r9G9VB2OoPYk1hwD3DiHPQ5yTpP
- t6WhQZDQ5VPP5c73JaQwUpcDTmE/0U+T+NsXSUxfAHYE3Ny9Br4WQzXrf5OBPRWFOrz1AtwFYUf
- Nm00U2skTGHKr2mh9fQPDNblvitJH8cGcFdiFr6l2Z7Lq4Vtwa6tont+XFx5NXJa2OufWkLUxhY
- dgX5z2iY7sgbntJakc4ahIqmPVE7CYSTCq4xMwzwSyAiHbvFD6I=
-X-Received: by 2002:a2e:be09:0:b0:3c0:d19e:a12a with SMTP id
- 38308e7fff4ca-3c25452558fmr70157801fa.19.1798790163548; 
- Thu, 31 Dec 2026 23:56:03 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145]) by smtp.gmail.com with ESMTPSA id
- 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.56.01
+ AL+hErH4bMYCQ01x9WvkUWtN0ABtUYVyfvcgnjqpwalP7iuG4cWeJV40deKyyyELY80tD+X3cQSdq+WbSQc=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFk7bscoYWw8V9QMa9zc58gSYCSyMdXDQzxdyDJCU5xANQCaYmL
+ 8NOAbaXzCZxT+kWrt7M6LNc6a0sHtKnX3pzjD41Ioex6TGrEbENou+cD
+X-Gm-Gg: AZFdTZfaa+FSDoYLAGj9jK6W1o5BEqozdpzoTim8tiCJHaapVCgawejswvyPxGYFq2c
+ mOSyLn3aPHENer1LJ0LDy4RsMwGk5IUTVWumWGsRk7KiTPSCRHFlBqGzFkw/ZIMmi8B3CXrASlY
+ OWekLqrnM28CmhTsOFk21uTvxsnpGLw+y/4VNdl7RAOuqkhQrvO0AyKmGRiGtrrjsMEVXs+MBJQ
+ I3jlJqoQOoM4W5+DNE7tsTnpSVAbo1UtaZ5MTs8VOh8kTs4dUkVCTUhzZcDEaX4dS3ZUCy7tKYw
+ 9INxHc0aMnsi29qQ2hJ/8vTn1KiSIHPTmZoHD2QjQhLljQuYo4QN/dEiVO02Z6euyMPkIucNRAM
+ sq6krtGKOlsZk0Vgp734m774ZYfVh2PQiC9g8aWSyONtiW3sPlxpXk/HgNQW/WaoBvOLPb90e3f
+ vMU/CjbE+z4aVObQwqgXQx9x4GRg2IvKDZ53CXPL/YpzaEFAgYe0JUdaR0OlwSECm/L6d8OmUyF
+ RV6AYNMPGK3kRXjk3SLiBc8an0uuC8Q4d2cLP1+IDQLjqZNC/M5rRRIIc9zLKQ4d9Txd313xpg0
+ BifOn4pIhbWMMeDfBoni7AE2lC27h8NPU82DIEdaTCEfaZnefjF9Abs2Au/GCqX4VoNQ63mPHw=
+ =
+X-Received: by 2002:a05:7022:b185:20b0:1b7:721e:ec1d with SMTP id
+ a92af1059eb24-1c9adca511amr43372429c88.0.1798787129364; 
+ Thu, 31 Dec 2026 23:05:29 -0800 (PST)
+Received: from fedora (104.160.45.111.16clouds.com. [104.160.45.111])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1c452cdfcaesm102525630c88.2.2026.12.31.23.05.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 23:56:03 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
- Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org
-Subject: [PATCH 0/2] drm/tegra: dpaux: handle probe failures
-Date: Fri,  1 Jan 2027 11:45:53 +0400
-Message-Id: <20270101074555.132-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+ Thu, 31 Dec 2026 23:05:29 -0800 (PST)
+From: =?UTF-8?q?=E5=9D=87=E8=BF=9C?= <lijunyuan482@gmail.com>
+To: paulk@sys-base.io
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/logicvc: Fix OF node leak on layer init failure
+Date: Fri,  1 Jan 2027 15:05:17 +0800
+Message-ID: <20270101070517.384331-1-lijunyuan482@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -84,21 +84,46 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These patches address two tegra_dpaux_probe() failures. Patch 1 publishes
-the DPAUX entry only after AUX bus population succeeds. Patch 2 returns
-a runtime-resume error without leaking a PM reference.
+for_each_child_of_node() takes a reference on the current child and
+only drops it when the iterator advances. logicvc_layers_init()
+already of_node_put()s layers_node when logicvc_layer_init() fails,
+but it leaves the loop with goto error without dropping layer_node.
+That leaks the child's extra refcount on layer probe failure.
 
-AI helped review and draft the changes. QEMU/KUnit checked AUX lookup
-visibility and an injected resume failure; no Tegra board or concurrent
-probe was tested.
+Put the current child before leaving the loop. The error path does
+not of_node_put() layer nodes stored on successfully registered
+layers, and logicvc_layer_init() fails before list_add_tail(), so
+this is not a double-put.
+
+Compiled drivers/gpu/drm/logicvc/logicvc_layer.o with W=1. This was
+not runtime-tested; no LogiCVC hardware was available.
+
+Fixes: efeeaefe9be5 ("drm: Add support for the LogiCVC display controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: 均远 <lijunyuan482@gmail.com>
 ---
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+ drivers/gpu/drm/logicvc/logicvc_layer.c | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/drivers/gpu/drm/logicvc/logicvc_layer.c b/drivers/gpu/drm/logicvc/logicvc_layer.c
+index 86976a78d18e..887549a581b0 100644
+--- a/drivers/gpu/drm/logicvc/logicvc_layer.c
++++ b/drivers/gpu/drm/logicvc/logicvc_layer.c
+@@ -613,6 +613,7 @@ int logicvc_layers_init(struct logicvc_drm *logicvc)
+ 
+ 		ret = logicvc_layer_init(logicvc, layer_node, index);
+ 		if (ret) {
++			of_node_put(layer_node);
+ 			of_node_put(layers_node);
+ 			goto error;
+ 		}
+-- 
+2.51.0
