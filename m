@@ -2,94 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911DC606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA9E606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oa+vOWT3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wf3vtWFb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7F06510E543;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77B4C10E50A;
 	Sat,  2 Jan 2027 10:47:59 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21B6E10E943
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:19:02 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bdb10988eeso64296245e9.1
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:19:02 -0800 (PST)
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com
+ [209.85.208.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA6B410E1B4
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 07:57:09 +0000 (UTC)
+Received: by mail-lj1-f170.google.com with SMTP id
+ 38308e7fff4ca-3c344338b16so80653611fa.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:57:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762740; x=1799367540; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Ft1aT41OQVMgG37Q0ddd/nr0wUtwUMSD4yHNev/WTw4=;
- b=oa+vOWT3xwAtn82FXpRnxUNB16/p3zDNcUKsQKO4Nw2GONHx17x7X58+Sy+oUlBdJh
- qnGEPqP4Idn5lK9SQHjM8pffFfZrrK3fE4bLyjJQIw2KUzxPGGAK/GLOYWvkyCxhJ/J9
- jdcoG4zJ7dvu2Iy1JWyZaH2+SoaWul3pliETFrk8aaNe5mFZiSTTNujdrRHxeq5KS3kU
- Jg5LEV8tkSkKT0QGlCt5u0Gro7+7hN1PtT+VUZHftJm/mfDSnrlPPa60+9PotudDEynw
- hawrjo1HicGICR20ONDqBjso4YyQBF9pqrBT5dpcxGLWUQJYADrdUYPleJd1SNKxY+kV
- H7hA==
+ d=gmail.com; s=20260707; t=1798790228; x=1799395028; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=aa5yGH4Le0P4R+hUyL486gmqCONESZWo6TdUl2y+zWA=;
+ b=wf3vtWFb/fA0iHyUD6PO06aDTIG9hWySrGrYQgUAZuRUSatLY9OJOAVGtKkouP679Z
+ WMhMPXpyCZTvx1aOjs+C2g9RR99ynWTFHHf3haD2mGU7NABZRRoAxPEBm6p1u8AkXZGI
+ yOoetWMLRS3U3VTFn7s7fod8Jbu9IjrEKaX7Qx/DHU/qQi8wgEiMDxwQA43rHMavuWLi
+ yMyk7wKP5yciuf1cTBCqjF5/Sp8whA4UOezj0I76zuRS3fqe3rSRlu72kTK88Oc8ADKQ
+ HW+sod/TIlPLZW7hcWND3Gb0l57Zzvs99ZxUQCT8CNxMgA6mR+EmwfusXTcXopSAcCpI
+ S/XQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762740; x=1799367540;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798790228; x=1799395028;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ft1aT41OQVMgG37Q0ddd/nr0wUtwUMSD4yHNev/WTw4=;
- b=VJ1cwEwFc2SXF9/1r8C9M5TyCYwbPJdFmgySWunHsGgU88T1kFYUs0uTN5DilY5Cbz
- Ph6yJZyDFUTfEhyFpOecGrEKOWIONR3SYuu8oQhaG1Cw74VZ5pfOM73tCEXXGNwqvBCi
- jif10VcqlSVeWxzmtIFP7uQulStjm95+OV+61ySkX3tRDJK4PdVdh0JlW27NHByZE2JN
- gCrD7bPZtyqu6fbQa/e9YvUBFdDEMVSeCuGWk+Zft+3WD1l5+5Wb6dm2QffhIfGjVXRr
- 1tEHftuWT4qKVnqeyTe42A0/+CWc7uNiJWFQVFfYh93xjK88oWpigN5huZGDpZRMx6PI
- L3dw==
+ bh=aa5yGH4Le0P4R+hUyL486gmqCONESZWo6TdUl2y+zWA=;
+ b=JJaPdRVrYXOHp6BkRddq5gpwcmWRk1SSV78f5PP0y3T3w4yI6fbM6M8b9tmueuIXko
+ pBNaxD+FYax9VAKFgTyhfR2H6qmRe+2UkyFZtM9YNoyz2IgHWVk9oaUjHfBYPVePzi/J
+ Aj1CUWl4VyOAQAWwlUs9F9M9gcDkjXW51ZxqnXQA2eHD0yJqD7jZOvXXaTzNEnwIjT2W
+ M7hUHfICJ6DCPNGBIXaaWVJq2oRL4PbtSl3qwNdl9I11p8ykekpt9OENmJgekhcz1iPC
+ 2+GChIM2QcJJYxcAc8FwRtJBzu7I0oyQ5LKekSy8JdN1Az3CHtBkbK0ZRZiT/vyPL0+L
+ hBQA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHKZy139j9IYIrp4qdPvQTwaaOnrYPMXEQ1jt7kNtpSBVUG3BTLrqg2AzWBGpllJe8Q7OOkcBWX/tE=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHncZvPSe7UL4ojaQxaaK3yxSXkp71F5e++tniQIQpLhSeJJCaZ
- uI0oP+i0IKvfjVauuKHig5cxM6dbHELc0IFX6RuSwNxFrI4lhGcPXeWY
-X-Gm-Gg: AZFdTZcP3F8aM8uqNQQzkpMKI/ZzLNo4N3DPxShef8XF6fqBwic1s+RebL2Sjt9MP4U
- k1Vp23YrP58EDFLR4k+K4ZWhCFrqYurmCr+bJYH9I1WiWzwrxxFhRDpa4XHEsp1Y5DG6Ox/w3w2
- mK/TceUdlhrZD1GUIR8Up19X21/BYdA+5c/F+eWNKbUWT3yGnavEt21hTV142+72YAz6t+L02lO
- iwwz1UnP9UO3Zmv30QYl+khlIzFV1Wfru7BUXoTPu9OWnD41pTu+2O0OaNakG/HBx4PvnKDA444
- PbxbKmkJDGDJcYgHBNOREKVyAaHJsn/gVGqBYuiMTehJY88AJbfDiqJ8NWYLW9QC7ZakBOX2b/1
- ym4v/hSaXhtgSUPS2pT0ClPBpOzXPCJ11azxhyxo/J4fAXWhOgLuQD3R8unfHD0jh+6lpM8W/wD
- +NkLq4yagTwreSFqNpK2oHE4O8fD2OojRMqzrTFJ7vP9GNFlZlAw2pzfMNuOGnvZj2O9QBDfxYJ
- hKlrYJS5NdIKOfw/N4Pjk3FYf+ef63JdZCWjqeObwslb/wJ2OiRKmu2pcr35AN9cCmYBKQHUF/F
- th2vAFiJWidgGN2OePfm6jpsrdn+uolXXcFX8onZFpxzATXhQgbw97eYSlzRBbuBGfh+Tm1HR0d
- 0Iiw=
-X-Received: by 2002:a05:600d:18:b0:4bd:d53c:a399 with SMTP id
- 5b1f17b1804b1-4bdd53ca3b2mr386017285e9.27.1798762740494; 
- Thu, 31 Dec 2026 16:19:00 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb101d0a1sm975646145e9.5.2026.12.31.16.18.59
+ AL+hErGrd3/F/xsSXHvW9ZqRGno9gto0MloqLLmSSsmPaCYekOYQcvq6LpRpldkaPcDncgqPyufM+9hE9Ag=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGOdW6lzC3Ku6yqvkhQskukKOlhlRFtVqqXOCO04dGKbhnCNQaV
+ itt+TyDM/iqmI/HCWZ+e0lNTmpqteCrDekqyGqvxSydOY1a3uaZuQtuH
+X-Gm-Gg: AZFdTZenlS7ygcMaP6gcxLLe2BiKeEHuQLm7FNNJZNC5O9hkl8rov0ex8Q7x95E6EVt
+ PnwmD2o7nxyecWpmzc/PEA2pLM+av78cUQS+lOHYTqEVxgJV+yFbu9ahFU5wTXfkN8Pqw9u4Kma
+ 7n7ps9QixKDzCRZtKDAFSZuhP/B6cemoKdPybYK7HtN9vcXC2BmGetWiK6m4/g7lXDc6h660bU7
+ Rb1KmG0vGoDhqBom/8Xt0fjHXjhM/PqJr2yfFB+jsZo0cUoMPPjMxbuBdBOz91agYV20lK0ZUfe
+ fD3Ztak3QHP7QvLXBk3VWS+g/iAVGLxFPnbr5zITUeXBMPJccHbmbYmT+LZRyAZEkyQP2vM/nPi
+ EZxZPecF3//aJDeYtIRLAbVjkKRmOS+3VsTqyS4FyeLtzmJoWWUgdQrkgjBOaGK86AbaQGS0f1C
+ 5tZs/tbjnSDdk9+1Q5FUbtT0IUx2GxztWm/hAiGIYGxfSvp4PBnMOwWQmlvboLIXFSbED30qi5k
+ nQVunbU6TXDLwtRaoCjTc+sCvxAUvxIyUpqEHpotpjuL86PwpQ5dSYkabmCFVoJtsscW0RXYpSd
+ Sso8NqxlJUmqUxXkI6+50G/w3hFChaRKLjuXvk3/AvHaMIXqXzo=
+X-Received: by 2002:a05:651c:211c:b0:3c3:a938:164d with SMTP id
+ 38308e7fff4ca-3c3a938172bmr56528101fa.1.1798790227967; 
+ Thu, 31 Dec 2026 23:57:07 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145]) by smtp.gmail.com with ESMTPSA id
+ 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.57.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:19:00 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:18:52 +0300
-Subject: [PATCH 2/2] drm/v3d: Don't map a BO twice in two-BO CPU jobs
+ Thu, 31 Dec 2026 23:57:07 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Liu Ying <victor.liu@nxp.com>, Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH 2/2] drm/bridge: ite-it6263: report unknown on HPD error
+Date: Fri,  1 Jan 2027 11:45:56 +0400
+Message-Id: <20270101074556.154-3-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270101074556.154-1-liu1298662399@gmail.com>
+References: <20270101074556.154-1-liu1298662399@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-v3d-cpu-job-vmap-v1-2-e7332258d572@gmail.com>
-References: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
-In-Reply-To: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
-To: Melissa Wen <mwen@igalia.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762736; l=2525;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=kxbW8yFQg3Dwj25Mb75qXp6rvLkgBmsy5MCen8LYnUM=;
- b=kNa+3yTrj1tK01ybJ6TYDOS4fsqI5PRx5bww1Ow/F2/HNk3cIbyVJ4KQ2TUi1375L7RGd1tGH
- JW/E0M8dZaSBrk4PslxG+7faTMbs7KYhCzlIB1qllwocsY2PnoqpeZN
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,83 +91,44 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v3d_rewrite_csd_job_wg_counts_from_indirect() maps job->base.bo[0] and
-the indirect CSD BO, and v3d_copy_query_results() maps bo[0] and bo[1].
-Nothing stops userspace from passing the same GEM handle for both.
+it6263_detect() uses val after regmap_read() fails. Since val was not
+initialized, an I2C error can be reported as either a connected or a
+disconnected HDMI sink.
 
-In that case both v3d_get_bo_vaddr() calls store into the same
-bo->vaddr. The second vmap() overwrites the first address, and the
-first mapping is never unmapped. The first v3d_put_bo_vaddr() then
-unmaps the second mapping and clears bo->vaddr, so the second put is a
-vunmap(NULL) no-op.
+Return connector_status_unknown if the HPD register cannot be read.
+Keep the existing connected/disconnected decisions for successful
+reads.
 
-Each such job leaks a vmalloc area and its vm_struct. A render node
-client can repeat the submission and use up the vmalloc space, which is
-small on 32-bit Raspberry Pi kernels.
+AI helped review and draft the changes. QEMU/KUnit injected a read
+failure into detect; no sink was emulated.
 
-Map and unmap the second BO only when it differs from the first one.
-
-Fixes: 18b8413b25b7 ("drm/v3d: Create a CPU job extension for a indirect CSD job")
-Fixes: 6745f3e44a20 ("drm/v3d: Create a CPU job extension to copy timestamp query to a buffer")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Fixes: 049723628716 ("drm/bridge: Add ITE IT6263 LVDS to HDMI converter")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/gpu/drm/v3d/v3d_sched.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Validation: ARM64 object and i.MX93 FRDM DTB with M57 applied;
+QEMU/KUnit synthetic HPD read failure. No IT6263 board test.
 
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index ced02a7401..fcdde4501e 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -424,7 +424,9 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
- 	u32 num_batches, *wg_counts;
+diff --git a/drivers/gpu/drm/bridge/ite-it6263.c b/drivers/gpu/drm/bridge/ite-it6263.c
+index 7fbab47aa832..646b9133362e 100644
+--- a/drivers/gpu/drm/bridge/ite-it6263.c
++++ b/drivers/gpu/drm/bridge/ite-it6263.c
+@@ -512,8 +512,12 @@ static inline void it6263_hdmi_config(struct it6263 *it)
+ static enum drm_connector_status it6263_detect(struct it6263 *it)
+ {
+ 	unsigned int val;
++	int ret;
++
++	ret = regmap_read(it->hdmi_regmap, HDMI_REG_SYS_STATUS, &val);
++	if (ret)
++		return connector_status_unknown;
  
- 	v3d_get_bo_vaddr(bo);
--	v3d_get_bo_vaddr(indirect);
-+	/* Userspace may pass the same BO twice. Map it only once. */
-+	if (indirect != bo)
-+		v3d_get_bo_vaddr(indirect);
- 
- 	wg_counts = (uint32_t *)(bo->vaddr + indirect_csd->offset);
- 
-@@ -455,7 +457,8 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
- 	}
- 
- unmap_bo:
--	v3d_put_bo_vaddr(indirect);
-+	if (indirect != bo)
-+		v3d_put_bo_vaddr(indirect);
- 	v3d_put_bo_vaddr(bo);
- }
- 
-@@ -533,7 +536,9 @@ v3d_copy_query_results(struct v3d_cpu_job *job)
- 	int i;
- 
- 	v3d_get_bo_vaddr(bo);
--	v3d_get_bo_vaddr(timestamp);
-+	/* Userspace may pass the same BO twice. Map it only once. */
-+	if (timestamp != bo)
-+		v3d_get_bo_vaddr(timestamp);
- 
- 	data = ((u8 *)bo->vaddr) + copy->offset;
- 
-@@ -555,7 +560,8 @@ v3d_copy_query_results(struct v3d_cpu_job *job)
- 		dma_fence_put(fence);
- 	}
- 
--	v3d_put_bo_vaddr(timestamp);
-+	if (timestamp != bo)
-+		v3d_put_bo_vaddr(timestamp);
- 	v3d_put_bo_vaddr(bo);
- }
- 
-
--- 
-2.98.0
+-	regmap_read(it->hdmi_regmap, HDMI_REG_SYS_STATUS, &val);
+ 	if (val & HPDETECT)
+ 		return connector_status_connected;
+ 	else
 
