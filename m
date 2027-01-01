@@ -2,45 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B494B606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 15:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE2D606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 15:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/GtlDHk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHHmZ0vO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 225E610E288;
-	Fri,  1 Jan 2027 15:38:07 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0815110E288
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:38:01 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B08FE43A89;
- Fri,  1 Jan 2027 15:38:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFF61F000C4;
- Fri,  1 Jan 2027 15:38:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798817880;
- bh=eD5fs5k0dxR+XHgafx3YfWRyNDewdc4pDhjU8yYBZGs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=X/GtlDHkooI6ljlUHQI4MSoYWIHMRx1MU2WEVEqgCRLmjVkenoTFEPjBliuSZEdtW
- AGip97kmUS8SdyidJp/6iIUvCcw1c+9jmqiYOMP/K7CjcsUVzO60FXSOQGgAzqzBTc
- YUo/rZVVpcUvcHVQY9PGuH+z5RbDugcZEiPQDVvLsPD0ylXmV6osX8no9Hd6mVPfVS
- H2eL9z7xXE3He//t12DH7sL8RLHtF+ukBJASOdrcwoBRXzDGSbL0FfF3Yt33oIsDuk
- Hy5jqCUcUin9sg7FzJj+czzkJVfGEseE9UpkpErPdn46MT6NuILsk5ESiIDsnR3qdF
- WTbaMO/2vtcWw==
-Message-ID: <sashiko-outbox-294824@kernel.org>
-From: sashiko-bot@kernel.org
+	by gabe.freedesktop.org (Postfix) with ESMTP id A4F1510E529;
+	Fri,  1 Jan 2027 15:45:42 +0000 (UTC)
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com
+ [74.125.82.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4DCD910E045
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:45:36 +0000 (UTC)
+Received: by mail-dy1-f175.google.com with SMTP id
+ 5a478bee46e88-38aa42d64daso14838470eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 07:45:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798818335; x=1799423135; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=GYhlNqMSCpbueLEBNyYQ7r1ZTSB+131vsl1s3RH21uU=;
+ b=LHHmZ0vOvJhKcpDmr1+pNvSKlp0SgivB8xhLe2Jeofry+ynP0yrANCmmGUBHtuDaHS
+ sdKJrgBZ/4JW9CfUlLL23TOiUNuGzRFl0AzkR3hwQUZddTVn9GUiioVfOpcOAi+qULMo
+ Yq4UMeQnZPhJm0hWfddhd1QOsansYxDMy82TmAqL3zNneeZCTx+o4Dk1WLPKHrnXAQgO
+ 4M04ApYBb0Vp0x5hcvB7X1PTTAHi4RwIlDquxsf9MnmL4qrsc1VCLAGuCT4YxJm0lj30
+ P2ggrqCf698QUzkZCM7t337ysv8CBnqafkqv9fAyUZHmxgrfeka6tmi2Li3iHcLxV5cS
+ TiGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798818335; x=1799423135;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=GYhlNqMSCpbueLEBNyYQ7r1ZTSB+131vsl1s3RH21uU=;
+ b=l7g9J/znNfbprRaQ2tMDcYRzGbf6eSEilS33sddcPr05EdMeFGAhLvKgBSM96fhC7r
+ wEof1LUprJEWEdEaQhlU4GUfGTKGacdbpd5ldxzldjlBRzs30UbmsCpTybZWDxEApiRE
+ Y58hKH/TxfRXq8mJZQBwAXB+JJ1xgqxzOMHmE30ozo1TJ5daQl4J9/nsIFRtgP6TT1Rp
+ GRE0lkq+ncrj2hvYlFyqiT1n+Oc2vqI9JzkVWTb1I1f78k+u9dEVR9wWgqMBBhF2wO0D
+ CmaNa1xtylX/GaxzHVosfuTe6uTYNbGmztc35Xpg5IK/WFrTxOsi/feKnh4BYSXvDMQO
+ plOw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFpTCMsUjPixOVqF61itaO4NI887UzNHdF1IBfvF/mxIGZg8X5uc4iyyUT1+Mskxp7s6q4DCNBmFfA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHhwHBgXu+b2xZKrbmfQ7pSjURzbibq/gjlZkEELktRwyN3l4Pq
+ z1PkaENIXqFJh1NUHjqpYyFbA3y/pqlG03SSMNlV33ltTmoEkDcRnevNbNwV
+X-Gm-Gg: AZFdTZdHbPEdvy2HblmjWxT7MYXVFpf9v3p4sit81ccaewVReST0AAeSFKlVh1qUakd
+ iO80hlc6QtlzhMrnRyoa8RrzkuS20pHGvV4ET3+Nfix2+oqljrejAHSAXFvuD/ss/AoIwwWC1Vy
+ IbHdhdnSSjIn9C2i3pGfbqvrkAQSOGQhYqJ0Dof0avee03HuSbcUm0Hcl+jB8BvlF+WxRZvGFPG
+ eJ6p4rhnkkssXM1iiYVda7XG+rATW9O0gqb/d8RZ9kEqCL5kvVSQF32DYsxXWcorpQs/Q3RY9Bj
+ SNIcREw0KRLmb8dKURgiqwFwXMDX4pBXvt37i2bKJApyW1VLTgKEUHZblI8lADJ/bYeFUln0ANj
+ GIZihRFb9vS2gmU2fh+ltMTx+b1hOgzv9br4XVKP2PShYkSItlfkaLeoCyIpWznIkGZh/UEzTC9
+ pPr+SpLHraR6QaJGHu+tbePouui+8JIGqfXDRQLnkYaNCoXIElsWXdQQvP5EyTIzNiqa5oP3v7o
+ 2Z0oMSGUNdxasOPevKWPtqHbY8ZDzgA0eOD27bUiJh6Es53tLX88XiGAfDl1dJTmm1dv8CxhIN1
+ 6eA3MDbqUlYktw02fhMuVIxxVbVy5RFSKDzz7k4d0q5uu3mOQsJWGYG/mpRRqw==
+X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id
+ 5a478bee46e88-38b27835666mr48174807eec.25.1798818335340; 
+ Fri, 01 Jan 2027 07:45:35 -0800 (PST)
+Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38d0f373596sm103855842eec.16.2027.01.01.07.45.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 07:45:34 -0800 (PST)
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: robh@kernel.org,
+	tomeu@tomeuvizoso.net,
+	dri-devel@lists.freedesktop.org
 Subject: Re: [PATCH v2 1/2] accel: ethosu: Fix race between job timeout and
  completion
-To: "Nguyen Cong Thanh" <congthanh.ml.2509@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270101152414.685388-2-congthanh.ml.2509@gmail.com>
+Date: Fri,  1 Jan 2027 22:45:28 +0700
+Message-ID: <20270101154528.696486-1-congthanh.ml.2509@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.2
+In-Reply-To: <sashiko-outbox-294824@kernel.org>
 References: <20270101152414.685388-1-congthanh.ml.2509@gmail.com>
  <20270101152414.685388-2-congthanh.ml.2509@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <sashiko-outbox-294824@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 15:37:58 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,100 +88,21 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] accel/ethosu: ethosu_job_timedout() leaves IRQ enabled across
-  check and reset
---
+On Fri, 01 Jan 2027 15:37:58 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can leaving dev->irq enabled after synchronize_irq() still allow a late IRQ
+> to perform unclocked MMIO during pm_runtime_force_suspend()?
 
-commit 44a8169376561bbfe5089d17da5c178e10885528
-Author: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+This race is not new: the current code also power cycles the NPU with the
+IRQ enabled. Patch 2 avoids the power cycle unless the soft reset fails.
 
-accel: ethosu: Fix race between job timeout and completion
-
-This commit pauses the scheduler workqueues and calls synchronize_irq() in
-ethosu_job_timedout() before checking whether the timed-out job has already
-signaled, and adds a second synchronize_irq() after resetting the NPU.
-
-> diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/eth=
-osu_job.c
-> index d4fc71436caef..2cfb9b40058ad 100644
-> --- a/drivers/accel/ethosu/ethosu_job.c
-> +++ b/drivers/accel/ethosu/ethosu_job.c
-> @@ -294,6 +294,14 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(s=
-truct drm_sched_job *bad)
->  			return DRM_GPU_SCHED_STAT_NO_HANG;
->  	}
-> =20
-> +	/* The job may have completed by now. Do not let the next one start. */
-> +	drm_sched_wqueue_stop(&dev->sched);
-> +	synchronize_irq(dev->irq);
-> +	if (dma_fence_is_signaled(&bad->s_fence->finished)) {
-> +		drm_sched_wqueue_start(&dev->sched);
-> +		return DRM_GPU_SCHED_STAT_NO_HANG;
-> +	}
-> +
->  	dev_err(dev->base.dev, "NPU sched timed out: NPU %s, cmdstream offset 0=
-x%x: 0x%x\n",
->  		running ? "running" : "stopped",
->  		cmdaddr, bocmds[cmdaddr / 4]);
-> @@ -306,6 +314,9 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(st=
-ruct drm_sched_job *bad)
->  	pm_runtime_force_suspend(dev->base.dev);
->  	pm_runtime_force_resume(dev->base.dev);
-> =20
-> +	/* A late IRQ must not complete the next job. */
-> +	synchronize_irq(dev->irq);
-> +
->  	/* Restart the scheduler */
->  	drm_sched_start(&dev->sched, 0);
-
-[Severity: High]
-Can leaving dev->irq enabled after synchronize_irq() still allow a late IRQ
-to perform unclocked MMIO during pm_runtime_force_suspend()?
-
-synchronize_irq() only waits for handlers already in flight, so the still
-running NPU can raise an IRQ right after the fence check:
-
-CPU0                                CPU1
-ethosu_job_timedout()
-  synchronize_irq(dev->irq)
-  dma_fence_is_signaled(...) -> 0
-  ...
-  pm_runtime_force_suspend()
-    clk_bulk_disable_unprepare()
-                                    ethosu_job_irq_handler()
-                                      readl_relaxed(NPU_REG_STATUS)
-                                        <-- unclocked MMIO
-
-ethosu_device_suspend() gates the NPU clocks via clk_bulk_disable_unprepare=
-()
-while ethosu_job_irq_handler() or ethosu_job_handle_irq() can still access
-NPU_REG_STATUS and NPU_REG_CMD.  On ARM64 SoCs such as i.MX93 this can cause
-an external abort (SError) or bus hang.
-
-The second synchronize_irq() runs after pm_runtime_force_resume(), so it
-cannot prevent unclocked MMIO during suspend.
-
-Separately, if a completion IRQ arrives during dev_err() or drm_sched_stop(=
-),
-ethosu_job_handle_irq() signals job->done_fence while ethosu_job_timedout()
-still logs a timeout error and resets the NPU.
-
-Since dev->irq is requested exclusively, calling disable_irq(dev->irq) befo=
-re
-the dma_fence_is_signaled() check and re-enabling it on the early return and
-after the reset would close both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101152414.6853=
-88-1-congthanh.ml.2509@gmail.com?part=3D1
+Disabling the IRQ is what v1 did, and it led to the enable_irq() issue you
+reported there.
