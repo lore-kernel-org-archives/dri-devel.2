@@ -2,95 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF1F606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C34606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8Uwf85F
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=llS0y3cP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A27F10E9EB;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 78CB510EA0B;
 	Sat,  2 Jan 2027 10:48:05 +0000 (UTC)
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
- [209.85.221.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C4FCD10F551
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:19:49 +0000 (UTC)
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-4efc3dab70bso4548000f8f.3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:19:49 -0800 (PST)
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
+ [74.125.82.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3255010E4C8
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:26:46 +0000 (UTC)
+Received: by mail-dy1-f172.google.com with SMTP id
+ 5a478bee46e88-38abd922fc3so14142147eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 07:26:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762788; x=1799367588; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1798817205; x=1799422005; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=KikSCr1gGzMRNe2T+GI8imAYiJVOTDd9YlpAgbO1yk4=;
- b=y8Uwf85FGXpe7gy/4/jp2USahRM3joSBLTlBXyVLaKo3hPwe/MR3aEmn1b4Z2DX3oL
- rMKaHNIe3EPa442+fxnGVmn6dIVGtIqLLbVdmMsckuMzDK2tcrP9eb5UyFAQBA4LjOx6
- s6ttXTBkrRWqq4cdrz2JpeAclyepNKQuY2SXvBqDFBSv24oQSSAdVjIt3kru6PpJHcMj
- ByK/qMOc+stOTGEoNo5Abc4R/Iu8nMlDaB8aDGcGakjykTjoI40VdVRQNRUVXYjZn78E
- sdXrd5PPPk+6dsiCoYeiffrevqKEs2Xg+XQLmkB4VE6FoM+grSq+LYsw52+oZxBrNNjM
- zvfw==
+ bh=XGiYjsRP+LNlCzCwFlBus1YturzqHS/ri92ul6bZ9HU=;
+ b=llS0y3cPOrNiEGcnGTE57HpUqAJmWClMm77QFqFiCb+gZYopVuQst824hVofny6OUR
+ fr1mVZpP5NxteqiKbI0OqO1o2zW8bxVBKdELdsCKB+Z2g9DfruwkNj2JyyLMmUhsran6
+ hfxvKynJeExguuuilFJ8qQkQ/ZHZ2jNTw+hVfcLHS6wKskDGkxiH969d2IBSvNkzExlI
+ CT/A/CbzZFJuH7/CaDrjjfZSfBMmkEiZR1SX4AmFbIBfsJcn75vwH1JwNlDhaiKNDWpe
+ sk9l/JGTrCpdpO2QiYNT7b0t5eYZIxeKuey21gE3cGMH01mX2HBih4lK2/rnuKqUVngH
+ UTuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762788; x=1799367588;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=KikSCr1gGzMRNe2T+GI8imAYiJVOTDd9YlpAgbO1yk4=;
- b=UzMsslUvp8XiKlynns2oItBRlVfLNilrX78MLNM+EXtIzTr2upGP1prMXQOtOLfg7O
- ExnyAWqc7jaVXJqpppghSEYh3bpI7Vpe9jy8dOIONby1y2vv7YzZsPLKTFQPya/1lpw2
- re/EfSS2T9DuGUFJvR19AwBlbDQTknlin2AEysZAkbX0BgOy543Z+i2JHiBdZvzT76zi
- JGobhIVucZM0SktUSYP/jF5hcVdt4AC4+79BN72SvrAlAdQe8Ik+6D9cK+hlGXqQ41Uf
- XBaNcoimCcnbzw5cxH8QZaLL4ggxPK8uXvDZweJ4IUIXdUP/s47B0YCNQxw8jp/0OCjD
- Jkgw==
+ d=1e100.net; s=20260707; t=1798817205; x=1799422005;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XGiYjsRP+LNlCzCwFlBus1YturzqHS/ri92ul6bZ9HU=;
+ b=q7yWL34xC60Mu2HDCg1sd/Rtqk22U/B+RNqN6GMXAb3EE4+A8THG4LX8n941qbA60p
+ n7FSD5SJ4PpFmcw1oDmtYqD6R3vBUyynTkIheDWz+EvJfaKux7b0vjFnGPQOAdnWw9rl
+ BkV6fKX7/o2EqW9l9Mu+5ZkGfwJFqoqc6UHJwQ7bvEGH3lvTqkzxFS0rHRgsRcsQ++/y
+ WTWG1xCf3X9HUulcfDue6fUk6tkbCckOWpG7cSnlROqruyPYCBYwQAU9Z5pey0+prfus
+ 8gzXYmvjjK8+sNsgglrqC2ZvJ79JpBJtltWvOy0MUG0PNvbDsjuFsp6GKp8kMIkIzTJO
+ ZJbA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEY8Kajl9NKmezNdEb+7GkrHCGv8rV3EzOJjOI0CnEZEaPNLpFtWfqLuIPgPSETCoz92pD5xUOJpyY=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEcG9cRj642+fEl+pJsNExcvH3u3HGglpgXMmB/lyENH9wRh83p
- UdZMRTqVoApPHG4bAgHF956sNLTX/sAGy6rcwvKNAH+117d0w7s/mkBS
-X-Gm-Gg: AZFdTZcdWmCPLiUMTsP+i7AHWW7FfzIOyiBBJ1hUuu2xzrWJOYd8tjrY1/Dx9RI9BtP
- PQzhLUcfPPVIipy3uweUDAWD3JfV0yefwALsgftzndxSJL+G8yRAE5kcid/BeD6rtolnst06R+4
- RwsAfdhHr9gpGUd1qjvFIUgzuhumpmxjRryWVOotGk6VmtO144tExmeh46DYaOOQl5qWDuxgdJB
- szxXebXQu/csYM8duGpRQy9iHqIa35R3fWq7fQFBpidE9+M4yjcNMGk5PikoBZ+0/IGF8B6sB3e
- bnerisrrWo31LrIIQKF69DjoxBtaS0pzJEKJcaUyeULXhwE0xw9E6swy817oGsBjYJmhczeofTv
- UC3D0iYiD9ZmRhGmSLQ7p0llFNXYSvopbPsuzpa0q5hVmJmnl5pEfAIU1yz6oVvKGsb8dPKSLUt
- pc6KMsDp7mMXCeTX4HeIET6nHY86uWWER/jJhuOAQEMjYu7j0WYEJ5WzRnSoAC3Pwv5r2PuWKB8
- CphnVuHcOiCKsEo/MyIdTqVo9dSJOMUIXBjhYq9Ma3g20KxUgesOrmEStcFwMGx/o6usQ6BStow
- 834/0FitKCCRyDi2vwaIG8O4vgwXJFnIGRFa7Hfd6rq/4Vy1SMOJIg27Eg==
-X-Received: by 2002:a05:6000:4510:b0:4f1:53c1:2c8f with SMTP id
- ffacd0b85a97d-4f153c13119mr24143648f8f.8.1798762788142; 
- Thu, 31 Dec 2026 16:19:48 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
+ AL+hErFww0PmwcWqti3ClwQIKYwH7+KPCuNPNd7XbbLHrqhHCnw/GpRvaDQuBb10jzt6trBICXz7LV2s6Z0=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHD/sGxlDb+L6smusaP2cRh3sJBeNpmGi+sEMvDx2j4gYvsvO/v
+ WaS8JsK4jgI0AgL9y6g9/aiEfNlDIWcxiG+0Ka6EPVAPq1caV4RAhuKw
+X-Gm-Gg: AZFdTZcr2GN8Ou4mFwlx170OXMVsZUsUZJWORf23AKzcEc+ZEw9jGt0OiXfHZjNZYX8
+ /4TjGMA6AgfFUn64Y9I4x6la4adJ8/kybPl3MMpv/Hxmb1SjkkRBtNGn0MPmaElGmkNG88y+Lvw
+ ccJ6KjOJaFIySXiQumHlnOoMpO/HKZNbWBg9ZybKH50PeowSzoK0wc5vhlosc4Z5DIRPMJVpDbF
+ MGLx7hVb/egYN5mwuEUKtuxA0f61ME84R178dVolJjiHim370cpPFytGrnKLHcnermhUHhmKLZq
+ 0aKIL7hZBXswxyWGRaOgksWJR7BtJqCSw8ch1RY5zguAnWfAzZxwxOZ60TM8gqOP1BMUE+xMVj3
+ kWQXNo73TCl9344djWqiDwg6PRtvIOdqt+fg9Jt88iwyg/1S/O8QjYWJD7UhJAxOqklDqUPNJ7H
+ R/usoLMOhaj3J/q2elQqmsaOcCjZS2LzLVNr4oQbiCnpsvBSFmAQvRvCknUM2F5Xw3fNEiY6IUw
+ o+iHcpyvDhMHOSz0w6E+Apbe4PsEFSJD7NINYwX0/Wl/O+LpIjl9ydgW/J7OiUAQHOnCmDYh/Rt
+ by+oGjzWe0oLhNYX6pwNoYBuSEDo7E1sNbbYaA9vCmtjf7SKZ8E+DpYz5qVv0QgYxaQeOemDebG
+ Fn1up5h6MdX7vG/Pn
+X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id
+ 5a478bee46e88-38b27845c59mr46345479eec.10.1798817205249; 
+ Fri, 01 Jan 2027 07:26:45 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net
+ ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4effb00e476sm58929030f8f.41.2026.12.31.16.19.46
+ 5a478bee46e88-38ab4b131c0sm127173639eec.4.2027.01.01.07.26.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:19:47 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:19:39 +0300
-Subject: [PATCH 2/2] drm/imagination: Require the free list address to be
- the start of its mapping
+ Fri, 01 Jan 2027 07:26:44 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Arun Iyengar <aiyengar1990@gmail.com>,
+ Sidong Yang <sidong.yang@furiosa.ai>, Gyeyoung Baek <gye976@gmail.com>,
+ Igor Paunovic <royalnet026@gmail.com>, Jiaxing Hu <gahing@gahingwoo.com>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/2] accel/rocket: Release the devres of a core before its
+ slot goes away
+Date: Fri,  1 Jan 2027 20:56:26 +0530
+Message-ID: <20270101152618.a7f8f0c4ee84b9d2@lapis-mainline>
+In-Reply-To: <20270101152618.1e69f08d28578c16@lapis-mainline>
+References: <20270101152618.1e69f08d28578c16@lapis-mainline>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-pvr-free-list-grow-v1-2-847827ac9784@gmail.com>
-References: <20270101-pvr-free-list-grow-v1-0-847827ac9784@gmail.com>
-In-Reply-To: <20270101-pvr-free-list-grow-v1-0-847827ac9784@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>
-Cc: imagination@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762783; l=3569;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=mLc/GZh1hN18LllLm3axLwdF07FdVs+I6bAj5jp9tEs=;
- b=5fWwclgv1J4VtMaR90x2C7wQ4jRThhkqq1rpxJRa51cjOp0ksxSVL9gbbOtXl0g0xBuwYZ30C
- iUZwcFRFo53BmsxEkp109xG85ODXot8SGWRdyvlu87G2xSqB6RncABy
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,95 +93,76 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pvr_vm_find_gem_object() is documented to take the device address at the
-start of the object's mapping, but it returns whichever mapping contains
-the address, together with the size of the whole mapping.
-free_list_create_kernel_structure() then checks max_pages against that
-size, while the firmware is given free_list_gpu_addr itself as the base
-of the free list. With an address in the middle of a mapping, the
-firmware's view of the free list extends past the end of the mapping,
-into whatever userspace has mapped next to it, possibly a buffer it can
-write from the CPU. The physical page addresses the PM hardware works
-with would then come from userspace, which is what requiring
-DRM_PVR_BO_PM_FW_PROTECT is meant to prevent.
+The resets, the clocks and the interrupt handler of a core are devres of
+the core's own device and point into rdev->cores, which is devres of the
+DRM device. When the last core is removed, or the only one fails to
+probe, that array is freed before the driver core releases them:
 
-The kernel also writes the page addresses from the start of the object
-(pvr_gem_object_vmap()), so a mapping that starts at a non-zero offset in
-the object leaves the firmware reading entries the kernel never wrote.
+  BUG: KASAN: slab-use-after-free in devm_reset_control_bulk_release+0xbc/0xf0
+   devm_reset_control_bulk_release
+   release_nodes
+   devres_release_all
+   device_unbind_cleanup
+   really_probe
 
-Make pvr_vm_find_gem_object() match its documentation and only return
-the object when the address is the start of a mapping, and require the
-free list mapping to start at offset 0 in the object.
+Open a devres group per core in rocket_probe() and release it in the
+probe error path and in rocket_remove(), while the array is still there.
+An early error return leaves the group open; the driver core releases it
+together with everything else when probe fails.
 
-Mesa allocates the free list as its own buffer object, mapped from offset
-0 at the start of its VMA (pvr_free_list_create() and pvr_bo_alloc()), so
-it isn't affected.
-
-Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT create and destroy ioctls")
+Fixes: 349a91af66d6 ("accel/rocket: release the shared device's devres on teardown")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_free_list.c | 9 ++++++++-
- drivers/gpu/drm/imagination/pvr_vm.c        | 2 +-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ drivers/accel/rocket/rocket_drv.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
-index 286b91cd14..535f75a96e 100644
---- a/drivers/gpu/drm/imagination/pvr_free_list.c
-+++ b/drivers/gpu/drm/imagination/pvr_free_list.c
-@@ -53,6 +53,7 @@ free_list_create_kernel_structure(struct pvr_file *pvr_file,
- {
- 	struct pvr_gem_object *free_list_obj;
- 	struct pvr_vm_context *vm_ctx;
-+	u64 free_list_offset;
- 	u64 free_list_size;
- 	int err;
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index 40d2966f767b..816248b62628 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -185,6 +185,14 @@ static int rocket_probe(struct platform_device *pdev)
  
-@@ -74,14 +75,20 @@ free_list_create_kernel_structure(struct pvr_file *pvr_file,
- 		return -EINVAL;
- 
- 	free_list_obj = pvr_vm_find_gem_object(vm_ctx, args->free_list_gpu_addr,
--					       NULL, &free_list_size);
-+					       &free_list_offset, &free_list_size);
- 	if (!free_list_obj) {
- 		err = -EINVAL;
- 		goto err_put_vm_context;
- 	}
+ 	guard(mutex)(&rocket_cores_lock);
  
 +	/*
-+	 * The pages are written from the start of the object, and the
-+	 * firmware reads them from free_list_gpu_addr, so the mapping has to
-+	 * start at the beginning of the object.
++	 * The resets, clocks and interrupt of a core are devres of its own
++	 * device and point into rdev->cores: group them, to release them while
++	 * that array is still there.
 +	 */
- 	if ((free_list_obj->flags & DRM_PVR_BO_ALLOW_CPU_USERSPACE_ACCESS) ||
- 	    !(free_list_obj->flags & DRM_PVR_BO_PM_FW_PROTECT) ||
-+	    free_list_offset ||
- 	    free_list_size < (args->max_num_pages * FREE_LIST_ENTRY_SIZE)) {
- 		err = -EINVAL;
- 		goto err_put_free_list_obj;
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
-index 7b9701466c..ae5c6a27ef 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm.c
-@@ -1166,7 +1166,7 @@ pvr_vm_find_gem_object(struct pvr_vm_context *vm_ctx, u64 device_addr,
- 	mutex_lock(&vm_ctx->lock);
++	if (!devres_open_group(&pdev->dev, pdev, GFP_KERNEL))
++		return -ENOMEM;
++
+ 	if (rdev == NULL) {
+ 		/* First core probing, initialize DRM device. */
+ 		rdev_group = devres_open_group(&drm_dev->dev, NULL, GFP_KERNEL);
+@@ -213,8 +221,10 @@ static int rocket_probe(struct platform_device *pdev)
+ 	rdev->num_cores++;
  
- 	va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr, device_addr, 1);
--	if (!va)
-+	if (!va || va->va.addr != device_addr)
- 		goto err_unlock;
+ 	ret = rocket_core_init(&rdev->cores[core]);
++	devres_close_group(&pdev->dev, pdev);
+ 	if (ret) {
+ 		rdev->num_cores--;
++		devres_release_group(&pdev->dev, pdev);
  
- 	pvr_obj = gem_to_pvr_gem(va->gem.obj);
-
+ 		if (rdev->num_cores == 0) {
+ 			rocket_device_fini(rdev);
+@@ -241,6 +251,7 @@ static void rocket_remove(struct platform_device *pdev)
+ 
+ 	rocket_core_fini(&rdev->cores[core]);
+ 	rdev->num_cores--;
++	devres_release_group(dev, pdev);
+ 
+ 	if (rdev->num_cores == 0) {
+ 		/* Last core removed, deinitialize DRM device. */
 -- 
 2.98.0
 
