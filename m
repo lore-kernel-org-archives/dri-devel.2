@@ -2,79 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F73606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468D9606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbCEd5S/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QKR+6Wmn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9EA6210EAE6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9044D10EADE;
 	Sat,  2 Jan 2027 10:50:09 +0000 (UTC)
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com
- [209.85.215.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDF6A10E1B4
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 08:05:03 +0000 (UTC)
-Received: by mail-pg1-f175.google.com with SMTP id
- 41be03b00d2f7-ce3ef8368d2so4909760a12.0
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 00:05:03 -0800 (PST)
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com
+ [209.85.208.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D679010E1B4
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 07:56:57 +0000 (UTC)
+Received: by mail-lj1-f182.google.com with SMTP id
+ 38308e7fff4ca-3c50f9a4c51so41358501fa.0
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 23:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798790703; x=1799395503; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
- b=BbCEd5S/zMWY+FaYrGCZLhDA5qcFRjCRTFz+q1QogyzvUqfs1aj4dIH1RPohziP85K
- tjhTJDd7e3g8F2kwWUPzZ1nZniFiyT7r5G8SRx+ZlPlm+DUh7rJ+KAEbtqJjKC7qorYE
- 6NLfxEIrXbDBoTTRQ61EVgTkyzv0O1ZtE81DipphkH0dSiW7pyr0uwwrSpS4NbmNcm/B
- DaoXn9V6+d+piqWeh7/3dfRYcl4bGdsxnRbsuVC6ZNoyOZttjdiIxMbzTIaL9TAYvbze
- oIAamQn3oY5HTqneoBHAw+ddBPcGNaMo3DsiylSPbZJ8Yv+zBqRNQItmx3fYRw3xcCNb
- Yuow==
+ d=gmail.com; s=20260707; t=1798790216; x=1799395016; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=yR7CCcxBu1OrV3OHp/QtZN95PHNIV4+REfo+qVt0+C8=;
+ b=QKR+6Wmn/59iQ+/Y6AE3ddexl3GZi86/dZb0nH2TMSaerncmJAqzYD/4yjQp7Ip9Oa
+ z/CTY6Gxmn3ocorr9+M3ddQxdqwqfnFauHbtHqL9p9zcFj5vtuKXpfpRHSyxIrjLSLvY
+ IrtmUPZ++1x4EB8QOYbh0El5LStuvS15l6Fy37j8V8zdX+aF7aevQbvjff4cGQBjVFzV
+ ZcOwhtxpi/xv7rotFnb4W4856h1OzpsvGZqkLlDhrD71Bfjd6Yo5nwnRCr+ifUPZpvmx
+ NlPU4X1quOjppEFqMAL+d7iIAXDJcTtdMOlyNM7gD1FPq2FiRF8ZWCQ7c4tb27Ug/ZP3
+ BWHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798790703; x=1799395503;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
- b=EsNBEoOs49hFSwmaP4jfx/NKky0xSkLKfqAehuau7Iqb1hiwEQD5pHY94kblK29OPr
- QV7hwRj/rH537yNyMhoy+Qsaidc6RLHYf06Oz1XcrjhRUa3FiEhz6tAeVYnw1wBQkZCg
- a1XrUnqYFU9ZnlltP0QjX5pk7BBLKkTmUYzjvlWuPUZh2uh7nF3qPvRJ58Vx9BvfsBpU
- m15LTmMJ6wQD0ES6ABWOgdSie3IBQJMqMDX21rZpTQGD8L8T8/BSpjDsyYmQ3uvvjXgL
- 1DkP04UWduLEp7Hk029+ui4rvgUe4OByLgrnieEVQZ9euhqvaa9p/CzIHr2GyGwVOdmp
- tubw==
+ d=1e100.net; s=20260707; t=1798790216; x=1799395016;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=yR7CCcxBu1OrV3OHp/QtZN95PHNIV4+REfo+qVt0+C8=;
+ b=IMk+v4o5EtGJCKGwnDgoWu0PpTqHVQr9Th9lrTcU2a7SMu3FZmJJihWc8qVYF6dpCh
+ Be9EZFd32qsopgm78HDw9LDhBKSSvVTZIClsD6wwCSMG1tUx6L28qmzu3MY3OUc/h6xl
+ EbTAkWsqSXd0h1+lTfOdR7B8wsU0QEbbhqiYeR/clSatWTG8EyFjfeu1WBBvXLezjY6G
+ hmYhKJ8/WDnFKQvdKMJ4CTZfG7JUQddSz3N8033cWccuTg3+sWSpp1BMsFKxJQeS/8ZN
+ 2Dm3tk3X6CXGI/7PknDYPoWPoKuf6f1Gj8rt/kYGzDVjwOHqoaAXDYnndxakg5KAzDB9
+ hhew==
 X-Forwarded-Encrypted: i=1;
- AL+hErGC+T0d2Wauq2R2w6322ZzJSA7y/1Aln0U9GuNjjAhnhFu5wKExrXT0i6WZfgqTWMs/Y+QnRF8tHLo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH4dIr1+xFNqmj43YW+kp/qfk4RvuarayS3zQKFQOZiPwvBCqdc
- uj65karzQMtE4y3u2ibzL1aVwTASwpDqDhKt3EqQFMb4zyEPEkn3xklX
-X-Gm-Gg: AZFdTZfdeMtw5y72eCg8AtxaUbIXHz5VOgBPp1CQVDWOmmhya7rJKQWpNR0MaDiAjkd
- a7IrJuB846TSDyoBdR4j5qlJ0RiWTovt5XmyiuAzUxf04Wp6cKVxGQVH5+f9SoSmekAqqhwe7yr
- zB2Ues8mHV730rbPC99qCeRUDI9yJHQzT8/HAlFNmjkgWBGrquI6qb4WElX1PTB2zGq1FXtDoir
- +a/wnqpSqWvH+aSCuigZpFp3u36q/YU6D5lrbEIh7v2Bj6azaPXdrRcjFjxJHVdQ7R6SdBtVUc3
- PhzgLY2zIAYgiwhyltEJiBjJP/t91aPiw/elq7a9XTutHtG3SBnMOHV/AcWZI9EdEM9zns7tMKS
- N2Uglul3el6dVp5rnWFZ/5VrviQvvO0M18ynSegaOS5DMMTvv/B5dwz4o67FVCjEV59DUY1tTMC
- SVPrtImktN0GIaX5JqrNmYXyqD6TwW3KN7UbTS/Ov9YUrUj8CxD1ug+Tz5T7hgrc/g8WA0d2umM
- N/VZSmpoGXX0dAqrlQbUS43jw/5KklyWS4+175lo6abE6ZtvRWSKMafhRNvogc7frMJwbQHcTLa
- 5kKcew3q8+ru//vzPJmrbQjFDWRfvULZhpkx7f1QptbExA7LfKCm39DRMYu6GI+PYX866Ud/yvB
- E/T1isfXQc+c/6Yva2RHBAer/UmaAyrWTxKcKBYPmrkB9Uq21zKZ8cMJuAZXJ/hrEI+d1w74hto
- 3GqDEKBSiGSaLWYQ4Gcg==
-X-Received: by 2002:a17:90a:6c96:b0:3bc:4f6f:e42 with SMTP id
- 98e67ed59e1d1-3bc4f6f1496mr6211030a91.20.1798790702932; 
- Fri, 01 Jan 2027 00:05:02 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb815599a7sm60554951a91.5.2027.01.01.00.05.00
+ AL+hErFx8SEUrKCgvH7myCCmYUGR7Wxi5GbNhuJ1y6ShDO49u1g0NePKHa88zxPTeU0wPRvbRNZusQhCTAE=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHmbwF7GXzQ4DHtjwBhRzBUjoX63k6pLhJSBFzdLOs1cjgoNJM9
+ kzTpQPL0MDqqHqHOFsCwBFdiNb4u06nyPwqrAqcjrJjmeCbHZXaOhx4S7OXdZQzFI5eF4g==
+X-Gm-Gg: AZFdTZebYzB6pASDSHhx02IG3vtBRA5u9tru7UJBHftliREmgEzixVVCsfjn9kVXYeg
+ puMJ33ib3ZClAbvrgcjP6vEWhkYvQffQ9+UhJucd+loJzYmFjAE+kRsg8XFmUgHWNwNCaOPbFec
+ D6k7XQYBD/zZV1wIZBC9s3IMm4MzC6KZWMBUYCx36Dm7muqxPSy4085efO1a/439/Hr+L6K/4n8
+ dHGCYsN7De4Jd5OZdNiIlq0pl7YkpYmh2s2PJwLu62SL51tCzP+jeXBWeEtchRc3rvJYZEcFZR6
+ 2Oese5/agKOnb1pvAmIsRwXh69+ztHgCKryn7kbo4Qli2CCDm3bsm7YkMDbUiukwS0snotUaQII
+ s8mJ1NmiK/5etPUunu8yDcVgMmFnDqrLODNKOKiqs3ST4mI0hpCzdszQs1l6EI03U21bPXisyh0
+ bZ5Kq6MQPF/rvjo1bEafk6gHnClWMCDAyj+qyv5Bb9t7F/SA6FDSVk7+PVnwf217N3yRR4J/rpy
+ 6M+VFbFU2+tyUJ5wHMtTkQ6WQJscB/K1u1xwMwdgsfHepIQyx0uaUj7F+VWfCyTfZClqR9Gx3Ze
+ hLrXFnYGdBl0BlDXIDb8b44CsI0FJheW6AuguQkoUJbnb0YFs/4=
+X-Received: by 2002:a05:651c:a336:b0:3c0:d19e:a12c with SMTP id
+ 38308e7fff4ca-3c25367e765mr70386311fa.5.1798790215758; 
+ Thu, 31 Dec 2026 23:56:55 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145]) by smtp.gmail.com with ESMTPSA id
+ 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.56.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 00:05:02 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com
-Cc: deller@gmx.de, mka@chromium.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org
-Subject: [PATCH] backlight: pwm_bl: Use the interval count for the linearity
- check
-Date: Fri,  1 Jan 2027 17:04:56 +0900
-Message-ID: <20270101080456.2304-1-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+ Thu, 31 Dec 2026 23:56:54 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Liu Ying <victor.liu@nxp.com>, Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH 1/2] drm/bridge: ite-it6263: check DDC transfers
+Date: Fri,  1 Jan 2027 11:45:55 +0400
+Message-Id: <20270101074556.154-2-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270101074556.154-1-liu1298662399@gmail.com>
+References: <20270101074556.154-1-liu1298662399@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -91,50 +91,95 @@ Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pwm_backlight_is_linear() divides the difference between the last
-and first brightness levels by the number of levels. This
-underestimates the slope and can cause a linear table to be reported
-as non-linear through the backlight scale attribute in sysfs.
+The IT6263 EDID callback ignores DDC setup write and FIFO read errors.
+A failed FIFO read can reuse an earlier byte and still return a full
+EDID block; a failed setup write can leave the following read using
+stale DDC state.
 
-For example, the AM3517 EVM has 11 levels from 0 to 100 in steps
-of 10. At index 6 the driver predicts 54 instead of 60. The error
-of 6 exceeds the allowed margin of 5.
+Return the first failed transfer and check the poll result before its
+output value. Do not return an EDID block assembled after an I2C error.
 
-Divide by the number of intervals instead. Use a divisor of one for
-a single level, where there are no intervals to check.
+AI helped review and draft the changes. QEMU/KUnit injected failures
+into seven writes and one FIFO read.
 
-Fixes: c0b64faf0fe6 ("backlight: pwm_bl: Set scale type for brightness curves specified in the DT")
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
+Fixes: 049723628716 ("drm/bridge: Add ITE IT6263 LVDS to HDMI converter")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-I used Coevon to trace the scale calculation and Codex to help find
-the issue, prepare this patch, test it and write the description.
+Validation: ARM64 object and i.MX93 FRDM DTB; QEMU/KUnit seven DDC
+writes and one FIFO read injection. No IT6263 board test.
 
-I cross-compiled pwm_bl.o for ARM and ran the extracted C function
-before and after the change with brightness levels read from the
-compiled DTBs. The AM3517 EVM and Dserve DSRV9703C tables changed
-from non-linear to linear. The Anbernic RG Nano table remained
-non-linear. A single-level test still returned linear.
-
-No hardware testing.
-
- drivers/video/backlight/pwm_bl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/backlight/pwm_bl.c b/drivers/video/backlight/pwm_bl.c
-index 3ad71ee36..8b2818eec 100644
---- a/drivers/video/backlight/pwm_bl.c
-+++ b/drivers/video/backlight/pwm_bl.c
-@@ -377,7 +377,7 @@ static bool pwm_backlight_is_linear(struct platform_pwm_backlight_data *data)
- 	 * as (max_val - min_val) == nlevels the error at max_val is less
- 	 * than 1%.
- 	 */
--	unsigned int slope = (128 * (max_val - min_val)) / nlevels;
-+	unsigned int slope = (128 * (max_val - min_val)) / (nlevels - 1 ?: 1);
- 	unsigned int margin = (max_val - min_val) / 20; /* 5% */
- 	int i;
+diff --git a/drivers/gpu/drm/bridge/ite-it6263.c b/drivers/gpu/drm/bridge/ite-it6263.c
+index e8e0197171e1..7fbab47aa832 100644
+--- a/drivers/gpu/drm/bridge/ite-it6263.c
++++ b/drivers/gpu/drm/bridge/ite-it6263.c
+@@ -529,13 +529,21 @@ static int it6263_read_edid(void *data, u8 *buf, unsigned int block, size_t len)
+ 	unsigned int count, val;
+ 	int ret;
  
+-	regmap_write(regmap, HDMI_REG_DDC_MASTER_CTRL, MASTER_SEL_HOST);
+-	regmap_write(regmap, HDMI_REG_DDC_HEADER, DDC_ADDR << 1);
+-	regmap_write(regmap, HDMI_REG_DDC_EDIDSEG, segment);
++	ret = regmap_write(regmap, HDMI_REG_DDC_MASTER_CTRL, MASTER_SEL_HOST);
++	if (ret)
++		return ret;
++	ret = regmap_write(regmap, HDMI_REG_DDC_HEADER, DDC_ADDR << 1);
++	if (ret)
++		return ret;
++	ret = regmap_write(regmap, HDMI_REG_DDC_EDIDSEG, segment);
++	if (ret)
++		return ret;
+ 
+ 	while (len) {
+ 		/* clear DDC FIFO */
+-		regmap_write(regmap, HDMI_REG_DDC_CMD, DDC_CMD_FIFO_CLR);
++		ret = regmap_write(regmap, HDMI_REG_DDC_CMD, DDC_CMD_FIFO_CLR);
++		if (ret)
++			return ret;
+ 
+ 		ret = regmap_read_poll_timeout(regmap, HDMI_REG_DDC_STATUS,
+ 					       val, val & DDC_DONE,
+@@ -548,9 +556,15 @@ static int it6263_read_edid(void *data, u8 *buf, unsigned int block, size_t len)
+ 		count = len > HDMI_DDC_FIFO_BYTES ? HDMI_DDC_FIFO_BYTES : len;
+ 
+ 		/* fire the read command */
+-		regmap_write(regmap, HDMI_REG_DDC_REQOFF, start);
+-		regmap_write(regmap, HDMI_REG_DDC_REQCOUNT, count);
+-		regmap_write(regmap, HDMI_REG_DDC_CMD, DDC_CMD_EDID_READ);
++		ret = regmap_write(regmap, HDMI_REG_DDC_REQOFF, start);
++		if (ret)
++			return ret;
++		ret = regmap_write(regmap, HDMI_REG_DDC_REQCOUNT, count);
++		if (ret)
++			return ret;
++		ret = regmap_write(regmap, HDMI_REG_DDC_CMD, DDC_CMD_EDID_READ);
++		if (ret)
++			return ret;
+ 
+ 		start += count;
+ 		len -= count;
+@@ -558,7 +572,7 @@ static int it6263_read_edid(void *data, u8 *buf, unsigned int block, size_t len)
+ 		ret = regmap_read_poll_timeout(regmap, HDMI_REG_DDC_STATUS, val,
+ 					       val & (DDC_DONE | DDC_ERROR),
+ 					       20000, 250000);
+-		if (ret && !(val & DDC_ERROR)) {
++		if (ret) {
+ 			dev_err(it->dev, "failed to read EDID:%d\n", ret);
+ 			return ret;
+ 		}
+@@ -570,7 +584,9 @@ static int it6263_read_edid(void *data, u8 *buf, unsigned int block, size_t len)
+ 
+ 		/* cache to buffer */
+ 		for (; count > 0; count--) {
+-			regmap_read(regmap, HDMI_REG_DDC_READFIFO, &val);
++			ret = regmap_read(regmap, HDMI_REG_DDC_READFIFO, &val);
++			if (ret)
++				return ret;
+ 			*(buf++) = val;
+ 		}
+ 	}
+
