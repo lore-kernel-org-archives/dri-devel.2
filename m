@@ -2,73 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978AF606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 12:23:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC385606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 12:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJ8WLIsE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGalWm3L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A62510E42B;
-	Fri,  1 Jan 2027 12:23:36 +0000 (UTC)
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
- [209.85.210.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5AA210E42B
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 12:23:29 +0000 (UTC)
-Received: by mail-pf1-f176.google.com with SMTP id
- d2e1a72fcca58-8e9cec84da4so6012451b3a.3
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 04:23:29 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1122810E0BF;
+	Fri,  1 Jan 2027 12:23:39 +0000 (UTC)
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com
+ [209.85.210.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9323510E0BF
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 12:23:32 +0000 (UTC)
+Received: by mail-pf1-f181.google.com with SMTP id
+ d2e1a72fcca58-8f2ca837d99so3135102b3a.3
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 04:23:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798806209; x=1799411009; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798806212; x=1799411012; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YUO+ZLcdQEjNr10ZwHyyLzlnCjlSk/PXuNua2Pu35PE=;
- b=JJ8WLIsE+jr5XVvtH1yKbXZrq/N6OBR/wq7g9OO3TbYeTX/UMYQCh+dCnoy4eSzb1m
- Q/GYJZFVFHiGiwIh99eaWTqmOEcwmmKvF1AbuErY3U2cisbzjMtF4Eu9Z1EVupuHUgwl
- Wpt8Yw7D0Z0oB8wLWcDmQPVQ1mS0lbb8So81WVkcv5EkqU1PAD5RETXDu2EVK/V+VkYo
- k2UMRdjhg81TNe4pza0MQwMqyuZKwJPFcw2TVkbwWM4aWuZhJCIbuj0rjWsZnaZnwBf4
- A/RYU8FfsxAOS4kfh032HyIl7B0phhE2R+A2MaryynlCI+HuaJAPXjYacceqi9Pn93/R
- 6dXA==
+ bh=L+2s5UWxYLacF8zTx+YbWv7YKMI8Op1PdUS6Vk8mV7c=;
+ b=ZGalWm3LKSq+zjXhaT6V30PaYCdFvghd5WxeHzS+9Qm9ilLR1nED3+t8jt+dKOYyE7
+ cUi6+GM+jE12/kcVdHOpFtUGmK6NjIfy+dVbinoWoLsLZgNDBq8U1sTHHsPR+tAOtpWr
+ AtQCqxKc1M+yKBcw82ELcxPSAH5Nr+PdQ1mDOUInc66rCTvyM6bPH13YBU+EgKG+lp73
+ uAfwedvJK0KJexAgA01wHkkjJ5zNADpGgdSWmwaPK9vhsb143bM0nPJTSlBfL/9BMmMT
+ Jtuzlz3vTEoV6TkL8KbXz22UcVQPEMCkiZlveqk6+QTh7988Y+lmqDgAlRkH3q4VjESP
+ 7FQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798806209; x=1799411009;
+ d=1e100.net; s=20260707; t=1798806212; x=1799411012;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YUO+ZLcdQEjNr10ZwHyyLzlnCjlSk/PXuNua2Pu35PE=;
- b=JvNQ1xq0DCL9WnnGdgMg+FlDZmNpCG0JCPnAc2IlBVAT8nvTwrY46ZmGA2D7Nbhs3i
- iB4h4HzVkkV2cLtMtCzPiJzYnY0OfIhmLVxV/vPjkzBC9B/y/JrjMQNVc/egnoq7nm+r
- rweZVMHOthzIIHhpL4bSgEZovqndYmQTkObtsLlY/M6ubs9CQItf4gqo6KKxS7DY9gHa
- WgiagxwLngvoTDfvI/pFaiDfdG80GEsFp57rlvH4t9qy90eyASnY/jpKvLM/CAT1xQsI
- fonfxg/uvHuP4ycxUEsgUMrSlLyUGCFYz6JNgPhfcVEltZNRxb22chIww8gcNOWX1sKB
- 0TPA==
+ bh=L+2s5UWxYLacF8zTx+YbWv7YKMI8Op1PdUS6Vk8mV7c=;
+ b=vabKGIXf2kVknOy6v7019TMbjU3ecF6CDNaBjE3XQFqIl8KohnyEdyFuOTz/t2I3aU
+ 9IeDG5Ma0rWSMb8Vxm/K7hr6iigpjlv2nt8mngROJUHC2JiCFvEC3e4guqXVcgNjqLxN
+ SjMsycYYSIAAtJSR9Ji/TdnGthbUvrxRn3Wf2NfCoxLHJHbU4ukbmUZ/idxnutKB7yFD
+ pmVYV7K66DjcARRp6BaC+ImKmwtNdPLZy2hugeYHHRGHjT6/NtY0rhb307ZxlkrdO3cS
+ nKyt/w5Yv5hawU51/3LgwTXSMBQPCikFYOvUyX4NqXGrPufcBGG195ZLzAKWVC+CkGvc
+ vh+Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErE4MQGDrxp82m3uv01VWxQjN3rNjQG8ZB+oVncVPFAvJlBAshSx9RqO/uJsS5UtGaEDqeypi/NoYyo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFNIIoJffnCQetcBg8HptjctJbe5JOYJj+CAyOAOkhyAF4V+DJz
- 0cGY1pNlO0kg+hDwOvQYEMPFy3XnFrW/7DciaJ9EzJmBOxMw2W0jnG4=
-X-Gm-Gg: AZFdTZcoQZemIxImIy/bSIWK1tVLsyVd5CpRTR5LIkgaBbCNUqusp383zTo/Ll8uDQY
- NiGaw5NiGZy4xvJC0V2NO3AvQ2SQZq9ktaAQ+YOGGUhE/cJQz/38xerMR5YUyKLcYixspLgofhb
- Ww9wuMhVOxBj87FZLfEH8rRvnf34KzavWdMXmBqzjdY/ntnuDV4Gt6bhdtsHbon8r5fI62f8R8P
- p6csVFTDhUvh8omkemuiThs/14++MmOpau1g8BIL72N0Yk3kL9xRgU0UdK8EAKdU+JWh2/iOPOL
- QWuaQzSyvQ4hNKNgrg6mK+qCcq2gtoIXhxX1iis8jSl471FmFSQhL65h3aObdzDWiu838JMwpbB
- sxXlpOLapmy9DoGtbhcAMvN1OBJOnSBhg1oxdxShCQ/nbVHbGOrFtmBa6RWbfWfX5X/fJcG4XIz
- y9wUBq76jVjT/NCafBHIkghK5k3xcUY5/r9Twa51FWdENetob/S3d7U7QwbC/iroxbqralqBng8
- XByXdSlHZmf35zrovtEA6OnmebnQzXXS+sNCPpv0ThHsCvbbB5BIqoMBjZd+xm//ZKFhYQIwPSP
- R0PYtnxybXy/QJkqJ/fAKaNPuF45qS4e4xHuZ9rV+OXx91HnToGikQY+HKr/wg==
-X-Received: by 2002:a05:6a00:2c86:b0:8e2:4cf:d44c with SMTP id
- d2e1a72fcca58-8f274da3718mr25261730b3a.17.1798806209156; 
- Fri, 01 Jan 2027 04:23:29 -0800 (PST)
+ AL+hErHCDSRBNYw+m2VlIuvtY60bfNUNTEJdxI1dndle0Kwd1g0UYwquvhOEhmnTviHVktjwrjc9Mh1cIX8=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHkRX9jLhgM+qkdICjMPReJngcaiWLZL5gEd6w5rSLrZZ1BGsYh
+ rSh7ZGTmv0INZbZzzVEx1eQejWrpB9mPKFdf15OgyBKYttGtIGJyC7E=
+X-Gm-Gg: AZFdTZez+s9EqvxdIUDYMfxFjZH70cytGTqDLabp3clwurqIOxWByQeuqaDnsA3YNQ0
+ zOIeFRcB69dABL+kUNS37bY5VeoEsQ17tKP7wINgL8Ipy5cICmxcz8un1ryrsMFM2BnPQRbakVz
+ /IKvZ/rN6zL4CmIt3hTkry97CzASjdhScfRgMgOktgvwG0jeZJefp2PMyMopHTTGbvSEjov7MRT
+ GIMO9cMPC/UfSuncTRi1ugfij+wRkUJ84hum6ADlRM2JACMUVlovlXEsaqdsZgl4yZ8liNzvPfT
+ aOfGtkfH6sxm6KFLP77M43dl8yLAg1uNJpBz8jORhLm25bP7w7byhcKf9//MOg04aUggBw56TVq
+ at1JkK9b3HkBcRG2G9Wxj7KJN9MbSfH2jRiaWz53/HdQG80NDgv553/4D9Q3kzqcEtONg+dQIMX
+ +mSLlA0UUIp8TdTA808HdHoBUReMytlyhCkAB46dxHLrkZolP0rkgYn6d8tbRTeFIxYbqc/9Kca
+ usvUImvHAMzxYc5iNmWxwq9M3lm9CMD7fhEKIFD5X92LIswg62fEi+H50RUvD8RrrPap2yKW0YH
+ nWuoIlvUBQHREyYmBAFtE4UaRP8mfhlIqgfjbjhehWwqriX+/AOrauFZ4dgNwg==
+X-Received: by 2002:a05:6a00:4f89:b0:8e3:1dbe:2bc0 with SMTP id
+ d2e1a72fcca58-8f274c6bd15mr26283980b3a.19.1798806211988; 
+ Fri, 01 Jan 2027 04:23:31 -0800 (PST)
 Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f2462525e9sm29075211b3a.21.2027.01.01.04.23.26
+ d2e1a72fcca58-8f2462525e9sm29075211b3a.21.2027.01.01.04.23.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 04:23:28 -0800 (PST)
+ Fri, 01 Jan 2027 04:23:31 -0800 (PST)
 From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
 To: robh@kernel.org,
 	tomeu@tomeuvizoso.net
 Cc: ogabbay@kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 1/2] accel: ethosu: Fix race between job timeout and completion
-Date: Fri,  1 Jan 2027 19:23:21 +0700
-Message-ID: <20270101122322.637080-2-congthanh.ml.2509@gmail.com>
+Subject: [PATCH 2/2] accel: ethosu: Use a soft reset on job timeout
+Date: Fri,  1 Jan 2027 19:23:22 +0700
+Message-ID: <20270101122322.637080-3-congthanh.ml.2509@gmail.com>
 X-Mailer: git-send-email 2.51.0.windows.2
 In-Reply-To: <20270101122322.637080-1-congthanh.ml.2509@gmail.com>
 References: <20270101122322.637080-1-congthanh.ml.2509@gmail.com>
@@ -94,44 +94,72 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a job completes while ethosu_job_timedout() runs, the next job starts
-and gets cancelled instead, even if it belongs to another process.
+The timeout handler power cycles the NPU while it may still be running.
+On i.MX93, this can hang the whole SoC. Without CONFIG_PM_SLEEP,
+pm_runtime_force_resume() is a stub, so the NPU also stays off and later
+submits can fail with -EACCES.
 
-Disable the IRQ and return early if the job has already completed.
+Use ethosu_reset() instead. According to the Ethos-U65 TRM, a soft reset
+waits for all AXI transactions to complete. Only power cycle the NPU if
+the soft reset fails.
 
 Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
 ---
- drivers/accel/ethosu/ethosu_job.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/accel/ethosu/ethosu_drv.c |  2 +-
+ drivers/accel/ethosu/ethosu_drv.h |  3 +++
+ drivers/accel/ethosu/ethosu_job.c | 10 +++++++---
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
+index 6ae941ebb956..3e6c787368ad 100644
+--- a/drivers/accel/ethosu/ethosu_drv.c
++++ b/drivers/accel/ethosu/ethosu_drv.c
+@@ -216,7 +216,7 @@ static const struct drm_driver ethosu_drm_driver = {
+ #define U85_MEM_ATTR0_CFG	0x00000000
+ #define U85_MEM_ATTR2_CFG	0x000000b7
+ 
+-static int ethosu_reset(struct ethosu_device *ethosudev)
++int ethosu_reset(struct ethosu_device *ethosudev)
+ {
+ 	int ret;
+ 	u32 reg;
+diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
+index 2193bc51d425..6d2e2afddfd2 100644
+--- a/drivers/accel/ethosu/ethosu_drv.h
++++ b/drivers/accel/ethosu/ethosu_drv.h
+@@ -49,6 +49,9 @@ struct ethosu_perfmon {
+ 	u64 values[] __counted_by(ncounters);
+ };
+ 
++/* ethosu_drv.c */
++int ethosu_reset(struct ethosu_device *ethosudev);
++
+ /* ethosu_perfmon.c */
+ void ethosu_perfmon_get(struct ethosu_perfmon *perfmon);
+ void ethosu_perfmon_put(struct ethosu_perfmon *perfmon);
 diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
-index 820d9761f3ca..9d9542021456 100644
+index 9d9542021456..8886e15bdc3c 100644
 --- a/drivers/accel/ethosu/ethosu_job.c
 +++ b/drivers/accel/ethosu/ethosu_job.c
-@@ -298,6 +298,13 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
- 			return DRM_GPU_SCHED_STAT_NO_HANG;
- 	}
+@@ -313,9 +313,13 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
  
-+	/* The job may have completed by now, and the next one started. */
-+	disable_irq(dev->irq);
-+	if (dma_fence_is_signaled(&bad->s_fence->finished)) {
-+		enable_irq(dev->irq);
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
+ 	WRITE_ONCE(dev->in_flight_job, NULL);
+ 
+-	/* Proceed with reset now. */
+-	pm_runtime_force_suspend(dev->base.dev);
+-	pm_runtime_force_resume(dev->base.dev);
++	/* Stop the NPU before the buffers of the job can be freed. */
++	if (ethosu_reset(dev)) {
++		/* Power cycle the NPU as a last resort. */
++		dev_err(dev->base.dev, "NPU reset failed\n");
++		pm_runtime_force_suspend(dev->base.dev);
++		pm_runtime_force_resume(dev->base.dev);
 +	}
-+
- 	dev_err(dev->base.dev, "NPU sched timed out: NPU %s, cmdstream offset 0x%x: 0x%x\n",
- 		running ? "running" : "stopped",
- 		cmdaddr, bocmds[cmdaddr / 4]);
-@@ -309,6 +316,7 @@ static enum drm_gpu_sched_stat ethosu_job_timedout(struct drm_sched_job *bad)
- 	/* Proceed with reset now. */
- 	pm_runtime_force_suspend(dev->base.dev);
- 	pm_runtime_force_resume(dev->base.dev);
-+	enable_irq(dev->irq);
+ 	enable_irq(dev->irq);
  
  	/* Restart the scheduler */
- 	drm_sched_start(&dev->sched, 0);
 -- 
 2.34.1
 
