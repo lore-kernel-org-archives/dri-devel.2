@@ -2,93 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04722606A683
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 10:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29400606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 10:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+FHUcpt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxSTl9Gr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B1D610E34F;
-	Fri,  1 Jan 2027 10:26:51 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 685F610E36C
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 10:26:45 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so58212865e9.0
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 02:26:45 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 933F110E327;
+	Fri,  1 Jan 2027 10:49:34 +0000 (UTC)
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com
+ [209.85.221.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D2D7B10E392
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 10:49:28 +0000 (UTC)
+Received: by mail-wr1-f45.google.com with SMTP id
+ ffacd0b85a97d-4f10ba7c9beso6346176f8f.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 02:49:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798799203; x=1799404003; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798800567; x=1799405367; darn=lists.freedesktop.org;
  h=cc:to:message-id:content-transfer-encoding:content-type
  :mime-version:subject:date:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=m4E5ldSWq2iPjOt9e7Q4vH1OCMmyng6v+C+CupuUByU=;
- b=Q+FHUcpt4EEWddqxD/oNgWwZmuU1otoX4VEqG/0ZYlPIooYIdIdndLAMqCTGVrUxnb
- QKUy+JCO6pbCgU0OeISj6dL7GEJ7FLducBnkABP3tRubKVPXGnjGbWhBHdxtN7ijGotP
- KTZPKU/a408r73KIYAmemJlc8tt61nJR0DqKGnrrmMR6qse1lTKy3+u1yMPC69aPIvJp
- Tdwfv0TV7LfSS0vpuXMxVlV3IY0Gs2h4XssTKA0yDO6zDzff0zaNSR7X8c4XtyxVygDc
- f/qsmTXe1+QftaSg8YncCFVEQr9RG/TprbnCvVDACKxCDSIUCSOWJB/afJOFDSwiGoeA
- wSOQ==
+ bh=hFhtgzTmq3j3Gqjd21vGfVmIBL53K1IX6rgnvlVCK74=;
+ b=xxSTl9Grac2en3KWpssGVsBdj5cpinRnjMgyALvOr3wPvGE2we1WS6XnINpbfV6Kub
+ 9vz16Y3h0R1MWrU/rTOX/suDj5a+UJWevOZkMRmy0fCKbj7KXQmXRG3G5+py0rr8ELX7
+ dHAfVHMyNa+5L4DqHD8aOqKXXD2woHyaV9sFF6mc1NAhZXWdqWZuFWvMrYyvznfKH3D1
+ HjOzqgKmtqBB6lJM0Csmjztii1NSuE4x0Y2xh/UXinAaTtHmaP7fTjuoRCLjF7yX7N1f
+ ZH67CPRNzjz124PWwln6XQ8RuywrDWKLmCbtQlbmUxbW5NcS6GO1yf2fYRx4NpVFXqam
+ 3a/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798799203; x=1799404003;
+ d=1e100.net; s=20260707; t=1798800567; x=1799405367;
  h=cc:to:message-id:content-transfer-encoding:content-type
  :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=m4E5ldSWq2iPjOt9e7Q4vH1OCMmyng6v+C+CupuUByU=;
- b=0EgIK1S1QhKsmAOEBHnxcXKzQTj2pCiFVzvSQYrlbKC50qtmDaJnBTTsSmS9tzaKZk
- JP3IER9HXAayCdak3/kK2M3QpHm2JV+9LRTs5fx+I5hwi9mT/ghth1qWU3zFxw8y8C74
- Z047qvjHDz7+/jiTOP1lk5Xwc2NfM4HwBXmOWvoYGBP5WDIxLs69D6P980395pZvoVVG
- GgEdlQ7X3tRlk+iQ4aCdBgMRwBl1VfZRgnBqKfxnaNVKuxDBzBTslL7r9h3+qeGDuHz1
- PudRVvEMcRXJwOFOrZJLwwKDs0In+E53PZmFzLTp1xLI8OUsCnp10mSNMJYX4oXN5zLP
- 53Dg==
-X-Gm-Message-State: AB4q+uE7jeUtaKotZ9Zdj/19QTyel9AHVsFvPjE2y8cCQn2/HsnTeYIu
- CHQ85WHXBRzUiluSOK1vWXIBlE0n5L8gXvK5Ilvi6m6yxVB3hOGTCHHJ
-X-Gm-Gg: AZFdTZfH/d3WRtT//DB8CGR96D7R6HWApReIJX2cnweT5WftHePjLv2ubovWNS0VWoC
- faV+a1Mf9pSPOLQM14NlHTLYC8xTK4XPi4Q16YMqJJNEQ/j74+Amh8TKusKsyyhc1/d1XxccSim
- qDkAKNV9fQ2nItXoiRTp2FdSuogtxs14sm5ySmO50FEPDsUDmqyNPQVuxPiE59tbuEWPTTF4tco
- Emm2Q628k06ZzAp3bsuzqaFBtfL7kmujnn2XsoFGG8l7HruY/+zGGdZesCEnbPXqg2wu1h0zXgC
- 1WRvy9SoDGEJHopqdPto6BgKSficdgzQBJncPk+4nKQKH0yCSEIOYRTRboiIU2JieJTcCyz+nGz
- G9M+aAkPPu3Ysj0s3QsaglFSPVg4nwum/aixT9sPDriCFmkGYl/kQW3cm1fxkOVwucRYan2NclS
- vF7YJoaKkx7nsQ9Kn5aZMxdCcUcplgYc8LUfRbKRQnskFj93pku2XxS6bjF8kKGKlXeLw+glC/W
- CFVYpeNgenjDg0X4Av0X+mgs3catADf/637sImreydqbtBDlZm2l/iJUw/ErK6MwnBMeCIlBCiK
- trFLJXKmxT4RZsmnIA1UXQNr8Z0IIBVVTBl9+EBjYnXwhav6QDADQ3EsUwD753HRWmWbuNR7/dh
- iy5kHvqTgaHexwwN3GRK0Jw7kGRLvgZnICW0iMW6aeA==
-X-Received: by 2002:a05:600d:11:b0:4bd:8192:6e4c with SMTP id
- 5b1f17b1804b1-4bdcf8976abmr388246405e9.13.1798799203330; 
- Fri, 01 Jan 2027 02:26:43 -0800 (PST)
+ bh=hFhtgzTmq3j3Gqjd21vGfVmIBL53K1IX6rgnvlVCK74=;
+ b=P8OISt5O7CYx07NGMmQwBj1UhjyFDqEBVSCSuPWWyhMMi15oTh9JUYdOsX8XXrFwTv
+ 52i2+UZqY6KopyoRR/1iMgxTtnDg6WoNnMVEa7ZQw4cUoxZBJPdKnEuAFPDg4oktScAC
+ B11/AnmCL2C+NbUO4nSa5W/udKogMSHMOfAnwER6tum5I58ZyDTWV6+BhaBdrCATii0D
+ +ZQSRJ16aTxxq8Jo5epvNBQNNviYLU6pXoJqLiAvaqOopLwPAzVdvdZ8NZD3I6tes1KK
+ Lp4VVzOmRd+AH9pmzu0P0+0HeiN08bd14yM/p4Ay92r9TXiWCDbygFEjRMGsdfzKnhwT
+ eKkA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGAt0OHctHEap14zWZ1Jnt7I6rQgSHK739SVbYL8DH8svjI5b4HLf27/exqFffkYX7fyF+wr7TqkcA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH43qe+mlOk4SDk/vEeLbNJT4egwz1Pr6oNIbzGSMDArlNErlN6
+ YSBZlGia69Ro60ds6p6KhqPy25WbtmgliwRfuSEBk1hb0wzQBRg6T9jhi4vh8g==
+X-Gm-Gg: AZFdTZd1b6VCWytgCocozpZsPC9MTMDoh29Z7MkNxYaIia/LVo4c4OI0M7Soy59Jszq
+ qz6SwhJRxaLj0OlhZnkEHKWgusDwfhBjUSO/QwIOp1MrjjngCRXL2cMFeSksX5HmqG/vqpsvIID
+ 2YW1OP+Nfx5DHRwCzPQU1APfh8BgeGstCHk3fuHUu0wQvHjgf7xH7gEOiQxcy/f3eHABAvHGqQm
+ kaSwn9Ufscb+GKs5/xsEAcssy3OfeY1Ia/7RHDlFVHTbrd1m6hIvNQVTNKEd2ggVB8kB+T3dIAX
+ 5ZPg9PKXsSIKnIm5jUjFgT4UepaJ9fHLzpiPuKnJLpmxgeZ4ezOXQLSnmG7lMjNWZdOJPDdCKET
+ sQmJcQG0lH+jSF76KGili23ibtXs5/+LroQBp5Wb+TFqxoPd71qeTANqKiPhwO3wbgTITsq7jBj
+ 05iN9JY6jRHR3B/banusOwqddu5bWBG83ay4j7fMX7VSoLPwzO3Zzcv4LXe+YxD2S2GEb3FDjz6
+ TAY1ayQGFmqP856QBD3Ab2dqVgDxIhdPdVG7xBTUrQYLExYPQH4RICowrnE1BZom3gDpyqVWwYo
+ 9rS7mSbOrUdnBsd0/+m5O/72/EC7HgTIOBajfmVjtGxIjj8LsyKww4dXIEHyfpTkFXIHEI9TTrv
+ 6zNgc7tNPtFSAVluClWUmPEoWcLKIFqv1PzsYRx6+CQ==
+X-Received: by 2002:a05:6000:2886:b0:4f1:515c:6e8b with SMTP id
+ ffacd0b85a97d-4f1515c7304mr37258578f8f.41.1798800567137; 
+ Fri, 01 Jan 2027 02:49:27 -0800 (PST)
 Received: from [127.0.1.1]
  (2a01cb0007c59900b62e99fffe1db0d5.ipv6.abo.wanadoo.fr.
  [2a01:cb00:7c5:9900:b62e:99ff:fe1d:b0d5])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f134464036sm61804601f8f.10.2027.01.01.02.26.42
+ ffacd0b85a97d-4f13e2bfac3sm56576570f8f.39.2027.01.01.02.49.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 02:26:42 -0800 (PST)
+ Fri, 01 Jan 2027 02:49:26 -0800 (PST)
 From: Amin GATTOUT <amin.gattout@gmail.com>
-Date: Fri, 01 Jan 2027 11:26:32 +0100
-Subject: [PATCH] rust: drm: gem: shmem: fix SAFETY comment referencing
- from_gem_obj()
+Date: Fri, 01 Jan 2027 11:49:20 +0100
+Subject: [PATCH] drm: nova: fix comment referencing ObjectRef
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270101-shmem-safety-comment-v1-1-231bebb64469@gmail.com>
+Message-Id: <20270101-fix-comment-v1-1-633eebc1d9a3@gmail.com>
 X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDI3MDQwND3eKM3NRc3eLEtNSSSt3k/Nzc1LwS3bRUYxNLC0NzE3MjCyWg1oK
- i1LTMCrCx0bG1tQB3FCAkZgAAAA==
-X-Change-ID: 20270101-shmem-safety-comment-fe3498174728
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Janne Grunau <j@jananu.net>, Asahi Lina <lina+kernel@asahilina.net>, 
- Lyude Paul <lyude.paul@maintainer.cc>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ vPSU3UzU4B8JSMDI3MDQwND3bTMCt3k/Nzc1LwSXQszs5RE8xRTk2TjFCWgjoKiVKA02LTo2Np
+ aAF7/tT9dAAAA
+X-Change-ID: 20270101-fix-comment-866da7d54c3d
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Dave Airlie <airlied@redhat.com>, Maxime Ripard <mripard@kernel.org>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Amin GATTOUT <amin.gattout@gmail.com>
 X-Mailer: b4 0.14.3
 X-BeenThere: dri-devel@lists.freedesktop.org
@@ -110,39 +101,34 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SAFETY comment in shmem::Object::from_raw() refers to the safety
-contract of from_gem_obj(), but there is no function with that name.
+The documentation of lookup_handle() refers to an ObjectRef type which
+does not exist.
 
-IntoGEMObject::from_gem_obj() became as_ref() in commit 36b1ccbfa0c2
-("rust: drm: gem: Refactor IntoGEMObject::from_gem_obj() to as_ref()"),
-which was then renamed in commit 917b10d90990 ("drm: rust: rename
-as_ref() to from_raw() for drm constructors").
+The function return an ARef, so update the documentation accordingly.
 
-Use the current name, from_raw(), in the comment.
-
-Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstraction")
+Fixes: cdeaeb9dd762 ("drm: nova-drm: add initial driver skeleton")
 Signed-off-by: Amin GATTOUT <amin.gattout@gmail.com>
 ---
- rust/kernel/drm/gem/shmem.rs | 2 +-
+ drivers/gpu/drm/nova/gem.rs | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 2a07990ef366..97416d87a9a1 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -370,7 +370,7 @@ fn as_raw(&self) -> *mut bindings::drm_gem_object {
+diff --git a/drivers/gpu/drm/nova/gem.rs b/drivers/gpu/drm/nova/gem.rs
+index 2a21ff8ba579..5dbbf9e97491 100644
+--- a/drivers/gpu/drm/nova/gem.rs
++++ b/drivers/gpu/drm/nova/gem.rs
+@@ -40,7 +40,7 @@ pub(crate) fn new(dev: &NovaDevice, size: usize) -> Result<ARef<gem::Object<Self
+         gem::Object::<Self>::new(dev, aligned_size, ())
      }
  
-     unsafe fn from_raw<'a>(obj: *mut bindings::drm_gem_object) -> &'a Self {
--        // SAFETY: The safety contract of from_gem_obj() guarantees that `obj` is contained within
-+        // SAFETY: The safety contract of from_raw() guarantees that `obj` is contained within
-         // `Self`
-         unsafe {
-             let obj = Opaque::cast_from(container_of!(obj, bindings::drm_gem_shmem_object, base));
+-    /// Look up a GEM object handle for a `File` and return an `ObjectRef` for it.
++    /// Look up a GEM object handle for a `File` and return an `ARef` for it.
+     #[inline]
+     pub(crate) fn lookup_handle(
+         file: &drm::File<NovaDriver>,
 
 ---
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20270101-shmem-safety-comment-fe3498174728
+change-id: 20270101-fix-comment-866da7d54c3d
 
 Best regards,
 -- 
