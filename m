@@ -2,94 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C29606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A55606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KetaypDS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PY87Qz9U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C60F10EC19;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6EE2610EC2C;
 	Sat,  2 Jan 2027 10:51:32 +0000 (UTC)
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com
- [209.85.128.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5D9610E940
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:19:00 +0000 (UTC)
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bf4c2d96e1so2341655e9.3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:19:00 -0800 (PST)
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
+ [74.125.82.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 496AB10E4C8
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:26:54 +0000 (UTC)
+Received: by mail-dy1-f178.google.com with SMTP id
+ 5a478bee46e88-38aa42d64daso14823140eec.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 07:26:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762739; x=1799367539; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=61JTjAZQY+TAlRPmWFvU/rHl5+e2YdqFnK2GUQVWQhA=;
- b=KetaypDSMzmRZ5r43Rtv4W6Tw767ruD4DrBrh7XS57FAgOJXxHDaPCXpXBWLr6wwct
- Ro2/Hr7q9kf5zsyAuGuATY7zp0fuzu9yRG16SZTu013g9HkcNcTF+A/Sve0/Bce2bXr8
- 26rT90s6WSAtuaIxUtwkHJPpKGhqgFktahYvVNv7EyYbRhEEj48io9un+nnRAFQTeBOb
- sIqkNvl5feKL777Vkee8+nBnXzSXhaqJrolr76ZPkxAYRtkQvlODNwDmKnG8AQ8xTM8s
- g3ySETBLLIbF3kibExUdU66j0YaiUkN2VMAkkRrQYxdKJDPUvCnt19EO9HBiUyhryhGv
- Y7lw==
+ d=gmail.com; s=20260707; t=1798817213; x=1799422013; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=nnX/ZGed1JS4Rq6yb+f81RrZ26ZkkFvZbj+g5wxHCEE=;
+ b=PY87Qz9UTGT/hCHq0Cyi73+NMU5qPjFyJx/vHJLWmopaYf3sPjwCEPTLrnCuGM8z2j
+ tPnQjy+Itdhoqvb0H3JQOeo1LuWzkR8RlpcaynlUDwXyztN7NhW7wz5WZbpTda9A/qQC
+ fOl/7rC2nycr7LBrt+1wzznfZoUAEVWLdXpvE8O8fPBc5jjJHUE9NCWBgvP0IGAvXNkq
+ BZe/UhzgsH18BmxHmp8b9rJmedcvmxM4VA6c4QVCkkFAyrw8VPO1YApyY0KSNJ9QF5nk
+ 7LlQkXGgG9SoyeZ+LoPj54SeD269b3+7SRXEv8o9gGurj4Pjt9pzlaq0Fe/ffbqp3IRW
+ N2wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762739; x=1799367539;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798817213; x=1799422013;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=61JTjAZQY+TAlRPmWFvU/rHl5+e2YdqFnK2GUQVWQhA=;
- b=H2TnpR+SpvId6OUsF3L5xGOUoLZ94pR7eoELZGvE57370WTdixXXbMafIO4Xxqx60+
- qc2ivhxkKBfzxdeVBZVC4xRmWr6fFjBnkU1G9Eit1CovXbvsD+zBbpAkDz1n+modacIT
- m+8pMMv7s9aAMO8/rsii9SvrBnBCHKyS+nE9dqyZWDcFELT7CPb54vyJA2bNjWrR1Z/y
- RJrm7ah6NaK352iyAg9AtPmy6WqARHxarnp0AmG/QZXROYgS5ilBIsimE6m+DRG2Cx0O
- dlbb5ocIgTYczdATa7iUKB5CuHQrj1yky8/jBZlsvswK7M4GG0dSqjHACcHm9ZvRALzP
- 2YIg==
+ bh=nnX/ZGed1JS4Rq6yb+f81RrZ26ZkkFvZbj+g5wxHCEE=;
+ b=bymDhb8wCC29ZqbX++ccbwPAvDdJ3FHCU2ej1W5OlP0DbJm98h7W7oQlQpD0FZBt79
+ OaVRYoX6SZBg1n16Bsu1cyGrR9IxSsKVGi4HzvKuQO/IOJW/VRSgIXrIXy1wphgbnuva
+ 0FyLCNMEVg58p7mX7nhPUARhYlI/VZhzI3VxDg11v8KHRz3PljtUyZ/88jHDu1KHl888
+ o/C3he3OjziVZAIXUZTtUZQeGv8RcL61PVSnpl820e0Not0zb1aQHruIyqMItSUA+JYl
+ Lfm74IRYXjzNmt6wXBTyn0Vwthf1vnu/FSgcvunZmdV1/qdEZOfDjfUAmnuDfSNfbnm5
+ RYpw==
 X-Forwarded-Encrypted: i=1;
- AL+hErH5w6PPAMf2Q/ygRbXc33+1UYwGaExrh0/I3CgdaVcOx7Qm79Nngwjf24uKeUpz8rGZ+M0sAC+r5rs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uESemnirFnimmLsfQ4VxvQpsx/q+7VP0DE/BbpcHtTu0r/cl728
- mGgFp7Rw1Eylfjrshcpti2sFf8G7CEHECPLSEjpIGPMU7BDYhiRRo98q
-X-Gm-Gg: AZFdTZdqQh/eZcKJR/AfwgcThy4Fe71/MVq+ZbLqMCDjIoK0cej+tyWdW/nm2TK94To
- 9JUXBLBAaoFXxViNt0wQIY24m93fkse/Q20xA+pgHXTzf4mbejLEcPSsDwk+gTRkKcg7naNx0Vt
- tQukkthqqU3eW3fBfmylWHgKYMELVp1E6ZHEkzRDhzMj3lXe8AOmiJwn/i97gVfm1lxk143A2ru
- G3Uvzl49zMyy6p/cPfDeLnK0708YjDRTOa2QtoQnGt7nEHxGuVpMJy+PF5F2RjvPzkVP9F62DQr
- jq+eo4QajMRqPD1+XkKuvYMlK/X9/3iux9Ga/3F3+vJpCvz4ajVUFtQL/tj/05HiIa5HdGZTBpq
- eSnYjYAhunJOCAq7pKheSRARWe8SYLDjGAQKoSc8AJ6xyeZoNb9fkgjfenkwFKU4po+J7Wa5lwH
- 7YqHjdZH6z86d7xZ7a4rWPttvAa3XMi2wbD8q/+3HYi7eQ6EpkyxRqXrunvI7ppcw2KF601TxZ/
- ctHsmvOrGW3/47CEejYoeSmOaerq3ZZAdJSbIwFH1NaOdwGhjJ4QNuWYj2Cs8GrsT7dB0up7smu
- YGoV3OpNDq7Rx3qAYTXjfo4GV9VJuIbi8lpvPcdK5ZypGYWmRzA4PfTPWQ==
-X-Received: by 2002:a05:600c:8b41:b0:4bf:379e:e89b with SMTP id
- 5b1f17b1804b1-4bf379eeb06mr220496175e9.12.1798762739095; 
- Thu, 31 Dec 2026 16:18:59 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
+ AL+hErFq+ZGug80sWVtd5s1HsO+Y7oF1TdKrnB9+2/CehJ00ToBeLV4uP12xx2PN3WfS17HNH0XdBv5U4es=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEKMTjv91QpSjwnRzEpxsjLi+MojF0L5YcgqHxcOhgjbel09/yQ
+ dkjxQJ7WUsYTvRBtNlZXhtM89MIves3u+KqL5rWJ91yd69JAVBWVCr1B
+X-Gm-Gg: AZFdTZcG46w72TdmeKCSyzp185ZhubUDLkBx8h2rj0C0NDGnz0pdYbZ9qC/GEBhrycR
+ uSaOGvSGhUJBevSfLrskorxcxNOVVhfcMt4a/7JFHvSfnSqnJUlliS53ax3vMg9T2JsaoN+XMqF
+ TQ93xrhXQJWSGNfInft6DOnLA915/57r5stYeU+wGh5pfBnHVpPSaEyz27khq8ZH86mM5EsKoka
+ 9MK71EOjklca/DnLFLlkjyOXshVYahfd5c24L8yvA7nMCtNQnDeGRkZjrHZm5kz6w6/3Sk2vewq
+ bVPpM4JB7t7PT25fzIrUW2IamNz2wp3yi+gTXogEC5x6z1DO2u6VtUKvVl2aZ5UhjyWs89KkE0c
+ MzC6KzaumCWr2e6NAJQ+PLfdTI6oTYVEMieJC0Qi1rXJPuroPDDBFRAYRr1+/g1XC+HyU1jYyQ6
+ 63xW+cV9S1H6h+Zq6gwPNyMA0DKVeFwHMJYJzkxq0vrI40EHvVLJPnLKJ+x8Lcm2qO6sFz6q0hx
+ FB9X0y5jCfnV50q8JztVFVD8GO74/x8GG7osmxJY71j0gCo+k/OIKU6yznIWC8I5LLPwUjEI09I
+ EaptoKY5bPX0NJIAyWt7jqSQ66JTnmzEAMRPudVLZGJLT7W5uqD2NwDF3OUv63UYwoGbsaCTqFt
+ aQZecCtD+OZTeznPCB0r8hqjArf4tjPhA2DGoOA==
+X-Received: by 2002:a05:7300:6d23:b0:38d:19f9:e12f with SMTP id
+ 5a478bee46e88-38d19f9e351mr36787760eec.23.1798817213322; 
+ Fri, 01 Jan 2027 07:26:53 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net
+ ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb101d0a1sm975646145e9.5.2026.12.31.16.18.57
+ 5a478bee46e88-38d153e04ddsm100863253eec.1.2027.01.01.07.26.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:18:58 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:18:51 +0300
-Subject: [PATCH 1/2] drm/v3d: Reject imported BOs in CPU jobs
+ Fri, 01 Jan 2027 07:26:52 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Sidong Yang <sidong.yang@furiosa.ai>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Igor Paunovic <royalnet026@gmail.com>,
+ Arun Iyengar <aiyengar1990@gmail.com>, Gyeyoung Baek <gye976@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/rocket: Tear the device down after the devres of
+ the last core
+Date: Fri,  1 Jan 2027 20:56:45 +0530
+Message-ID: <20270101152618.a614ac682bdf78c4@lapis-mainline>
+In-Reply-To: <20261231140309.521956-1-sidong.yang@furiosa.ai>
+References: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
+ <20261231140309.521956-1-sidong.yang@furiosa.ai>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-v3d-cpu-job-vmap-v1-1-e7332258d572@gmail.com>
-References: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
-In-Reply-To: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
-To: Melissa Wen <mwen@igalia.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762736; l=2575;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=yV5HpCxzsGPuwCXX91cVxKL5eIk0YA9YBZkRSl0zk64=;
- b=vUpZhOmb3g421TGjCLfJsKglkti+qBE0qtji5mQMS3U+1W+Mkts5NTLbqHexAwoufVNDBm9Tg
- lDpVFMoICr0AJuOd/DPkVvbGzq+ib8KvWJrfP6WmGTHJQacennvfB5I
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,88 +95,34 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CPU job executors in v3d_sched.c map their BOs through
-v3d_get_bo_vaddr(), which calls vmap() on bo->base.pages. A BO imported
-from another device through PRIME is created by
-drm_gem_shmem_prime_import_sg_table(). It only has the exporter's
-sg_table, and its pages array stays NULL. drm_gem_shmem_get_pages_sgt()
-in v3d_bo_create_finish() returns that sg_table early and never fills
-the pages.
+Hi Sidong,
 
-The CPU job ioctl accepts any GEM handle. A render node client can import
-a dma-buf from another device and pass it as a timestamp, copy or
-indirect CSD buffer. When the job runs, vmap() walks the NULL pages array
-and the kernel oopses in the scheduler work item.
+Thanks for looking.
 
-Check the job's BOs, including the indirect CSD BO, at submit time and
-reject imported ones with -EINVAL. These jobs crash today, so no working
-userspace depends on them.
+On Thu, Dec 31, 2026 at 11:03:09PM +0900, Sidong Yang wrote:
+> On top of it, this function has to take
+> rocket_cores_lock as well. rocket_probe() already holds that lock, so
+> devm_add_action_or_reset() would then deadlock if it fails and calls the
+> action directly.
 
-Fixes: 18b8413b25b7 ("drm/v3d: Create a CPU job extension for a indirect CSD job")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
- drivers/gpu/drm/v3d/v3d_submit.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+Right. v2 has no devres action. Each core's devres go into a group that
+rocket_probe() releases on error and rocket_remove() releases, both
+under the lock, so nothing takes it a second time. The lock follows
+Arun's and is now patch 1, because Sashiko also found that two cores
+unbinding at once can tear the device down twice.
 
-diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
-index e45f781a6c..7c37b226fa 100644
---- a/drivers/gpu/drm/v3d/v3d_submit.c
-+++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -1494,6 +1494,32 @@ v3d_cpu_job_bounds_check(struct v3d_cpu_job *job)
- 	return -EINVAL;
- }
- 
-+/*
-+ * The CPU job executors map their BOs with vmap() on the shmem pages. A BO
-+ * imported from another device has no shmem pages, only the exporter's
-+ * sg_table, so reject it here instead of crashing in vmap() later.
-+ */
-+static int
-+v3d_cpu_job_check_imported(struct v3d_cpu_job *job)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < job->base.bo_count; i++) {
-+		if (drm_gem_is_imported(job->base.bo[i]))
-+			goto err_imported;
-+	}
-+
-+	if (job->indirect_csd.indirect &&
-+	    drm_gem_is_imported(job->indirect_csd.indirect))
-+		goto err_imported;
-+
-+	return 0;
-+
-+err_imported:
-+	drm_dbg(&job->base.v3d->drm, "CPU job BOs can't be imported dma-bufs.\n");
-+	return -EINVAL;
-+}
-+
- /**
-  * v3d_submit_cpu_ioctl() - Submits a CPU job to the V3D.
-  * @dev: DRM device
-@@ -1561,6 +1587,10 @@ v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
- 		ret = v3d_cpu_job_bounds_check(cpu_job);
- 		if (ret)
- 			goto fail;
-+
-+		ret = v3d_cpu_job_check_imported(cpu_job);
-+		if (ret)
-+			goto fail;
- 	}
- 
- 	if (cpu_job->job_type == V3D_CPU_JOB_TYPE_INDIRECT_CSD) {
+> My "Count a core only after it is initialized" [2] conflicts here too.
 
--- 
-2.98.0
+With v2 that is one hunk in the error path of rocket_probe(): your lines
+stay, plus the devres_release_group() call before the num_cores check. I
+will rebase if yours goes in first.
 
+Thanks,
+Utsav
