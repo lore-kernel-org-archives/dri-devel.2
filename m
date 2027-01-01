@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A0B606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8338A606A684
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fgb+AVj7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9sW9/3Q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19EF310E5CD;
-	Fri,  1 Jan 2027 22:15:25 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D33D310E5CD
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:15:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB61C10EA2C;
+	Fri,  1 Jan 2027 22:19:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8655210EA2C
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:19:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 70E7C40E18;
- Fri,  1 Jan 2027 22:15:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410471F000C4;
- Fri,  1 Jan 2027 22:15:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7AF4360018;
+ Fri,  1 Jan 2027 22:19:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC801F000CA;
+ Fri,  1 Jan 2027 22:19:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798841718;
- bh=49osPfJVExsgRtNGTR19gMoZH4gqqMyVVFriDjdBT5U=;
+ s=k20260515; t=1798841946;
+ bh=kQVTB2B7h/Oyl8GUN2dpKdWMK1hlHIoLlKUep1/GeFw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Fgb+AVj7Txns/h1Lck789JDSe+P29KPHUQ+moZSJXJmzN4SaKPRezXljCjsqmgAfN
- ZhAYRHoOZ7kaNKowEB6MdDtDpwaCGhJk1tHHB6jshfnXT39HCKXuKobvmveFu0zEBf
- qbd1n14rxUzPb+oC39cMxwxfe3UFW2slYiwZjS24f+nDbGawKl2f/wAM+nYrZdELzH
- N5WeN1RJJbO8ofrAqfBxSogVJjqvO/ySem/pbwJzpsRN8FWPSDav0a8+iafAE7lzTB
- SGweBT72eUb64K/6ht9Q/ZceWNf2+EZLek7PbmJHghFUrObxJ97PqEMnlsQlrYN0NT
- 5ZhCYx4Q3POxQ==
-Message-ID: <sashiko-outbox-295056@kernel.org>
+ b=d9sW9/3Qg5CtwzIghNuap5Hn3OPvHrCzoeqwjwg1DDwOEHanT9tdQ9FJWXo0yQbmk
+ ss12FoparRecJq15DGSgWUIIE9Xb5gMpnV//ZZFK/Az48KyOxzF/d/sPz+3rsxVOcI
+ diwiLoj5W0XyIP48OGI7hwEJtmbd8eQuv7I1SByQ2ojoWeBQAvee9QgL/4nSeFONgb
+ t5fo/+b3uytJDO3vvJblOjwRm1x7ffGbHjH8NM4rgHBuz2olo6B4SqUJvMZMUKew+i
+ ghX29q0rGe3XkaVIiiD3BtrG0Zmh5Nzgy8NwT6p/fjfiPdWLyMaZb92VD5cIcY7nc9
+ FxQXcGSzuCgnA==
+Message-ID: <sashiko-outbox-295058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/mediatek: mtk_hdmi: Fix NULL pointer race when
- reading the ELD
+Subject: Re: [PATCH 2/2] drm/mediatek: mtk_hdmi: Signal plug-in again once
+ the bridge is enabled
 To: "Paul Menzel" <pmenzel@molgen.mpg.de>
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270101220602.159297-1-pmenzel@molgen.mpg.de>
+In-Reply-To: <20270101220602.159297-2-pmenzel@molgen.mpg.de>
 References: <20270101220602.159297-1-pmenzel@molgen.mpg.de>
+ <20270101220602.159297-2-pmenzel@molgen.mpg.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 22:15:17 +0000
+Date: Fri, 01 Jan 2027 22:19:05 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,96 +60,86 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/mediatek: incomplete lockless sync of curr_conn and
-  enabled for ELD
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/mediatek: premature detect plugged_cb() suppresses
+  post-enable jack event
+- [Medium] drm/mediatek: missing codec disconnect in
+  mtk_hdmi_bridge_atomic_disable()
 --
 
-commit 1ce9e969effd3633c17f8efac9da8ffc4c0612a8
+commit 8f8e3d39383d852a643bdd0f0960e47bb9ac4059
 Author: Paul Menzel <pmenzel@molgen.mpg.de>
 
-drm/mediatek: mtk_hdmi: Fix NULL pointer race when reading the ELD
+drm/mediatek: mtk_hdmi: Signal plug-in again once the bridge is enabled
 
-This commit reorders clearing hdmi->enabled before hdmi->curr_conn in
-mtk_hdmi_bridge_atomic_disable() and uses WRITE_ONCE()/READ_ONCE() with a
-NULL check on curr_conn in mtk_hdmi_audio_get_eld() to prevent a NULL
-pointer dereference when reading the ELD during output disable.
+This commit calls mtk_hdmi_update_plugged_status() at the end of
+mtk_hdmi_bridge_atomic_enable() so hdmi-codec re-reads the ELD once the
+bridge is enabled.
 
 > diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediat=
 ek/mtk_hdmi.c
-> index 781177a1f190f..0001542f42027 100644
+> index 0001542f42027..4ce7992f1dd32 100644
 > --- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
 > +++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-> @@ -1010,9 +1010,10 @@ static void mtk_hdmi_bridge_atomic_disable(struct =
-drm_bridge *bridge,
->  	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
->  	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
+> @@ -1067,6 +1067,9 @@ static void mtk_hdmi_bridge_atomic_enable(struct dr=
+m_bridge *bridge,
+>  	mtk_hdmi_send_infoframe(hdmi, &hdmi->mode);
 > =20
-> -	hdmi->curr_conn =3D NULL;
-> -
->  	hdmi->enabled =3D false;
+>  	hdmi->enabled =3D true;
 > +
-> +	/* Pairs with the READ_ONCE() in mtk_hdmi_audio_get_eld() */
-> +	WRITE_ONCE(hdmi->curr_conn, NULL);
+> +	/* The ELD is only available from now on, so let the codec read it. */
+> +	mtk_hdmi_update_plugged_status(hdmi);
 >  }
-> =20
->  static void mtk_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridg=
-e,
-> diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c b/drivers/gpu/drm=
-/mediatek/mtk_hdmi_common.c
-> index 8e8ea4111351f..0d3d5db441602 100644
-> --- a/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
-> +++ b/drivers/gpu/drm/mediatek/mtk_hdmi_common.c
-> @@ -179,9 +179,11 @@ EXPORT_SYMBOL_NS_GPL(mtk_hdmi_audio_params, "DRM_MTK=
-_HDMI");
->  int mtk_hdmi_audio_get_eld(struct device *dev, void *data, uint8_t *buf,=
- size_t len)
->  {
->  	struct mtk_hdmi *hdmi =3D dev_get_drvdata(dev);
-> +	struct drm_connector *conn =3D READ_ONCE(hdmi->curr_conn);
-> =20
-> -	if (hdmi->enabled)
-> -		memcpy(buf, hdmi->curr_conn->eld, min(sizeof(hdmi->curr_conn->eld), le=
-n));
-> +	/* The bridge can be disabled at any time, so check the pointer, too. */
-> +	if (hdmi->enabled && conn)
-> +		memcpy(buf, conn->eld, min(sizeof(conn->eld), len));
->  	else
->  		memset(buf, 0, len);
 
 [Severity: Medium]
-Is this lockless synchronization of hdmi->curr_conn and hdmi->enabled
-sufficient without memory barriers or coverage of the other writers?
+Does calling mtk_hdmi_update_plugged_status() here still miss notifying
+userspace audio daemons via the HDMI jack when a display is plugged in
+before modeset?
 
-hdmi->enabled is still read and written with plain accesses and no barriers,
-so on weakly ordered ARM/ARM64 CPUs the store order in
-mtk_hdmi_bridge_atomic_disable() is not guaranteed to be observed by
-concurrent readers and leaves data races for KCSAN.
+On hotplug, mtk_hdmi_hpd_event() calls mtk_hdmi_update_plugged_status()
+while hdmi->enabled is false.  Because it only checks mtk_cec_hpd_high(),
+plugged_cb(true) runs with an all-zero ELD and sets hcp->jack_status to
+SND_JACK_AVOUT.
 
-Reading hdmi->curr_conn before hdmi->enabled also races with
-mtk_hdmi_bridge_atomic_enable(), which writes them in the same order:
+When mtk_hdmi_bridge_atomic_enable() later calls
+mtk_hdmi_update_plugged_status() again, hcp->eld is populated, but
+hdmi_codec_jack_report() suppresses snd_soc_jack_report() because
+hcp->jack_status is already SND_JACK_AVOUT:
 
-CPU0                                  CPU1
-mtk_hdmi_audio_get_eld()              mtk_hdmi_bridge_atomic_enable()
-  conn =3D READ_ONCE(hdmi->curr_conn)
-    /* sees NULL */
-                                        hdmi->curr_conn =3D ...
-                                        hdmi->enabled =3D true
-  if (hdmi->enabled && conn)
-  memset(buf, 0, len)  <-- zeroed ELD while enabled
+sound/soc/codecs/hdmi-codec.c:hdmi_codec_jack_report() {
+	if (jack_status !=3D hcp->jack_status) {
+		if (hcp->jack)
+			snd_soc_jack_report(hcp->jack, jack_status, SND_JACK_AVOUT);
+		hcp->jack_status =3D jack_status;
+	}
+}
 
-In addition, mtk_hdmi_bridge_atomic_enable() and
-mtk_hdmi_v2_bridge_pre_enable() (which shares mtk_hdmi_audio_get_eld()) sti=
-ll
-write hdmi->curr_conn with plain stores, and mtk_hdmi_v2_bridge_disable()
-never clears hdmi->curr_conn to NULL.
+Because hdmi-codec sends no separate ELD kcontrol notification, userspace
+audio daemons see an empty ELD on plug-in and get no event once the real
+ELD is ready.  Gating plugged_cb() on hdmi->enabled rather than signaling
+it from mtk_hdmi_detect() would avoid the premature jack event.
 
-Since hdmi_codec_startup(), plugged_cb(), and the bridge atomic callbacks
-all run in sleepable context, a dedicated mutex in struct mtk_hdmi (separate
-from update_plugged_status_lock to avoid self-deadlock via plugged_cb()) can
-serialize enabled, curr_conn, and ELD reads across both v1 and v2.
+[Severity: Medium]
+Should mtk_hdmi_bridge_atomic_disable() also signal disconnect to
+hdmi-codec now that ELD availability is tied to bridge enablement?
+
+When the output is disabled with the cable still connected (such as on
+DPMS off or suspend), mtk_hdmi_bridge_atomic_disable() clears
+hdmi->enabled and hdmi->curr_conn without notifying hdmi-codec, leaving
+SND_JACK_AVOUT and stale ELD data active while get_eld() returns zeros.
+
+In addition, if mtk_hdmi_bridge_detect() runs while disabled with HPD
+high, plugged_cb(true) wipes hcp->eld to zeros while leaving
+SND_JACK_AVOUT asserted.
+
+Conversely, on a forced-on connector without HPD high, this new call in
+mtk_hdmi_bridge_atomic_enable() sees mtk_cec_hpd_high() return false and
+signals disconnect right after enabling the bridge.
+
+Notifying plugged state symmetrically on bridge enable and disable, as
+dw-hdmi.c and mtk_dp.c do, would keep codec state aligned with the bridge.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101220602.1592=
-97-1-pmenzel@molgen.mpg.de?part=3D1
+97-1-pmenzel@molgen.mpg.de?part=3D2
