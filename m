@@ -2,40 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959E6606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F73606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SnP2KZon
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbCEd5S/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 830C910EADA;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9EA6210EAE6;
 	Sat,  2 Jan 2027 10:50:09 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D535910E03A
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 13:34:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:Date:Message-ID:To:Subject:MIME-Version:
- Content-Type; bh=9jwNEdB6+qsVGvPCMEG5IT84GsuHfmltYpybJwSff5w=;
- b=SnP2KZon/9C2mmtJ9hrFcviAhWBM/4W6SlN3Q+XlI1M8zHe9p+bbDNbMvPvqLn
- z/7c7GZiMASZFhWnxdn9IOWbjmhCFucWS7dym63mLPruzrmrWckZOer0HqeQfDCe
- tNc1lyH4BuckOBVQtC26VXrz6i97xwnEK7QhocmbUTn7k=
-From: Hao Liu <15515732093@163.com>
-Date: Thu, 31 Dec 2026 13:31:37 +0000
-Message-ID: <b0e0e066c57645f191f63cff4d3738f3.v2.15515732093@163.com>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
- Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-Subject: [PATCH v2] accel/qaic: cap the number of entries in count-based ioctls
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com
+ [209.85.215.175])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EDF6A10E1B4
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 08:05:03 +0000 (UTC)
+Received: by mail-pg1-f175.google.com with SMTP id
+ 41be03b00d2f7-ce3ef8368d2so4909760a12.0
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 00:05:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798790703; x=1799395503; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
+ b=BbCEd5S/zMWY+FaYrGCZLhDA5qcFRjCRTFz+q1QogyzvUqfs1aj4dIH1RPohziP85K
+ tjhTJDd7e3g8F2kwWUPzZ1nZniFiyT7r5G8SRx+ZlPlm+DUh7rJ+KAEbtqJjKC7qorYE
+ 6NLfxEIrXbDBoTTRQ61EVgTkyzv0O1ZtE81DipphkH0dSiW7pyr0uwwrSpS4NbmNcm/B
+ DaoXn9V6+d+piqWeh7/3dfRYcl4bGdsxnRbsuVC6ZNoyOZttjdiIxMbzTIaL9TAYvbze
+ oIAamQn3oY5HTqneoBHAw+ddBPcGNaMo3DsiylSPbZJ8Yv+zBqRNQItmx3fYRw3xcCNb
+ Yuow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798790703; x=1799395503;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
+ b=EsNBEoOs49hFSwmaP4jfx/NKky0xSkLKfqAehuau7Iqb1hiwEQD5pHY94kblK29OPr
+ QV7hwRj/rH537yNyMhoy+Qsaidc6RLHYf06Oz1XcrjhRUa3FiEhz6tAeVYnw1wBQkZCg
+ a1XrUnqYFU9ZnlltP0QjX5pk7BBLKkTmUYzjvlWuPUZh2uh7nF3qPvRJ58Vx9BvfsBpU
+ m15LTmMJ6wQD0ES6ABWOgdSie3IBQJMqMDX21rZpTQGD8L8T8/BSpjDsyYmQ3uvvjXgL
+ 1DkP04UWduLEp7Hk029+ui4rvgUe4OByLgrnieEVQZ9euhqvaa9p/CzIHr2GyGwVOdmp
+ tubw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGC+T0d2Wauq2R2w6322ZzJSA7y/1Aln0U9GuNjjAhnhFu5wKExrXT0i6WZfgqTWMs/Y+QnRF8tHLo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH4dIr1+xFNqmj43YW+kp/qfk4RvuarayS3zQKFQOZiPwvBCqdc
+ uj65karzQMtE4y3u2ibzL1aVwTASwpDqDhKt3EqQFMb4zyEPEkn3xklX
+X-Gm-Gg: AZFdTZfdeMtw5y72eCg8AtxaUbIXHz5VOgBPp1CQVDWOmmhya7rJKQWpNR0MaDiAjkd
+ a7IrJuB846TSDyoBdR4j5qlJ0RiWTovt5XmyiuAzUxf04Wp6cKVxGQVH5+f9SoSmekAqqhwe7yr
+ zB2Ues8mHV730rbPC99qCeRUDI9yJHQzT8/HAlFNmjkgWBGrquI6qb4WElX1PTB2zGq1FXtDoir
+ +a/wnqpSqWvH+aSCuigZpFp3u36q/YU6D5lrbEIh7v2Bj6azaPXdrRcjFjxJHVdQ7R6SdBtVUc3
+ PhzgLY2zIAYgiwhyltEJiBjJP/t91aPiw/elq7a9XTutHtG3SBnMOHV/AcWZI9EdEM9zns7tMKS
+ N2Uglul3el6dVp5rnWFZ/5VrviQvvO0M18ynSegaOS5DMMTvv/B5dwz4o67FVCjEV59DUY1tTMC
+ SVPrtImktN0GIaX5JqrNmYXyqD6TwW3KN7UbTS/Ov9YUrUj8CxD1ug+Tz5T7hgrc/g8WA0d2umM
+ N/VZSmpoGXX0dAqrlQbUS43jw/5KklyWS4+175lo6abE6ZtvRWSKMafhRNvogc7frMJwbQHcTLa
+ 5kKcew3q8+ru//vzPJmrbQjFDWRfvULZhpkx7f1QptbExA7LfKCm39DRMYu6GI+PYX866Ud/yvB
+ E/T1isfXQc+c/6Yva2RHBAer/UmaAyrWTxKcKBYPmrkB9Uq21zKZ8cMJuAZXJ/hrEI+d1w74hto
+ 3GqDEKBSiGSaLWYQ4Gcg==
+X-Received: by 2002:a17:90a:6c96:b0:3bc:4f6f:e42 with SMTP id
+ 98e67ed59e1d1-3bc4f6f1496mr6211030a91.20.1798790702932; 
+ Fri, 01 Jan 2027 00:05:02 -0800 (PST)
+Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb815599a7sm60554951a91.5.2027.01.01.00.05.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 00:05:02 -0800 (PST)
+From: Carson White <carsonwhite060@gmail.com>
+To: lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com
+Cc: deller@gmx.de, mka@chromium.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org
+Subject: [PATCH] backlight: pwm_bl: Use the interval count for the linearity
+ check
+Date: Fri,  1 Jan 2027 17:04:56 +0900
+Message-ID: <20270101080456.2304-1-carsonwhite060@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID: _____wD3Hz48WTZrs3qfSw--.21453S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtw13Gry7Ar17AF4UAr43ZFb_yoWxXr18pF
- Z5ZFyYqrZ8JrWxWry2va4DZ34Fgw48u3yUJryxK34rAF12grnYg3WYkryDJr1rA34xCFWa
- qF9F9FZY9F1UAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UNtxDUUUUU=
-X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbC5gDOxms2WUBuYQAA3l
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,188 +88,53 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The attach-slice, execute/partial-execute and perf-stats ioctls take a
-user-controlled hdr.count and use it, unbounded, to size a
-memdup_user()/memdup_array_user() allocation and to drive loops over
-the copied array. memdup_*() is kmalloc-backed, so a count that asks
-for more than KMALLOC_MAX_SIZE triggers the allocator's WARN and a
-huge-allocation failure path instead of a clean error; the loops also
-iterate with a signed int against the unsigned count. A local user
-with access to the accel device can trigger the WARN at will, e.g.
-QAIC_EXECUTE with count = 0xffffffff.
+pwm_backlight_is_linear() divides the difference between the last
+and first brightness levels by the number of levels. This
+underestimates the slope and can cause a linear table to be reported
+as non-linear through the backlight scale attribute in sysfs.
 
-Cap the count at 1M entries, the same bound drm/syncobj adopted for
-its handle arrays, and switch the three allocations to kvmalloc so
-the largest legitimate request (1M attach-slice entries) does not
-need physically contiguous memory. Counts above the cap are rejected
-with -EINVAL before any allocation. No legitimate workload attaches,
-executes or queries anywhere near 1M BOs/slices in one ioctl; the
-device FIFO depth bounds useful execute batches far below that.
+For example, the AM3517 EVM has 11 levels from 0 to 100 in steps
+of 10. At index 6 the driver predicts 54 instead of 60. The error
+of 6 exceeds the allowed margin of 5.
 
-Signed-off-by: Hao Liu <15515732093@163.com>
+Divide by the number of intervals instead. Use a divisor of one for
+a single level, where there are no intervals to check.
+
+Fixes: c0b64faf0fe6 ("backlight: pwm_bl: Set scale type for brightness curves specified in the DT")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
 ---
-v2: split from series (the two patches are unrelated); resend with fixed mail formatting (v1 was corrupted by quoted-printable encoding)
+I used Coevon to trace the scale calculation and Codex to help find
+the issue, prepare this patch, test it and write the description.
 
- drivers/accel/qaic/qaic_data.c | 64 ++++++++++++++++++++++++++--------
- 1 file changed, 49 insertions(+), 15 deletions(-)
+I cross-compiled pwm_bl.o for ARM and ran the extracted C function
+before and after the change with brightness levels read from the
+compiled DTBs. The AM3517 EVM and Dserve DSRV9703C tables changed
+from non-linear to linear. The Anbernic RG Nano table remained
+non-linear. A single-level test still returned linear.
 
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index 9ae0a82..3a751b7 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -17,11 +17,13 @@
- #include <linux/moduleparam.h>
- #include <linux/overflow.h>
- #include <linux/scatterlist.h>
-+#include <linux/sizes.h>
- #include <linux/spinlock.h>
- #include <linux/srcu.h>
- #include <linux/string.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-+#include <linux/vmalloc.h>
- #include <linux/wait.h>
- #include <drm/drm_file.h>
- #include <drm/drm_gem.h>
-@@ -990,6 +992,14 @@ static int qaic_attach_slicing_bo(struct qaic_device *qdev, struct qaic_bo *bo,
- 	return 0;
- }
- 
-+/*
-+ * Upper bound on the number of entries a single count-based ioctl
-+ * (attach slice, execute, perf stats) may carry. Matches the 1M cap
-+ * drm/syncobj applies to its user handle arrays; keeps the copied
-+ * array allocation and the signed-int loops over it bounded.
-+ */
-+#define QAIC_MAX_IOCTL_ENTRIES	SZ_1M
-+
- int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv)
- {
- 	struct qaic_attach_slice_entry *slice_ent;
-@@ -1004,7 +1014,8 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 	struct qaic_bo *bo;
- 	int ret;
- 
--	if (args->hdr.count == 0)
-+	if (args->hdr.count == 0 ||
-+	    args->hdr.count > QAIC_MAX_IOCTL_ENTRIES)
- 		return -EINVAL;
- 
- 	if (check_mul_overflow((unsigned long)args->hdr.count,
-@@ -1039,12 +1050,17 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 
- 	user_data = u64_to_user_ptr(args->data);
- 
--	slice_ent = memdup_user(user_data, arg_size);
--	if (IS_ERR(slice_ent)) {
--		ret = PTR_ERR(slice_ent);
-+	slice_ent = kvmalloc(arg_size, GFP_KERNEL);
-+	if (!slice_ent) {
-+		ret = -ENOMEM;
- 		goto unlock_dev_srcu;
- 	}
- 
-+	if (copy_from_user(slice_ent, user_data, arg_size)) {
-+		ret = -EFAULT;
-+		goto free_slice_ent;
-+	}
-+
- 	obj = drm_gem_object_lookup(file_priv, args->hdr.handle);
- 	if (!obj) {
- 		ret = -ENOENT;
-@@ -1092,7 +1108,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
- 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
- 	mutex_unlock(&bo->lock);
--	kfree(slice_ent);
-+	kvfree(slice_ent);
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- 	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
- 
-@@ -1107,7 +1123,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- put_bo:
- 	drm_gem_object_put(obj);
- free_slice_ent:
--	kfree(slice_ent);
-+	kvfree(slice_ent);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
-@@ -1371,12 +1387,19 @@ static int __qaic_execute_bo_ioctl(struct drm_device *dev, void *data, struct dr
- 	received_ts = ktime_get_ns();
- 
- 	size = is_partial ? sizeof(struct qaic_partial_execute_entry) : sizeof(*exec);
--	if (args->hdr.count == 0)
-+	if (args->hdr.count == 0 ||
-+	    args->hdr.count > QAIC_MAX_IOCTL_ENTRIES)
- 		return -EINVAL;
- 
--	exec = memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count, size);
--	if (IS_ERR(exec))
--		return PTR_ERR(exec);
-+	exec = kvmalloc_array(args->hdr.count, size, GFP_KERNEL);
-+	if (!exec)
-+		return -ENOMEM;
-+
-+	if (copy_from_user(exec, u64_to_user_ptr(args->data),
-+			   args->hdr.count * size)) {
-+		kvfree(exec);
-+		return -EFAULT;
-+	}
- 
- 	usr = file_priv->driver_priv;
- 	usr_rcu_id = srcu_read_lock(&usr->qddev_lock);
-@@ -1450,7 +1473,7 @@ static int __qaic_execute_bo_ioctl(struct drm_device *dev, void *data, struct dr
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
- 	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
--	kfree(exec);
-+	kvfree(exec);
- 	return ret;
- }
- 
-@@ -1843,12 +1866,23 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *dev, void *data, struct drm_file
- 		goto unlock_dev_srcu;
- 	}
- 
--	ent = memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count, sizeof(*ent));
--	if (IS_ERR(ent)) {
--		ret = PTR_ERR(ent);
-+	if (args->hdr.count > QAIC_MAX_IOCTL_ENTRIES) {
-+		ret = -EINVAL;
- 		goto unlock_dev_srcu;
- 	}
- 
-+	ent = kvmalloc_objs(*ent, args->hdr.count, GFP_KERNEL);
-+	if (!ent) {
-+		ret = -ENOMEM;
-+		goto unlock_dev_srcu;
-+	}
-+
-+	if (copy_from_user(ent, u64_to_user_ptr(args->data),
-+			   args->hdr.count * sizeof(*ent))) {
-+		ret = -EFAULT;
-+		goto free_ent;
-+	}
-+
- 	for (i = 0; i < args->hdr.count; i++) {
- 		obj = drm_gem_object_lookup(file_priv, ent[i].handle);
- 		if (!obj) {
-@@ -1893,7 +1927,7 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *dev, void *data, struct drm_file
- 		ret = -EFAULT;
- 
- free_ent:
--	kfree(ent);
-+	kvfree(ent);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
+No hardware testing.
 
+ drivers/video/backlight/pwm_bl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/video/backlight/pwm_bl.c b/drivers/video/backlight/pwm_bl.c
+index 3ad71ee36..8b2818eec 100644
+--- a/drivers/video/backlight/pwm_bl.c
++++ b/drivers/video/backlight/pwm_bl.c
+@@ -377,7 +377,7 @@ static bool pwm_backlight_is_linear(struct platform_pwm_backlight_data *data)
+ 	 * as (max_val - min_val) == nlevels the error at max_val is less
+ 	 * than 1%.
+ 	 */
+-	unsigned int slope = (128 * (max_val - min_val)) / nlevels;
++	unsigned int slope = (128 * (max_val - min_val)) / (nlevels - 1 ?: 1);
+ 	unsigned int margin = (max_val - min_val) / 20; /* 5% */
+ 	int i;
+ 
