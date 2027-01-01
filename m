@@ -2,95 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D0E606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1C6606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIPKWEYr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwT7xPSX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3ECA510EACA;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 36F6310EAC2;
 	Sat,  2 Jan 2027 10:50:09 +0000 (UTC)
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D374810E940
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:19:46 +0000 (UTC)
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4eff4679153so7263273f8f.2
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:19:46 -0800 (PST)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10A6510E478
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 18:58:24 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bdb779be7fso57598275e9.1
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 10:58:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762785; x=1799367585; darn=lists.freedesktop.org;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=WbqJ2XCH22sMaGAS014r2wYUwQFOIOkEPkcCoTRNccM=;
- b=UIPKWEYrrA/wLvX1I9k6vgINpq/x56HxEu4CdOuUAoA+SI3nIwgUKHUgi8r5BTjpKR
- E0pqcx3teYB1qH/xJhRXpOHUNeVxXUQLAh3YCsFjOq1kzO7+liJ9KV3UbaM0HV3xAqoP
- paTNhgVUvXbwRQPeUr2Mv7bjMPIIXNFUPxf0Ms7dHQQ/Wr+H/VhjXR85r3J/SXQDPAsv
- Wzzzf+1Nm+0IzBZBKo477RFxU4Ddeqcfh2U+XM9Rq1694Ix3x9mNB3Tr1KMnpAc0rPdj
- nzV3EZEbrVuVF5A6IJYsOnVHOy/6xQR9+n98fZ+EtlrsWwwuJuWE7KP2Gj2sXloXGnpc
- 2JdA==
+ d=gmail.com; s=20260707; t=1798829902; x=1799434702; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1au+DuwVt+9UCBL6zebfdiPIzERIrJqNKjVoSyXEdfI=;
+ b=hwT7xPSX2kPQRqh8oAg5JXLvx1OvETW3Bx4BvtX1bqBB7C+eFvS/J+9jFYjhjU59Jm
+ lSccXbx/nA9N48dEzZx66ZONOZChkHcTbB9YqC0H+3VPQ/4/KVd+OvNALLgznpgg5yca
+ XKYUMKsdOLH/1u1SryF45+EOqnCw906i9tY5f8g+lJtgCtZMhDbyopKCvUoQWmsk/lo6
+ cD4rT6+jvF0tcBhA6fZLJqkUCDs3G5C93C+BNpirXHoVp167FBsk25TUSxEGfmIfaybk
+ dcGJva5I4SBwOfygvQH8Lqjj4Ag5yOdWOZQkSXj/zqFx94W0P/YnyMPm9knK6moJxPXQ
+ RhPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762785; x=1799367585;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=WbqJ2XCH22sMaGAS014r2wYUwQFOIOkEPkcCoTRNccM=;
- b=JDD4g+lMLE3oBjyzx7MKTkuRxxXtrP1zQVYbgEdzKW73GIiq6sSZKkcptuNTNiLKWK
- 5enZ/54Z+7vz++d35btmdl0rLJ39Zjfew567Q2WpM4skNYWgDIaUVLOf8s05JQKA2xyv
- 0lG5foFPpqIJvKZR2SsQKBrwqOvxknk9hLZoTTXN8Ig+K7NnLfGMuLdKfii/0cYzWtMN
- tQ4r/AmRpDK0nigqbUkBtf4no8f08Bkx9BwnLWoymQLV2qhDQMxFJmsTbvRO2M9kgd81
- L9n0RZaGZ8CpkjyicY7S21vGjqj7R9M3v4aZODTK167JyPaHV/XymIy7MXR95YTjSFKJ
- cz2w==
-X-Forwarded-Encrypted: i=1;
- AL+hErFumoq8cwKKo+SxqeJFS2/56CjLexnUZUkFNIa9dO6CPCNoXXETTnrnFxeFp842Y0GmEO/EK27R6k4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEkGOqmJtkAZIMqDZRr6hH9Cv2jnHTjg7YvzS6KT5wwQzFquZMt
- G+8znCvyq3S4iLHAJY0H5NBJWDRz6wBM83IcCWN6eVhgzawtaU47H5OT
-X-Gm-Gg: AZFdTZe9VOwjJtovmYWMVD64hXYURS89UB3bBP86Qe/WA/5vPxoZbBcgBIR8GAl0vbA
- n1mM9K+uqQJ1OfVrr2rtKE0nerIA6e0KHT12igY18Wr/Q/E8EsLK09C6uU5bfCMwYQEvzYs+b88
- lWJESb/4R6frwYSxqLx6SJBOp0j+61OLT+j4VvFmuPXD/oNtmfGau+cp9aVNd4oazc4vw1Hs8Tr
- Ni10c6IOETxQtaYhcR0IH4S2py7wJAnFiUrA6lgDM/FPQZDmqleibX/x4VdnUtMShF0C7O9gbVd
- tnnKtCWD9g5fIwipOGm4SIxK/cIKhRRlbYDDe2veLi+uqhkHXVd//I96zSzPSQkIZhyNu5W322R
- tMPHTfq9y/2QlXRA4x8Ra+T+vnbcejuEyBZpoboBq5JGVRXKFMjvH64DzRnM+A6C/BVV0j7i2/E
- M6nlT6Mva9BbXUwOGD1d9f8loEU/gK3ex5kK43RQf4Tmj0ggWZSI55/P38wjttUFsHx67TNQ54B
- v8/TN8SNm1N9jh8Bl/AGIxNTGzXgzeWAYNnpiv10VroO0rPokto56BdwWtGq+y4FhF0RpLQm/T2
- ZD5GikOqMglJ/iEqvhcTmMxytb0cG6vkWwVMX9gFvgooNOPwvKRhiNXtbA==
-X-Received: by 2002:a05:600c:4f50:b0:4bd:93ff:caad with SMTP id
- 5b1f17b1804b1-4bdcf8f01b0mr448516405e9.33.1798762785188; 
- Thu, 31 Dec 2026 16:19:45 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
+ d=1e100.net; s=20260707; t=1798829902; x=1799434702;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1au+DuwVt+9UCBL6zebfdiPIzERIrJqNKjVoSyXEdfI=;
+ b=cGK09L9mT+65y0fQgZeKxzWG+QEzVqodun+uS5VxHv/3pFs9dXm+HtnCo/pmvoDHvK
+ AtiA23ZV7cFAgGSuJ57J6K/9kZ9BHG5Uxr/TxOfLLsxAo69LJDq0C5Pn753ovhoDBfH9
+ w+wJtCIAyROcC2k3OIWN/QeGT4OhBpG6J0c4VAiDG0RzSt19vWzBsUO+fBeGeS1goVoY
+ oZT0fDlmIpRv5KjRVji2i0CHbftZ2N1xabAP3AY8b3okUVHW+EbfakBucDgBn/icw2Xk
+ M+BLGRb3EtzcEG9OMIV/nAUr+tGeQ1hFUNsvqWSGWcbyXwRYKJrJ9alFxX6+5NaKHNFe
+ Si6w==
+X-Gm-Message-State: AB4q+uHa3ntrhqF3RE7TAZZ5iLF1C89nIPEnJQN9WP5tcgIk7k7RxzMQ
+ q0B3n1oYbBQrKXCO267kdDG7sERZGu6kEpsu/jQAQLK5MRCenXZdpiCYccVaXe9+
+X-Gm-Gg: AZFdTZcn3/xfZ7cPBpSLyRl1SttCG3l6nUWVr6LxL97inoDf6XgE0Kok0H2HXzOBBqh
+ Gb5CPB96GgmvaW/kRRmA9+aiVYkd4WSF8O1p+pzUCewNJWtGUan2VSGmcKyb122Z1iInMovje8c
+ TTmCgjwWOwLyQ+mX606HMjE651cuVtH3EaCNtvMnhmW1cOChFkWJ1erIA40ZSchyv3zwEYGqCYw
+ /ZV1t47ttgVF5/0pfjtV31dLR7ob0HS9tlGWOlFq6O1jYy1BAAr8SuYTU9N5y8qx3T5FcL2mWjO
+ ESQ2o9pA51xgmTO71ueQ0T+U5haTsLFSlpsxJmqDlTYrUu7bvDxsNq0ndE9AOTliAlEXk/qYhVb
+ Jw804rQYG5fEbRQDQfP6QdEiV5u9VMk2V/ZxSX2bnJFAoSTmUWYIdOsVXjDhBRVLssUnF2MV/wA
+ ZOGqxSJBJj0yk4AF045fd6ByKRQb0SKTdyCN4BMOIKrvG6dM4aYHwO7muaN1IrSvPisDPvGPr3Q
+ NVTf9QtbkhkPZeBGhqIwkW15jKKYIZsnVL0g1LPcwFbTWx1EvvGB0zECfvgvIeddXFjtlvJ6NDq
+ FPoS7ACTLEqDkaFRhXOGMTI0zIByQzoAZ2pfAXZ7tw8wIMMIJhLxOYkb6myr8EybN1YJVgeRD0W
+ qnwyZrzMs92UW3NKH+hDmiVed3NSFRCs996qcR2jGjXXD49aVpauoXGXhtsZdiZS0bjB4c/PnyG
+ pBA6ZplhppuQV45J+tbfNi7FduYEJIzw9prOrGLI1K86t5Gq+uY26MjKZwFJgHH8TvtKuKw7e95
+ Y02fqT+37SRLvy0JBATW3WkBXxFOQ==
+X-Received: by 2002:a05:600c:524d:b0:4bd:83e3:2db4 with SMTP id
+ 5b1f17b1804b1-4bdcf8cbf4bmr554660265e9.18.1798829902419; 
+ Fri, 01 Jan 2027 10:58:22 -0800 (PST)
+Received: from localhost.localdomain
+ (p200300f4af3bf000c813c5f2bfb2feb9.dip0.t-ipconnect.de.
+ [2003:f4:af3b:f000:c813:c5f2:bfb2:feb9])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4effb00e476sm58929030f8f.41.2026.12.31.16.19.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:19:44 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Subject: [PATCH 0/2] drm/imagination: Free list size and address checks
-Date: Fri, 01 Jan 2027 03:19:37 +0300
-Message-Id: <20270101-pvr-free-list-grow-v1-0-847827ac9784@gmail.com>
+ 5b1f17b1804b1-4bf3baa405dsm384603325e9.14.2027.01.01.10.58.22
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 01 Jan 2027 10:58:22 -0800 (PST)
+From: Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-staging@lists.linux.dev,
+ Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
+Subject: [PATCH 1/3] staging: fbtft: fb_tinylcd: fix alignment in
+ init_display()
+Date: Fri,  1 Jan 2027 19:57:03 +0100
+Message-ID: <20270101185705.34878-2-adityadhruva2003@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20270101185705.34878-1-adityadhruva2003@gmail.com>
+References: <20270101185705.34878-1-adityadhruva2003@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDvQpKKhV5Eu1Ex0SlGZiVYQ7
- 27U5Vv8v4GSMCm8sw2EFlYehwTzyKDt66EjZJ8M9mkLY18Gp0UwCBH+WCN2Mv7Rl3npcutdcA2
- kcBIKvF7T6nNb5+ZLbTxPsO8H7TeZQXYAAAA=
-X-Change-ID: 20261231-pvr-free-list-grow-d747842d8f8b
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>
-Cc: imagination@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762783; l=1668;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=S4zyVC9k1EvPIV6ASRGZTGUzv0h6xpnKFCKl5um7RGk=;
- b=0u/tM7k0lTyldOr5VffybgNjPdnIT6ydPM2qdfhT0KpAo7EUv36BewNFPzukhga577d7IrlLJ
- wgvxX3dxd/7Dxy65myh2zyQqkFqvO5QKkeWEIzVybXsuEco0AGCvsJt
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,42 +100,23 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two checks around the free list memory.
-
-Patch 1: the create ioctl accepts grow sizes that don't fit in the
-remaining space, so the first firmware grow request can make the kernel
-write outside the free list buffer. The only thing I couldn't check is
-whether the firmware refuses to request such a grow on its own.
-
-Patch 2: the free list address is checked against the mapping that
-contains it rather than the mapping that starts there.
-
-A related issue I did not address: the free list keeps a reference to
-the object, but nothing stops userspace from unmapping
-free_list_gpu_addr afterwards and mapping a CPU-accessible buffer at the
-same address, as far as I can see (pvr_ioctl_vm_unmap() and
-pvr_vm_unmap() don't look at free lists). The firmware would then read
-the free list from that buffer. Fixing that needs a decision on how a
-mapping used by a free list should be protected, e.g. refusing to unmap
-PM_FW_PROTECT mappings while a free list refers to them, so I'm only
-reporting it here.
-
-Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
-arm64. Not tested on hardware.
-
 ---
-Orkun Emin Sarı (2):
-      drm/imagination: Don't grow a free list past its maximum size
-      drm/imagination: Require the free list address to be the start of its mapping
+ drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/gpu/drm/imagination/pvr_free_list.c | 20 +++++++++++++++++++-
- drivers/gpu/drm/imagination/pvr_vm.c        |  2 +-
- 2 files changed, 20 insertions(+), 2 deletions(-)
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-pvr-free-list-grow-d747842d8f8b
-
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+index afa8f1c740c5..d58b1247262b 100644
+--- a/drivers/staging/fbtft/fb_tinylcd.c
++++ b/drivers/staging/fbtft/fb_tinylcd.c
+@@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+ 	write_reg(par, 0xE5, 0x00);
+ 	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+ 	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+-		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
++		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+ 	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+ 	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	fsleep(250);
+-- 
+2.54.0 (Apple Git-157)
 
