@@ -2,43 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E058606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E308D606A31F
 	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 10:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RUbtla5I
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqfjfZGB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2BBEA10EA6B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39A6B10EA9A;
 	Sat,  2 Jan 2027 10:50:08 +0000 (UTC)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 910F810E1A2
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 03:15:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
- MIME-Version; bh=D95x76OigoLiuAg03WnAMSMh80ykKbHA6794r3gDXZE=;
- b=RUbtla5IrmTYrNWw9vWd1N8tigsFBZWivq2epKhBDr+IqdVX/6EFEKW7lAzPYq
- RPuhtiROslQ7EY+QXGxeiDdsQ8Aru4CgYO9jM/GhHnJK4KEpAa6lucCc3wmT4EsZ
- ODCkHUUCtmH7Aq2HZRgBHiX7BtN9kPcnuLn8lH/3pbNOU=
-From: Hao Liu <15515732093@163.com>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
- Rob Herring (Arm) <robh@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Oded Gabbay <ogabbay@kernel.org>
-Cc: Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
- dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-Subject: [PATCH 1/2] accel/qaic: cap the number of entries in count-based
- ioctls
-Date: Thu, 31 Dec 2026 03:15:00 +0000
-Message-ID: <6d55d8bf-d528-49c1-b357-2be9b204b528@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 82EF710F556
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 00:21:22 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-4ef523ef9aeso7439622f8f.1
+ for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 16:21:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798762881; x=1799367681; darn=lists.freedesktop.org;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=HT7gqoqPuJd8t5Xbz4vSRXIauDopnY6mrtf7bQ3QhEM=;
+ b=VqfjfZGBX6STQJ/CO+xWnmI+zR7Ke9JR5fvJZ6fb0fnTdsV+qMaBxkay4BoZQQ0fFC
+ XpgbxLkuRunwN0wWOnU+hjYbdf3kV7eZq18OirKWyp4ECZv2TpvJhicxK/8vOYS58w0P
+ ujhCbqdENDwCz2r81Sta5eManPnuY6hsaSeNMfFto6n5Cyj74bojuiOymUabCGDSip11
+ pZydtLvCC0a/lc9P1KTVgdQURKuUwX0VMEiWGZULdRUplH6qrim6j86x4cCRpAxkRtCJ
+ m/KSkrLrZxel8080qC9I5NMf2wtaETbdv5E/nof05aGrWVTaV9ZnEOcajK72mxG56gcs
+ uIrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798762881; x=1799367681;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=HT7gqoqPuJd8t5Xbz4vSRXIauDopnY6mrtf7bQ3QhEM=;
+ b=rGEcrr8XlvITyyeY/7nCOl0pSQD+l1uKTGpc6uEUtV7cYvzCnEB15nsTozlY70hmjZ
+ diXM8kE8zceiD0qTFDHcahM9yTc5UKVe/Up7wIf+DEjsIHLsfdWcc10RXkr2gYk/Ag9H
+ eW8ePlrhLjtaeZxMAFD+tiE1hEPzr9JXXwLDCNGCThLIWSusDazpW2er+2NCRGwvgjrR
+ NIqM5W2BBKYjlRlWYJeF63WzjjaKi6kTbqFbNLfZ4SF2QAwFd+a9Df48nuHThFf4l1L3
+ VnGRKNFdGLUGol3Dy67fMvvpcEIuMm8foarYFylbTS+y3kQqc3rwGNUETPGi1S3dChBs
+ s5Lg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFBYjEbnGPLc2nfdK0gISWEE0cfPYWB8nsdoim88myEoXcTql091KPOBnEG1XHDb1hMJ+o4ZmnCXdU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGpA6XU5XPQVDNDmR0s06+d2wiSDf9PyMRFo48bHZUDpNYcyg9u
+ OiiklktkEhAXj70qB3VK/0r7uELvRij+qNDKYgu9LFBH/DiE1ZeLbJeZ
+X-Gm-Gg: AZFdTZfiNQ5smy4tyTe6Wx1mVNDC2bu+y77q/2c14WJzNXVCsbFeu7z5ygeTEpQd+oK
+ 2SLOU+SHquOxn6Xq6u7Ab9OVVZQtyxH2P2QKzPY87L+936neB3LeAFKwZ4nxO4kqmddM7h5UcBp
+ iGsuZGvCsoZNE4ThxYgwv8wt1T+nD4dgVuFiS2fkXUOnEt3RKfNsAKegtgAboT4AoPMuK9cIUZn
+ 37XVlj687OUjwJH1kdpI5U3wsDm9WL7Y1k+NW23/mgW7cNNS+uyQLaF9bVP7XyFhwU+WWgkZdl4
+ 6+eE/H6zs6cRVJzSIeiYvYjcF/iaWQxkqKzSgfqr9HctD+xE0RxLEmtZeqFETynkMQbmmRiIbdM
+ 6YXhRGuBSMzTSZF2MQkcBidUDsQIUkMv2iyumD6okQ6gn830xawKwUrFCD2pWOqbAi/SNvsMBNC
+ Q8Um+gx/l2EANvJHkUiCAPIi3YTnLmTDSqT2ZQoytTlVUpuSij0lrp+LQxYyUPmj0Q89Fk7A6z5
+ Nm2BYEzxQR9TRsOaojc4YtNzZnlr10xokBo9j498peImdW8DpSo6EeUEPRb7QYxlTd8L13s3yfW
+ faobe3WCAvPTvHJ/IUjwb7IJPMdlMAC3myhytJBXD5GCU1fvTUKaI7GhXA==
+X-Received: by 2002:a05:6000:1843:b0:4ed:dc99:c51f with SMTP id
+ ffacd0b85a97d-4f00dbfff8dmr48869327f8f.23.1798762880796; 
+ Thu, 31 Dec 2026 16:21:20 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ef86d7efacsm72849226f8f.38.2026.12.31.16.21.19
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 16:21:20 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:21:12 +0300
+Subject: [PATCH 1/2] drm/radeon: Bound relocation indices by the number of
+ relocations
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: PygvCgCX1pC2yDVrbx75Ow--.61192S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtw13Gry7Ar17Cw1rWw4xtFb_yoWxXF1xpF
- Z5ZFyYqrZ8JrWxWry2va4DAw1Fgw48C3y5Jr97K34rAF12grn5Wa4YkryDJr1Fy34xAFZI
- qF9F9FZY9F1UJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joLvtUUUUU=
-X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbDAhqIgGs1yLqZCAAA3t
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:58 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-radeon-reloc-idx-v1-1-2ccc54b3363c@gmail.com>
+References: <20270101-radeon-reloc-idx-v1-0-2ccc54b3363c@gmail.com>
+In-Reply-To: <20270101-radeon-reloc-idx-v1-0-2ccc54b3363c@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762878; l=3747;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=YapKF1/ZXN5e1JAf8ylx0MF0r/RdWQj6dxtTEUnVlnA=;
+ b=+AAyYB1DT9A+EfVI/UWSsdKjSgeEE9cXx86YzFwlQmrOCA+qET+ivrqgLAzYlFUWalYgSKMfQ
+ 9oc6w3M20GgAwQ+MCMR7cL4d8M7tL0TsvuMcN5dSJPVOQ8ty6cQKgz/
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:47:57 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,203 +99,108 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The attach-slice, execute/partial-execute and perf-stats ioctls take a
-user-controlled hdr.count and use it, unbounded, to size a
-memdup_user()/memdup_array_user() allocation and to drive loops over
-the copied array. memdup_*() is kmalloc-backed, so a count that asks
-for more than KMALLOC_MAX_SIZE triggers the allocator's WARN and a
-huge-allocation failure path instead of a clean error; the loops also
-iterate with a signed int against the unsigned count. A local user
-with access to the accel device can trigger the WARN at will, e.g.
-QAIC_EXECUTE with count =3D 0xffffffff.
+radeon_cs_parser_relocs() allocates length_dw / 4 relocations for the
+RELOCS chunk, but the relocation index taken from the command stream is
+only checked against length_dw itself before it is used as
+&p->relocs[idx / 4]. Nothing requires length_dw to be a multiple of 4,
+so with length_dw = 4 * n + 1..3 an index in the last partial group
+selects p->relocs[n], one past the end of the array.
 
-Cap the count at 1M entries, the same bound drm/syncobj adopted for
-its handle arrays, and switch the three allocations to kvmalloc so
-the largest legitimate request (1M attach-slice entries) does not
-need physically contiguous memory. Counts above the cap are rejected
-with -EINVAL before any allocation. No legitimate workload attaches,
-executes or queries anywhere near 1M BOs/slices in one ioctl; the
-device FIFO depth bounds useful execute batches far below that.
+With length_dw = 1 there are no relocations at all and p->relocs is
+ZERO_SIZE_PTR, so the first packet with a relocation makes the parser
+dereference it. With a larger chunk the parser reads a struct
+radeon_bo_list past the allocation and uses its robj pointer. Any user
+with access to the render node can do this on the non-VM CS paths, and
+on the UVD and VCE rings, which have the same check.
 
-Signed-off-by: Hao Liu <15515732093@163.com>
+Check the index against the number of relocations that were actually
+set up. The UVD and VCE helpers no longer need relocs_chunk.
 
+Fixes: 771fe6b912fc ("drm/radeon: introduce kernel modesetting for radeon hardware")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/accel/qaic/qaic_data.c | 64 ++++++++++++++++++++++++++++++++++++++++=
-+++++++++---------------
- 1 file changed, 49 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/radeon/radeon_cs.c  | 4 ++--
+ drivers/gpu/drm/radeon/radeon_uvd.c | 6 ++----
+ drivers/gpu/drm/radeon/radeon_vce.c | 6 ++----
+ 3 files changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index 988b846..34c5d5a 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -17,11 +17,13 @@
- #include <linux/moduleparam.h>
- #include <linux/overflow.h>
- #include <linux/scatterlist.h>
-+#include <linux/sizes.h>
- #include <linux/spinlock.h>
- #include <linux/srcu.h>
- #include <linux/string.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-+#include <linux/vmalloc.h>
- #include <linux/wait.h>
- #include <drm/drm_file.h>
- #include <drm/drm_gem.h>
-@@ -990,6 +992,14 @@ static int qaic_attach_slicing_bo(struct qaic_device *qd=
-ev, struct qaic_bo *bo,
- 	return 0;
- }
-=20
-+/*
-+ * Upper bound on the number of entries a single count-based ioctl
-+ * (attach slice, execute, perf stats) may carry. Matches the 1M cap
-+ * drm/syncobj applies to its user handle arrays; keeps the copied
-+ * array allocation and the signed-int loops over it bounded.
-+ */
-+#define QAIC_MAX_IOCTL_ENTRIES	SZ_1M
-+
- int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct dr=
-m_file *file_priv)
+diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/radeon_cs.c
+index 2b3a2e3377..cba3df29d1 100644
+--- a/drivers/gpu/drm/radeon/radeon_cs.c
++++ b/drivers/gpu/drm/radeon/radeon_cs.c
+@@ -877,9 +877,9 @@ int radeon_cs_packet_next_reloc(struct radeon_cs_parser *p,
+ 		return -EINVAL;
+ 	}
+ 	idx = radeon_get_ib_value(p, p3reloc.idx + 1);
+-	if (idx >= relocs_chunk->length_dw) {
++	if (idx >= p->nrelocs * 4) {
+ 		DRM_ERROR("Relocs at %d after relocations chunk end %d !\n",
+-			  idx, relocs_chunk->length_dw);
++			  idx, p->nrelocs * 4);
+ 		radeon_cs_dump_packet(p, &p3reloc);
+ 		return -EINVAL;
+ 	}
+diff --git a/drivers/gpu/drm/radeon/radeon_uvd.c b/drivers/gpu/drm/radeon/radeon_uvd.c
+index ded5747a58..adf3416f20 100644
+--- a/drivers/gpu/drm/radeon/radeon_uvd.c
++++ b/drivers/gpu/drm/radeon/radeon_uvd.c
+@@ -562,18 +562,16 @@ static int radeon_uvd_cs_reloc(struct radeon_cs_parser *p,
+ 			       int data0, int data1,
+ 			       unsigned buf_sizes[], bool *has_msg_cmd)
  {
- 	struct qaic_attach_slice_entry *slice_ent;
-@@ -1004,7 +1014,8 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, =
-void *data, struct drm_fi
- 	struct qaic_bo *bo;
- 	int ret;
-=20
--	if (args->hdr.count =3D=3D 0)
-+	if (args->hdr.count =3D=3D 0 ||
-+	    args->hdr.count > QAIC_MAX_IOCTL_ENTRIES)
+-	struct radeon_cs_chunk *relocs_chunk;
+ 	struct radeon_bo_list *reloc;
+ 	unsigned idx, cmd, offset;
+ 	uint64_t start, end;
+ 	int r;
+ 
+-	relocs_chunk = p->chunk_relocs;
+ 	offset = radeon_get_ib_value(p, data0);
+ 	idx = radeon_get_ib_value(p, data1);
+-	if (idx >= relocs_chunk->length_dw) {
++	if (idx >= p->nrelocs * 4) {
+ 		DRM_ERROR("Relocs at %d after relocations chunk end %d !\n",
+-			  idx, relocs_chunk->length_dw);
++			  idx, p->nrelocs * 4);
  		return -EINVAL;
-=20
- 	if (check_mul_overflow((unsigned long)args->hdr.count,
-@@ -1039,12 +1050,17 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev=
-, void *data, struct drm_fi
-=20
- 	user_data =3D u64_to_user_ptr(args->data);
-=20
--	slice_ent =3D memdup_user(user_data, arg_size);
--	if (IS_ERR(slice_ent)) {
--		ret =3D PTR_ERR(slice_ent);
-+	slice_ent =3D kvmalloc(arg_size, GFP_KERNEL);
-+	if (!slice_ent) {
-+		ret =3D -ENOMEM;
- 		goto unlock_dev_srcu;
  	}
-=20
-+	if (copy_from_user(slice_ent, user_data, arg_size)) {
-+		ret =3D -EFAULT;
-+		goto free_slice_ent;
-+	}
-+
- 	obj =3D drm_gem_object_lookup(file_priv, args->hdr.handle);
- 	if (!obj) {
- 		ret =3D -ENOENT;
-@@ -1092,7 +1108,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, =
-void *data, struct drm_fi
- 	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
- 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
- 	mutex_unlock(&bo->lock);
--	kfree(slice_ent);
-+	kvfree(slice_ent);
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- 	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
-=20
-@@ -1107,7 +1123,7 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, =
-void *data, struct drm_fi
- put_bo:
- 	drm_gem_object_put(obj);
- free_slice_ent:
--	kfree(slice_ent);
-+	kvfree(slice_ent);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
-@@ -1371,12 +1387,19 @@ static int __qaic_execute_bo_ioctl(struct drm_device =
-*dev, void *data, struct dr
- 	received_ts =3D ktime_get_ns();
-=20
- 	size =3D is_partial ? sizeof(struct qaic_partial_execute_entry) : sizeof(*e=
-xec);
--	if (args->hdr.count =3D=3D 0)
-+	if (args->hdr.count =3D=3D 0 ||
-+	    args->hdr.count > QAIC_MAX_IOCTL_ENTRIES)
+ 
+diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon/radeon_vce.c
+index ed631c0e5e..71bc060803 100644
+--- a/drivers/gpu/drm/radeon/radeon_vce.c
++++ b/drivers/gpu/drm/radeon/radeon_vce.c
+@@ -470,18 +470,16 @@ int radeon_vce_get_destroy_msg(struct radeon_device *rdev, int ring,
+ int radeon_vce_cs_reloc(struct radeon_cs_parser *p, int lo, int hi,
+ 			unsigned size)
+ {
+-	struct radeon_cs_chunk *relocs_chunk;
+ 	struct radeon_bo_list *reloc;
+ 	uint64_t start, end, offset;
+ 	unsigned idx;
+ 
+-	relocs_chunk = p->chunk_relocs;
+ 	offset = radeon_get_ib_value(p, lo);
+ 	idx = radeon_get_ib_value(p, hi);
+ 
+-	if (idx >= relocs_chunk->length_dw) {
++	if (idx >= p->nrelocs * 4) {
+ 		DRM_ERROR("Relocs at %d after relocations chunk end %d !\n",
+-			  idx, relocs_chunk->length_dw);
++			  idx, p->nrelocs * 4);
  		return -EINVAL;
-=20
--	exec =3D memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count, si=
-ze);
--	if (IS_ERR(exec))
--		return PTR_ERR(exec);
-+	exec =3D kvmalloc_array(args->hdr.count, size, GFP_KERNEL);
-+	if (!exec)
-+		return -ENOMEM;
-+
-+	if (copy_from_user(exec, u64_to_user_ptr(args->data),
-+			   args->hdr.count * size)) {
-+		kvfree(exec);
-+		return -EFAULT;
-+	}
-=20
- 	usr =3D file_priv->driver_priv;
- 	usr_rcu_id =3D srcu_read_lock(&usr->qddev_lock);
-@@ -1450,7 +1473,7 @@ static int __qaic_execute_bo_ioctl(struct drm_device *d=
-ev, void *data, struct dr
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
- 	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
--	kfree(exec);
-+	kvfree(exec);
- 	return ret;
- }
-=20
-@@ -1843,12 +1866,23 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *dev, =
-void *data, struct drm_file
- 		goto unlock_dev_srcu;
  	}
-=20
--	ent =3D memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count, siz=
-eof(*ent));
--	if (IS_ERR(ent)) {
--		ret =3D PTR_ERR(ent);
-+	if (args->hdr.count > QAIC_MAX_IOCTL_ENTRIES) {
-+		ret =3D -EINVAL;
- 		goto unlock_dev_srcu;
- 	}
-=20
-+	ent =3D kvmalloc_objs(*ent, args->hdr.count, GFP_KERNEL);
-+	if (!ent) {
-+		ret =3D -ENOMEM;
-+		goto unlock_dev_srcu;
-+	}
-+
-+	if (copy_from_user(ent, u64_to_user_ptr(args->data),
-+			   args->hdr.count * sizeof(*ent))) {
-+		ret =3D -EFAULT;
-+		goto free_ent;
-+	}
-+
- 	for (i =3D 0; i < args->hdr.count; i++) {
- 		obj =3D drm_gem_object_lookup(file_priv, ent[i].handle);
- 		if (!obj) {
-@@ -1893,7 +1927,7 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *dev, vo=
-id *data, struct drm_file
- 		ret =3D -EFAULT;
-=20
- free_ent:
--	kfree(ent);
-+	kvfree(ent);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
---=20
-2.47.0
+ 
+
+-- 
+2.98.0
 
