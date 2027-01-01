@@ -2,52 +2,117 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E01606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C3D606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ravnborg.org header.i=@ravnborg.org header.a=rsa-sha256 header.s=rsa2 header.b=hwL8LJ2K;
-	dkim=pass header.d=ravnborg.org header.i=@ravnborg.org header.a=ed25519-sha256 header.s=ed2 header.b=iK2IdROT
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O4G8ZUzy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j35Ktc0A;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O4G8ZUzy;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j35Ktc0A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A091610E435;
-	Fri,  1 Jan 2027 14:02:55 +0000 (UTC)
-X-Greylist: delayed 963 seconds by postgrey-1.36 at gabe;
- Fri, 01 Jan 2027 14:02:48 UTC
-Received: from mailrelay-egress18.pub.mailoutpod3-cph3.one.com
- (mailrelay-egress18.pub.mailoutpod3-cph3.one.com [46.30.212.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0145410E0E2
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 14:02:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798811203;
- x=1799416003; d=ravnborg.org; s=rsa2;
- h=content-type:mime-version:message-id:subject:cc:to:from:date:from;
- bh=fwUY74KgqiuXZyPKddTKB/IbZ3nMAhEvpXMyeqo4Pf8=;
- b=hwL8LJ2KTvj7NlbUKTcLm2kLVzIz2NhW8uzO4Se4vWMhgFFIzjRtjS4I195YdTt+280EYNBv7KfWe
- WeTT383RUIQU7Zb2OxeW+JXlbnNTpfgFow1RYsa2pDRNmGaKRKJ4gRRlOR4flCj60gFctbccozORJb
- lqlcdFzBRzX1GnKqHpePww39rhAjMS2gokOVOY6dqU4VDelJUYk46eRIt3Q7rhMsMGK9i5ykuh0DkM
- MX3zQEHI0QihG1KnhdyGXrZLqYJL8ZTircVlNa5FbnbjbLbIW1yP6ne3vjYAojs3tCn5qUuCi/zcCK
- SuVqPavbfQ2GtLxnqTUXsBSiLAsoAjQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798811203;
- x=1799416003; d=ravnborg.org; s=ed2;
- h=content-type:mime-version:message-id:subject:cc:to:from:date:from;
- bh=fwUY74KgqiuXZyPKddTKB/IbZ3nMAhEvpXMyeqo4Pf8=;
- b=iK2IdROTbi72bf371610wWXe5hLYqjHbKD8LEGGsNRRkQHSsvDx6CdYf/Xtk8HDCLuqxK8Iq+P4J8
- 6NYFA4oBQ==
-X-HalOne-ID: c61a6a69-05e9-11f2-9750-f7361db3b4a7
-Received: from ravnborg.org (unknown [2a00:fd01:81e9:6100:a3f7:4d28:dd8f:5748])
- by mailrelay6.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
- id c61a6a69-05e9-11f2-9750-f7361db3b4a7;
- Fri, 01 Jan 2027 13:46:42 +0000 (UTC)
-Date: Fri, 1 Jan 2027 14:46:41 +0100
-From: Sam Ravnborg <sam@ravnborg.org>
-To: Christian Gmeiner <christian.gmeiner@gmail.com>,
- Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
- etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/etnaviv: flush the texture TLB on MMUv1
-Message-ID: <20270101134641.GA383686@ravnborg.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0421110E552;
+	Fri,  1 Jan 2027 14:05:15 +0000 (UTC)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FD9010E0E2;
+ Fri,  1 Jan 2027 14:05:03 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 8DEC61F74B;
+ Fri,  1 Jan 2027 14:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1798812301; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=O4G8ZUzy65iuxY+rdlFH4YLcNAwTrpWvZGFhtgh1+4AEB9xTWwgLmRmu0yWNzQcRewgCrO
+ hdFhGDGokh7pklAC3cVy7fKmsKIhs/eCkdxN0l6Z9MPF2FaI5CFaPdUWz8MYe4D90TMzOu
+ rLkefVwg4Txzpf+KKbrUK9gNTfOU80U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1798812301;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=j35Ktc0AGsUxfzunqrGFPbaCbt6yZ5gweqOrNp4HZeSVcwjgt8HklithX+Xwi04FrfReUU
+ T3IwaqhpLNMgr+AA==
+Authentication-Results: smtp-out2.suse.de;
+ dkim=pass header.d=suse.de header.s=susede2_rsa header.b=O4G8ZUzy;
+ dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=j35Ktc0A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1798812301; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=O4G8ZUzy65iuxY+rdlFH4YLcNAwTrpWvZGFhtgh1+4AEB9xTWwgLmRmu0yWNzQcRewgCrO
+ hdFhGDGokh7pklAC3cVy7fKmsKIhs/eCkdxN0l6Z9MPF2FaI5CFaPdUWz8MYe4D90TMzOu
+ rLkefVwg4Txzpf+KKbrUK9gNTfOU80U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1798812301;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=j35Ktc0AGsUxfzunqrGFPbaCbt6yZ5gweqOrNp4HZeSVcwjgt8HklithX+Xwi04FrfReUU
+ T3IwaqhpLNMgr+AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 09BF0134A7;
+ Fri,  1 Jan 2027 14:05:01 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id +zLtN4yyN2uVUwAAD6G6ig
+ (envelope-from <tzimmermann@suse.de>); Fri, 01 Jan 2027 14:05:01 +0000
+Date: Fri, 1 Jan 2027 15:04:59 +0100
+From: Thomas Zimmermann <tzimmermann@suse.de>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-misc-fixes
+Message-ID: <20270101140459.GA13251@linux.fritz.box>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.51 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ NEURAL_HAM_SHORT(-0.20)[-1.000];
+ R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ MIME_GOOD(-0.10)[text/plain]; MX_GOOD(-0.01)[];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ FREEMAIL_TO(0.00)[gmail.com,ffwll.ch];
+ RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
+ SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+ ARC_NA(0.00)[]; RCPT_COUNT_TWELVE(0.00)[16];
+ MIME_TRACE(0.00)[0:+]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ RCVD_TLS_ALL(0.00)[]; DKIM_TRACE(0.00)[suse.de:+];
+ RCVD_COUNT_TWO(0.00)[2]; FROM_EQ_ENVFROM(0.00)[];
+ FROM_HAS_DN(0.00)[]; TO_DN_SOME(0.00)[];
+ DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+ RCVD_VIA_SMTP_AUTH(0.00)[];
+ RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+ MISSING_XM_UA(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim, imap1.dmz-prg2.suse.org:helo,
+ imap1.dmz-prg2.suse.org:rdns, suse.com:url]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 8DEC61F74B
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,94 +125,115 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GC880 r5106 and GC2000 r5108 the texture unit sometimes reads from
-pages that are already freed, and shows data of another process. The flush
-of the MMU in the command stream fails to reach the TLB of the texture
-unit in some cases.
+Hi Dave, Sima,
 
-Filling the pages with a pattern when freed verified that the GPU reads
-them after the flush.
-The flush works most of the time, but not always, and I have no clue
-why.
+a Happy New Year to both of you. This is the first pull request from
+drm-misc-fixes in 2027. It has the usual set of small driver fixes.
 
-Experiments revealed that re-writing the page table address of the
-texture unit made the flush reliable. This was a pure trial-and-error
-exercise.
-All MMUv1 users will see this change.
+Best regards
+Thomas
 
-A test with short lived processes that draw new textures had wrong
-textures in about 0.5% of the draws on GC2000 and 0.15% on GC880. With
-this change there are none.
+drm-misc-fixes-2027-01-01:
+Short summary of fixes pull:
 
-I used an LLM to both identify and fix this.
+bridge:
+- dw-mipi-dsi: Fix disabling
+- inno-hdmi: Fix SYNC polarity; Fix hotplug reporting; No OF node for
+  DDC adapter
+- lt9611: Fix sleeping
+- tda998x: Fix CEC calibration
 
-Fixes: a8c21a5451d8 ("drm/etnaviv: add initial etnaviv DRM driver")
-Cc: stable@vger.kernel.org
-Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
-Cc: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>
-Cc: etnaviv@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-Signed-off-by: Sam Ravnborg <sam@ravnborg.org>
----
- drivers/gpu/drm/etnaviv/etnaviv_buffer.c |  1 +
- drivers/gpu/drm/etnaviv/etnaviv_iommu.c  | 12 ++++++++++++
- drivers/gpu/drm/etnaviv/etnaviv_mmu.h    |  1 +
- 3 files changed, 14 insertions(+)
+ethosu:
+- Add read fence for input buffers
+- Fix NPU ID checks
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_buffer.c b/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-index 99c91a9eecf1..051a75bc2e78 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_buffer.c
-@@ -352,6 +352,7 @@ void etnaviv_buffer_queue(struct etnaviv_gpu *gpu, u32 exec_state,
- 					       VIVS_GL_FLUSH_MMU_FLUSH_UNK2 |
- 					       VIVS_GL_FLUSH_MMU_FLUSH_PEMMU |
- 					       VIVS_GL_FLUSH_MMU_FLUSH_UNK4);
-+				etnaviv_iommuv1_flush_tx(gpu);
- 			} else {
- 				u32 flush = VIVS_MMUv2_CONFIGURATION_MODE_MASK |
- 					    VIVS_MMUv2_CONFIGURATION_FLUSH_FLUSH;
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_iommu.c b/drivers/gpu/drm/etnaviv/etnaviv_iommu.c
-index 38377b2065b7..fc166a16dd50 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_iommu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_iommu.c
-@@ -113,6 +113,18 @@ static void etnaviv_iommuv1_restore(struct etnaviv_gpu *gpu,
- 	gpu_write(gpu, VIVS_MC_MMU_RA_PAGE_TABLE, pgtable);
- }
- 
-+/*
-+ * The MMU flush in the command stream does not always reach the TLB of the
-+ * texture unit. Writing the page table address does flush it.
-+ * The address stays the same, so this is fine while the GPU is busy with
-+ * an earlier job.
-+ */
-+void etnaviv_iommuv1_flush_tx(struct etnaviv_gpu *gpu)
-+{
-+	u32 pgtable = (u32)to_v1_context(gpu->mmu_context)->pgtable_dma;
-+
-+	gpu_write(gpu, VIVS_MC_MMU_TX_PAGE_TABLE, pgtable);
-+}
- 
- const struct etnaviv_iommu_ops etnaviv_iommuv1_ops = {
- 	.free = etnaviv_iommuv1_free,
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_mmu.h b/drivers/gpu/drm/etnaviv/etnaviv_mmu.h
-index 7f8ac0178547..32d62fe44257 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_mmu.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_mmu.h
-@@ -120,6 +120,7 @@ etnaviv_iommuv1_context_alloc(struct etnaviv_iommu_global *global);
- struct etnaviv_iommu_context *
- etnaviv_iommuv2_context_alloc(struct etnaviv_iommu_global *global);
- 
-+void etnaviv_iommuv1_flush_tx(struct etnaviv_gpu *gpu);
- u32 etnaviv_iommuv2_get_mtlb_addr(struct etnaviv_iommu_context *context);
- unsigned short etnaviv_iommuv2_get_pta_id(struct etnaviv_iommu_context *context);
- 
+imx:
+- dc: Fix interrupt regmap locking; Disable invisible planes
+
+nouveau:
+- Revert GPU-quiescence fix
+The following changes since commit a937be36652714990f2cef7c31e5e321345414a8:
+
+  accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu() (2026-12-22 08:43:38 -0800)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/misc/kernel.git tags/drm-misc-fixes-2027-01-01
+
+for you to fetch changes up to 4d4037e1b5ea09666552b2c8f4ee79b312c021d1:
+
+  Revert "nouveau: pci: quiesce GPU on shutdown" (2026-12-31 21:46:47 +0100)
+
+----------------------------------------------------------------
+Short summary of fixes pull:
+
+bridge:
+- dw-mipi-dsi: Fix disabling
+- inno-hdmi: Fix SYNC polarity; Fix hotplug reporting; No OF node for
+  DDC adapter
+- lt9611: Fix sleeping
+- tda998x: Fix CEC calibration
+
+ethosu:
+- Add read fence for input buffers
+- Fix NPU ID checks
+
+imx:
+- dc: Fix interrupt regmap locking; Disable invisible planes
+
+nouveau:
+- Revert GPU-quiescence fix
+
+----------------------------------------------------------------
+Icenowy Zheng (1):
+      drm/bridge: dw-mipi-dsi: fix cmd mode transition when disabling
+
+Liu Ying (1):
+      drm/imx: dc-plane: Disable plane when it is invisible
+
+Marek Szyprowski (1):
+      drm/bridge: lt9611: Don't override ADDR strap when strapped low
+
+Marek Vasut (1):
+      Revert "nouveau: pci: quiesce GPU on shutdown"
+
+Michal Wilczynski (3):
+      drm/bridge: inno-hdmi: fix swapped HSYNC and VSYNC polarity
+      drm/bridge: inno-hdmi: Report hotplug through drm_bridge_hpd_notify()
+      drm/bridge: inno-hdmi: Don't give the DDC adapter an OF node
+
+Nguyen Cong Thanh (1):
+      accel: ethosu: Read the NPU ID before configuring AXI
+
+Nhat Tran (1):
+      drm/bridge: tda998x: Fix CEC calibration with lazy IRQ disable
+
+ShanShanZhang (1):
+      drm/imx/dc: use raw spinlock for interrupt regmap
+
+Suyuan Wang (1):
+      accel: ethosu: Add read fences for input buffers
+
+ drivers/accel/ethosu/ethosu_drv.c             | 13 ++++++-
+ drivers/accel/ethosu/ethosu_job.c             |  8 +++-
+ drivers/gpu/drm/bridge/inno-hdmi.c            | 24 +++++++-----
+ drivers/gpu/drm/bridge/lontium-lt9611.c       | 24 ++++++++++--
+ drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c | 23 ++++++++----
+ drivers/gpu/drm/bridge/tda998x_drv.c          | 14 ++++++-
+ drivers/gpu/drm/imx/dc/dc-ic.c                |  1 +
+ drivers/gpu/drm/imx/dc/dc-plane.c             | 54 ++++++++++++++++-----------
+ drivers/gpu/drm/nouveau/nouveau_drm.c         | 32 ----------------
+ 9 files changed, 113 insertions(+), 80 deletions(-)
+
 -- 
-2.53.0
-
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
