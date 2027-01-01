@@ -2,44 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F12606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 14:51:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DA2606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 15:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIRY7bUE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2l3voXd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 045A210E37F;
-	Fri,  1 Jan 2027 14:51:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 699BA10E3EB;
+	Fri,  1 Jan 2027 15:02:44 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 471C910E37F
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 14:51:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F3FE10E3EB
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 15:02:38 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0053D43998;
- Fri,  1 Jan 2027 14:51:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79F41F000C4;
- Fri,  1 Jan 2027 14:51:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2AECE439E2;
+ Fri,  1 Jan 2027 15:02:38 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798815758;
+ b=Q5nZFI62d2MN78Og2ePPOosDXBXKVDkh1/28XxgmawJQJeX5WX54oID5k0GArSq6nIPz
+ SvaqtdVdtSC57st1Hzn5KevJhIRg/RrCyc9dFZZjH4+o0X9v6+UIjTU1tVr+SaVHRBkiq
+ Q3zw/h2GV1271J2FoJQqiU0bbc0ieXx3XJI9iIne68TH1fKcPpJ14iriEnSksf0BWAddt
+ 4MzLBhUpIz8HxZkbZBJ30PJacmCyHCL9RwFEXU3Zf3ENKdafGcgvBG4EtZbIWFv6b8BKP
+ iEn8Z9a8mVXtlwwRfMrIwiSeurg2CQMYAYqQm4l2hDJ39/TWk/tD6fkbsz982y6I84g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798815758;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=cvKXYqxbRugqa2V/Zcq1i14dnlTcaSy8/fmYvsrPB0s=;
+ b=BkaudcwAm+wvY4M9epOn9Ow9LSzgcMOl3gCjFfB4xMUVmlfRtPVlyhDzwzgo+T16iZ1M
+ OehzPfmenA+Oglm8PUjjOEy2vG5nG55PpVdouwC/hbvPE04dtZND2jRRKsRnlZ57EWaUo
+ DnBLtH+Z6BZntMxsCWeIl2EGuvmTVglH+B/gz1Rhp37+8xkYxmc3WnWwuqoXKuuZH5ek6
+ adGNopMNpdlDEXLfjogMyeU/WzgaBgTvNzQ0NtnuiSQanbzzL/RKe7U0dVu2l34IQLJ9p
+ 02KVFDB6TLAJPqsOTm9d5aEy//nOS8LATRD7LRPaWjlRsR2/NNkr3Qfkp1OJe/8+2Xw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 8B7991F000C4;
+ Fri,  1 Jan 2027 15:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798815100;
- bh=nYTPninffSsrEHSFDrydex3H1z8/BFtVm4w9IR8slWc=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=DIRY7bUEDymQu4lwzXNCkphbfvnr+OWduOLHFeGhyOJOrke/Ln4zvIfhisUGWf7zs
- 0JCIPZuhxIEeqphU5N9uKr6FB57Iu+M9mCpToSC8IvPhgV7C4RQnOmxl6430GX9NPU
- sZV4eZJUqQ+mCottfXMut8J+qbcOekp6dXU58fJBdstmYCgKfi2rmnJTYevK05sZwk
- BXFYstmxkEnyeQoqZpZ9d7IO2n2EdzlTkMaZEB+B6EvYelRKNNRkLft+rDoBwtf98n
- St7xyHnHylrH2Q+UIRLd6keV1noOeuvIce/tCnEaFAMV0KMJYABmcrQodBpQ44ScVN
- TyxwSVKZQc8wA==
-Message-ID: <sashiko-outbox-294797@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] backlight: qcom-wled: disable OVP IRQ outside
- wled->lock
-To: "Keqin Zhang" <2024302183046@whu.edu.cn>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <179881396506.30927.16467473423046714002@whu.edu.cn>
-References: <179881396506.30927.16467473423046714002@whu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798815758;
+ bh=cvKXYqxbRugqa2V/Zcq1i14dnlTcaSy8/fmYvsrPB0s=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=k2l3voXdycrLNFRA4FXTLkKumigwwoI5rIR66xzsd7jHoDhpA9UTNhwPUVjbs3WlS
+ B/08zewQPWM2ks9r7XOSwtJ3Co8g5ymMaQV4YVxre/4PbixiIy6qVJrRvPZQ3UU7dP
+ 76OZRbLx3GZS73G5uY1Fgk8SB1+jvIxL90/03T2X7/8IOgB+v8YeZhRPxCxxh+F4O2
+ 5dQUK2dNfGWuTy0gPKH92ybmMm2IZLS517f2r+xrW1+gbp5p85W7sh1pW0e9t7zt0S
+ HoFP3DjwqpBL2b+cNoceJVys70NQDflwVvA5aOtr2GivNgi+eJc7DJ/jeFs9TXlpOW
+ qyA79LKxh8KFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id E013C550C6;
+ Fri,  1 Jan 2027 15:02:36 +0000 (UTC)
+From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
+Date: Fri, 01 Jan 2027 10:02:09 -0500
+Subject: [PATCH] staging: fbtft: fix alignment in init_display()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:51:40 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-fbtft-tinylcd-clean-v1-1-359e5e94477d@mailum.com>
+X-B4-Tracking: v=1; b=H4sIAPC/N2sC/x3MQQqAIBBA0avErBsYM0i6SrQwG2sgLFSiiO6et
+ HyL/x9IHIUT9NUDkU9JsocCVVfgVhsWRpmLoaGmI0UK/ZR9xizh3tyMbmMb0GgyndXGKWqhlEd
+ kL9d/Hcb3/QDbpWEpZQAAAA==
+X-Change-ID: 20270101-fbtft-tinylcd-clean-83087a38c104
+To: Andy Shevchenko <andy@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-staging@lists.linux.dev, Joseph Morse <still_@mailum.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798815756; l=1094;
+ i=still_@mailum.com; h=from:subject:message-id;
+ bh=Nxs83Ddp6fzNqWNLgnVWibIug9oiSp1yEodfCfb7lgE=;
+ b=tCC3lDYJJ4h6UR9nb2RUHtzfW/B77ZoLqKnVgf57f/0L2idFG1643HyYjZjwYp94ZVt1jvUzt
+ s9OnJ3zbn08BYC6bSX5MrEu2YKD0Tivaxd0BUPnDAL8qPpxSSSRtzGw
+X-Developer-Key: i=still_@mailum.com; a=ed25519;
+ pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
+X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
+ auth_id=2077
+X-Original-From: Joseph Morse <still_@mailum.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,114 +93,45 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: still_@mailum.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] backlight: qcom-wled: wled_remove() calls disable_irq(0) when
-  OVP IRQ absent
-- [Medium] backlight: qcom-wled: stale wled->enabled on
-  wled_auto_string_detection() error
-- [Low] backlight: qcom-wled: missing mutex_destroy() for enable_lock in
-  wled_remove()
---
+From: Joseph Morse <still_@mailum.com>
 
-commit 4a82c175ee7d3aa9ae5b5455352f6f6ce91b412e
-Author: Keqin Zhang <2024302183046@whu.edu.cn>
+Align the continuation line in write_reg() with the opening parenthesis,
+as flagged by checkpatch.
 
-backlight: qcom-wled: disable OVP IRQ outside wled->lock
+Signed-off-by: Joseph Morse <still_@mailum.com>
+---
+ drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This commit introduces an outer wled->enable_lock mutex to serialize
-module enable and OVP IRQ lifecycle transitions, moving synchronous
-disable_irq() and delayed work cancellation outside wled->lock.  It also
-tracks wled->enabled and wled->ovp_irq_enabled and requests the OVP IRQ
-with IRQF_NO_AUTOEN.
+diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+index afa8f1c740c568ae675ab1e658c73e75edbf3b8b..d58b1247262bd5459457b55e63388922181ffed1 100644
+--- a/drivers/staging/fbtft/fb_tinylcd.c
++++ b/drivers/staging/fbtft/fb_tinylcd.c
+@@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+ 	write_reg(par, 0xE5, 0x00);
+ 	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+ 	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+-		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
++		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+ 	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+ 	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	fsleep(250);
 
-Link: https://lore.kernel.org/all/179790943910.243262.4702627617872226981@w=
-hu.edu.cn/
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-fbtft-tinylcd-clean-83087a38c104
 
-> diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backligh=
-t/qcom-wled.c
-> index a95eb67366429..19e23f88df6f9 100644
-> --- a/drivers/video/backlight/qcom-wled.c
-> +++ b/drivers/video/backlight/qcom-wled.c
+Best regards,
+-- 
+Joseph Morse <still_@mailum.com>
 
-[ ... ]
 
-> @@ -736,6 +770,7 @@ static void wled_auto_string_detection(struct wled *w=
-led)
->  	if (!sink_valid) {
->  		dev_err(wled->dev, "No valid WLED sinks found\n");
->  		wled->disabled_by_short =3D true;
-> +		wled->enabled =3D false;
->  		goto failed_detect;
->  	}
-
-[Severity: Medium]
-Can a regmap error in wled_auto_string_detection() leave wled->enabled
-stale?
-
-WLED3_CTRL_REG_MOD_EN is cleared earlier in this function without updating
-wled->enabled.  If a later regmap call fails and jumps to failed_detect
-(including the final re-enable), the hardware stays disabled while
-wled->enabled remains true, breaking the check in wled_ovp_irq_handler().
-
-[ ... ]
-
-> @@ -1683,24 +1728,36 @@ static int wled_configure_ovp_irq(struct wled *wl=
-ed,
->  				  struct platform_device *pdev)
->  {
->  	int rc;
-> +	int irq;
-> +	bool enable_ovp;
-> =20
-> -	wled->ovp_irq =3D platform_get_irq_byname(pdev, "ovp");
-> -	if (wled->ovp_irq < 0) {
-> +	irq =3D platform_get_irq_byname(pdev, "ovp");
-> +	if (irq < 0) {
->  		dev_dbg(&pdev->dev, "OVP IRQ not found - disabling automatic string de=
-tection\n");
->  		return 0;
->  	}
-
-[Severity: Medium]
-Does returning early without setting wled->ovp_irq cause wled_remove() to
-call disable_irq(0)?
-
-Previously wled->ovp_irq held the negative errno when the optional ovp
-interrupt was absent (e.g. pm8941_wled).  Now it stays 0, and wled_remove()
-calls disable_irq(wled->ovp_irq) unconditionally, disabling an unrelated
-interrupt on !CONFIG_SPARSE_IRQ kernels or platforms with an active IRQ 0.
-
-Guarding the call in wled_remove() with if (wled->ovp_irq > 0) would avoid
-this.
-
-[ ... ]
-
-> @@ -1740,6 +1797,7 @@ static int wled_probe(struct platform_device *pdev)
->  	}
-> =20
->  	mutex_init(&wled->lock);
-> +	mutex_init(&wled->enable_lock);
->  	rc =3D wled_configure(wled);
->  	if (rc)
->  		return rc;
-
-[Severity: Low]
-Should wled_remove() also call mutex_destroy(&wled->enable_lock)?
-
-wled_remove() explicitly destroys wled->lock, so omitting
-mutex_destroy(&wled->enable_lock) skips the locked-at-teardown check and
-magic poisoning under CONFIG_DEBUG_MUTEXES on driver removal.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179881396506.30927.=
-16467473423046714002@whu.edu.cn?part=3D1
