@@ -2,45 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8338A606A684
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A7B606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9sW9/3Q
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=TBudKCw4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB61C10EA2C;
-	Fri,  1 Jan 2027 22:19:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8655210EA2C
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:19:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7AF4360018;
- Fri,  1 Jan 2027 22:19:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC801F000CA;
- Fri,  1 Jan 2027 22:19:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798841946;
- bh=kQVTB2B7h/Oyl8GUN2dpKdWMK1hlHIoLlKUep1/GeFw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=d9sW9/3Qg5CtwzIghNuap5Hn3OPvHrCzoeqwjwg1DDwOEHanT9tdQ9FJWXo0yQbmk
- ss12FoparRecJq15DGSgWUIIE9Xb5gMpnV//ZZFK/Az48KyOxzF/d/sPz+3rsxVOcI
- diwiLoj5W0XyIP48OGI7hwEJtmbd8eQuv7I1SByQ2ojoWeBQAvee9QgL/4nSeFONgb
- t5fo/+b3uytJDO3vvJblOjwRm1x7ffGbHjH8NM4rgHBuz2olo6B4SqUJvMZMUKew+i
- ghX29q0rGe3XkaVIiiD3BtrG0Zmh5Nzgy8NwT6p/fjfiPdWLyMaZb92VD5cIcY7nc9
- FxQXcGSzuCgnA==
-Message-ID: <sashiko-outbox-295058@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/mediatek: mtk_hdmi: Signal plug-in again once
- the bridge is enabled
-To: "Paul Menzel" <pmenzel@molgen.mpg.de>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270101220602.159297-2-pmenzel@molgen.mpg.de>
-References: <20270101220602.159297-1-pmenzel@molgen.mpg.de>
- <20270101220602.159297-2-pmenzel@molgen.mpg.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B972910E83B;
+	Fri,  1 Jan 2027 22:22:26 +0000 (UTC)
+Received: from out-85.mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC68010EA3C
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:22:19 +0000 (UTC)
+X-Envelope-To: dri-devel@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=etCW1L0dksVl/f/QvuGWmFqBh5lG+TmZvEIZnAW0020=; 
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798842138; v=1; x=1799446938;
+ b=TBudKCw49U2+2RirYWRrtg/k17QNPxuFAoJhFXhcATc1W9aLau8+0YfreA5hSHKX2nGePsNe
+ fm81Ei3raUuQ4I+Q/N5IJqOuCi5jGjb//xxbsBPUKV+Ab2xv935KnIL3lW76UdTXg12WFjI6BoR
+ zKQgps8V05LBQRnj57gIOBbpG9H9pX3w9j621nflNYgZcBOwJlnGWccTssvU4xd+/ndwfUTxd0k
+ xtLKn4hwjz7wPiwFndKc1sNdS7v3GOeBFcO84UCV3diYfIvP0+unrXuqtFz/ShWVAv+kOn/f8+m
+ Ty4ueu7fy37Jl5i/BqmJNLk6uIdxZvETtBnKEtnnPtINA==
+X-Envelope-To: dri-devel@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id 82951ee9167faa88;
+ Fri, 01 Jan 2027 22:21:15 +0000
+X-Mizu-Trace-ID: 82951ee9167faa88
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <30f08421-1998-4918-98fb-64b59c982b2d@packett.cool>
+Date: Fri, 1 Jan 2027 19:21:04 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 22:19:05 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dsi: balance the PHY interface clock across
+ runtime PM
+To: crimson1984@foxmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,95 +57,38 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/mediatek: premature detect plugged_cb() suppresses
-  post-enable jack event
-- [Medium] drm/mediatek: missing codec disconnect in
-  mtk_hdmi_bridge_atomic_disable()
---
 
-commit 8f8e3d39383d852a643bdd0f0960e47bb9ac4059
-Author: Paul Menzel <pmenzel@molgen.mpg.de>
+On 12/30/26 9:27 AM, Sirius Crimson via B4 Relay wrote:
+> From: Sirius Crimson <crimson1984@foxmail.com>
+>
+> The DSI PHY driver relies on pm_clk_suspend()/pm_clk_resume() to manage
+> its "iface" clock. However, pm_clk gates the clock only with
+> clk_disable() without unpreparing it, which keeps the display clock
+> controller's MMCX power domain pinned even after the DSI PHY is runtime
+> suspended. On Qualcomm SM8650 (tested on Xiaomi MIX Flip), this
+> prevents MMCX from powering down when the displays are off.
+>
+> Manage the "iface" clock explicitly through devm_clk_get() and
+> RUNTIME_PM_OPS() callbacks (wired via pm_ptr()) calling
+> clk_prepare_enable() and clk_disable_unprepare(). Also hold a runtime
+> PM reference around phy->cfg->ops.pll_init(phy) during probe so reading
+> bootloader PLL state runs with the interface clock prepared and
+> enabled.
+> [..]
 
-drm/mediatek: mtk_hdmi: Signal plug-in again once the bridge is enabled
+This was already fixed by:
 
-This commit calls mtk_hdmi_update_plugged_status() at the end of
-mtk_hdmi_bridge_atomic_enable() so hdmi-codec re-reads the ELD once the
-bridge is enabled.
+5d803e181196 ("drm/msm/dsi: fix AHB clock staying enabled across suspend")
 
-> diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediat=
-ek/mtk_hdmi.c
-> index 0001542f42027..4ce7992f1dd32 100644
-> --- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
-> +++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-> @@ -1067,6 +1067,9 @@ static void mtk_hdmi_bridge_atomic_enable(struct dr=
-m_bridge *bridge,
->  	mtk_hdmi_send_infoframe(hdmi, &hdmi->mode);
-> =20
->  	hdmi->enabled =3D true;
-> +
-> +	/* The ELD is only available from now on, so let the codec read it. */
-> +	mtk_hdmi_update_plugged_status(hdmi);
->  }
 
-[Severity: Medium]
-Does calling mtk_hdmi_update_plugged_status() here still miss notifying
-userspace audio daemons via the HDMI jack when a display is plugged in
-before modeset?
+Thanks,
+~val
 
-On hotplug, mtk_hdmi_hpd_event() calls mtk_hdmi_update_plugged_status()
-while hdmi->enabled is false.  Because it only checks mtk_cec_hpd_high(),
-plugged_cb(true) runs with an all-zero ELD and sets hcp->jack_status to
-SND_JACK_AVOUT.
-
-When mtk_hdmi_bridge_atomic_enable() later calls
-mtk_hdmi_update_plugged_status() again, hcp->eld is populated, but
-hdmi_codec_jack_report() suppresses snd_soc_jack_report() because
-hcp->jack_status is already SND_JACK_AVOUT:
-
-sound/soc/codecs/hdmi-codec.c:hdmi_codec_jack_report() {
-	if (jack_status !=3D hcp->jack_status) {
-		if (hcp->jack)
-			snd_soc_jack_report(hcp->jack, jack_status, SND_JACK_AVOUT);
-		hcp->jack_status =3D jack_status;
-	}
-}
-
-Because hdmi-codec sends no separate ELD kcontrol notification, userspace
-audio daemons see an empty ELD on plug-in and get no event once the real
-ELD is ready.  Gating plugged_cb() on hdmi->enabled rather than signaling
-it from mtk_hdmi_detect() would avoid the premature jack event.
-
-[Severity: Medium]
-Should mtk_hdmi_bridge_atomic_disable() also signal disconnect to
-hdmi-codec now that ELD availability is tied to bridge enablement?
-
-When the output is disabled with the cable still connected (such as on
-DPMS off or suspend), mtk_hdmi_bridge_atomic_disable() clears
-hdmi->enabled and hdmi->curr_conn without notifying hdmi-codec, leaving
-SND_JACK_AVOUT and stale ELD data active while get_eld() returns zeros.
-
-In addition, if mtk_hdmi_bridge_detect() runs while disabled with HPD
-high, plugged_cb(true) wipes hcp->eld to zeros while leaving
-SND_JACK_AVOUT asserted.
-
-Conversely, on a forced-on connector without HPD high, this new call in
-mtk_hdmi_bridge_atomic_enable() sees mtk_cec_hpd_high() return false and
-signals disconnect right after enabling the bridge.
-
-Notifying plugged state symmetrically on bridge enable and disable, as
-dw-hdmi.c and mtk_dp.c do, would keep codec state aligned with the bridge.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101220602.1592=
-97-1-pmenzel@molgen.mpg.de?part=3D2
