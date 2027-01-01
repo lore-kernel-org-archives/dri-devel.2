@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B807C606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 05:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B42606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 06:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxltcn8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C49C610E162;
-	Fri,  1 Jan 2027 05:56:11 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29FDE10E162
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 05:56:06 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bf4c07bef1so2401915e9.3
- for <dri-devel@lists.freedesktop.org>; Thu, 31 Dec 2026 21:56:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798782964; x=1799387764; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+pzN2Yk/KdOexwmNjgbKvLKipUhXJ3fMehAaRgiPn/A=;
- b=LHxltcn85rMJ6vEi/+R8iCZgIN+k4a54BBmES/jrBUNPEc7wYLFMHRcXv5ihZDwvsA
- RIHLZ3lAakFmfijcUiHJbKUc4TZhQ0PYJLgxfeu3AJhCcSYFic/Z+l8LJFpcVzl9zG3u
- jSHx1SLoflzAtcydy33TNep9S/5HvqsqGHHFMmIQUkaU8GBPfFGBwUyFp7R/Vrw0AnKf
- guQLXSHK5+fu0ya7kTA3BAoQeCy6d6raUuY7/QJlLWLPX7VuHCQUjUT6yBdVASYv6ucU
- 6CDKIwUi7UE9XIgOnhMcMXh9yaKX4i8VfdM6UwxKUMKDNJtbFEZMmjI2E6AUpfcwicey
- jeyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798782964; x=1799387764;
- h=content-transfer-encoding:content-disposition:content-type
- :mime-version:references:in-reply-to:message-id:date:subject:cc:to
- :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=+pzN2Yk/KdOexwmNjgbKvLKipUhXJ3fMehAaRgiPn/A=;
- b=Gc6PGS6X/5NvYHewvZfxrxDEJm/dhLVcD30Mxc6W7ScpV72UI4npKi/+HiqnFlz/eY
- kNgEIwGbKJz9lsZSTvAbMYG6E8i9fXbpFWkG1Kb+GgEf+9lFcoh4pA55+wvkhcXkJ1NT
- gYQaQ+CDhMbGSzM2fhRQa/NABqpetb1KQ4xkIKCl7/Pj8ZIuOjk9AoVkTdkiXuaa9ETR
- sFJOr27Yak7R9CHLwsH0auP0+ZuBwzTtShmOFIRUFjhW1Qb8IFheGpZIgkznEEijssn6
- QIZNqVQgVlu5s28o9/uSclyp8MoxjkCUavHqfQR1oPxnlO1WqnepxEXyLRJurXkDMJsJ
- lHFQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFSkDyvWM/mHieAZ8wMzODejPJW2z0IbF14Zq2bgzEjLa5QpK96zRQ/BkbzKl7OA2ivG+I+Qp3CoBQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFPOpdgh/zhBSuCkmYpy5mtrOlN+CgSk1QbCErssLo+++o8ZNSq
- J6ULTdAJYXOnImzUrGHJn/fiJ4DTm+ou7y702eESh2bNJhsQ6RL7/Ez8
-X-Gm-Gg: AZFdTZek4yvY3j8zfBZfl96CPvzMjWE4GcliK1foTzBO5YgjTBcozFBUtDvFlkojC0o
- LgCcAJXw+pBmn2YRFHIu8BKMO5K7U5DKJHNj/tt+4ldllSZvjtPW0x/vvCf1BTe41l6dWnXtefn
- 1OGo47JBmA8LZvQyJATe2jRyRzT+GfECEh0kbxTfs7Oz3SrCG8l0fKGxqLCuIynd5hUB7YGfs4+
- p19YIjmfxNvoffVWjs95S9+L0eb5wfYMZO1c5cH3tfxZna/yz5SflxMMo+RmRaHqXA3jKFxbj4G
- fkf7fU9e5GHQNkhz+GVHhz4n1ercntSVtcNXR8TKTQoa7qaBGQ0WQO3S17Nkfs1IHQmErG9sJjc
- qzp3a1S1J5aYaDS0lT8Ir+or/z4GPe1idmgBLxmVFUUFqsTqvU9c7vEFiE0Clr7HONvLoyobapW
- F1zg2dXKOPZ5n+hRkGj8thAoP8DDe32a8LsMuRAE31iKQ53Pvta5yjyqiACbdK+qRffL3/DyxiF
- L/WtezZ/L+J0JF6sjpUzvuBMvPo8bOjRtXLnSunz4t+fQqpv9HEyL+DSkGrM+RCwnrjeI6t7dAN
- kNVH5DgeT/8nBnQX+sPAsu/E6esmiIyKgOBicRcfMWi05WfrwKJR
-X-Received: by 2002:a05:600c:354a:b0:4bf:3357:2f1b with SMTP id
- 5b1f17b1804b1-4bf335732f7mr271581835e9.22.1798782964160; 
- Thu, 31 Dec 2026 21:56:04 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f6307sm1072876295e9.13.2026.12.31.21.55.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 21:56:02 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Aleksei Riapolov <tsbol@icloud.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
- =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Iago Toral Quiroga <itoral@igalia.com>,
- Eric Anholt <eric@anholt.net>,
- =?utf-8?B?QW5kcsOp?= Almeida <andrealmeid@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>, Simon Ser <contact@emersion.fr>,
- Mario Kleiner <mario.kleiner.de@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] drm/vc4: Fix async page flip lifetime and
- validation
-Date: Fri,  1 Jan 2027 06:55:52 +0100
-Message-ID: <azc8lY2yEkpZkYaa@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231224332.55844-1-tsbol@icloud.com>
-References: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
- <20261231224332.55844-1-tsbol@icloud.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4830C10E094;
+	Fri,  1 Jan 2027 06:12:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 680CD10E094
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 06:12:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1951340E91;
+ Fri,  1 Jan 2027 06:12:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798783970;
+ b=C+P9XdBClT0JscFtByycbGLN2fqQrSn9HN8pxPAP1P6HHYvc16bNdnaS0w6Ej45KSdR6
+ HEmfhox0HDNo23schmPBxPaoxm+3hLwpDxBOD44IHkebUaa3ylJ3Gmx+kKGXUmevaCs6l
+ ajX+uHTiY5FGt9H8CqvxjJsC7Qp/POLuN9+LdXaRHVLTkjNEcAffzw84NtWSqd9nlNP7p
+ afte0TEC54KvaLZxxvTjDkUr7qlh+grrDQ9qVGArkucUNYk8ZL7IawDqJC2cOnv7HBqcI
+ /RcmV+QYzb+oSHjQ60q5A88ZIwmHUkhYabQj/DYPijS38ILlp16QnhDv+9rDE6zK6Hg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798783970;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
+ b=NKbMusKiCaO8yTQLAA5Wv/3B26pc+DoTKX3Rb4i0RR3ZWI4ieT0g8memMM0X7S1J4TgR
+ bT63alNmNaUNw9sUMclkuJYRgW+9+/5W6B00W9PWHBHxTFuWHY+Jy0jE1sFGEWZl717C7
+ vPlrWR9MUk2HlGcj+mT4o0ERq2YZdyILsSZKv3kJaAn9xa4jmZDaDha+fkBDp9Gm41Pgk
+ 38ClfbrFxLebuk68HaMeZdElwurtMrjo+/BfGEoEwFKv2rIyXlk5QqQCIVwmlDI6tNBLT
+ oLIyHO6DD+IquCu7Z2EuC1dh2f4j+OKoXy39jr8vvBU/HYwXsaQgu5NA0PB7dQ0ppJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 80E881F000CA;
+ Fri,  1 Jan 2027 06:12:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798783969;
+ bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=FoT9RyyRzJRfZqqlZwF117qWrcwkNtIXWU65Rbscfm7HyVsKRGeDxoUVcV7jaM6C3
+ Nt0O2CXhFCdfWsY91grPMUh6D4NGycsu6QMkiHOfZ4ftO4h1cfUlTLqpmlj1KgTgb8
+ Hv/RLIC7bNGtl216v35uaFiapFQ2aXD8RMdDRzMRj3Ip9iH4tvcUYbxrTj+ewwMfT0
+ Ibl7KoblLRDNb1TQqFWF1HugBtLUKvGvMA67VWfkkdnHe2aEcY3jdUgtMXuuUtHXd/
+ qFmBCI0I2UfD6K9Y/AeywCTUzmRJEdWKJRuYjT8pCDbVJt72Q6V9ZZ+xHwhYjxT80j
+ nrmN8iZD2WEVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id CE9B054FDE;
+ Fri,  1 Jan 2027 06:12:48 +0000 (UTC)
+From: Rahul Kumar Rai via B4 Relay
+ <devnull+learn.rahul.rai.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 11:42:47 +0530
+Subject: [PATCH] cgroup/dmem: Respect protection if only the root cgroup is
+ shared
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-gift-61-0101-113931-v1-1-c70e2a329dc1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ5EMBCA4VeROe8kHd0QXkX2YHQwDkiLSBrvr
+ svxO/x/hCBeJUCdRfByaNBlTqBPBt3YzoOgumTITV4aMoSD9hsWhA+IbGUJmSourTC7r4NUrl5
+ 6PZ9r83sddp6k2/4ruK4bNl9Jk3cAAAA=
+X-Change-ID: 20270101-gift-61-0101-113931-b19b73ebbd4d
+To: Maarten Lankhorst <dev@lankhorst.se>, 
+ Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>, 
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783967; l=1742;
+ i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
+ bh=VgAvhbCt+b3tIh6yYz3XoTGk3VSPfkUsbHdz63z6a0U=;
+ b=XDsg7+W26UpkJw1uNCw0okynrO5uCesRvz53TASllHAZIYlq649HuEWt04+pX/B/YHttk5kzD
+ zyX5hMIcQz7DIMKY8KiVKuyKhSdLoMa55tpwNROArh097SqeFONlHlj
+X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
+ pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
+X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
+ with auth_id=970
+X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,71 +98,64 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: learn.rahul.rai@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-Greetings Aleksei,
+dmem_cgroup_state_evict_valuable() ignores dmem.min and dmem.low if the
+limit pool belongs to the root cgroup. Since commit 3d33e9c726d6 ("drm/ttm:
+Use common ancestor of evictor and evictee as limit pool") that is the case
+whenever evictor and evictee are in different top-level cgroups.
 
-On Fri, Jan 01, 2027 at 02:43:32AM +0400, Aleksei Riapolov wrote:
-> Hi,
-> 
-> two async page flips crash the kernel in vc4 on BCM2712, with and without
-> this series.
-> 
-> 1. Atomic async flip of an overlay that is off. The ioctl calls
->    atomic_async_check() before atomic_check(), so patch 4 comes too late.
->    vc6_plane_mode_set() then reads state->fb->format with fb == NULL.
-> 
->      NULL pointer dereference at virtual address 0000000000000048
->      pc : vc6_plane_mode_set+0x5c/0xbb0 [vc4]
->      lr : vc4_plane_atomic_async_check+0x48/0x168 [vc4]
->
+On Renoir with 512M of VRAM, a cgroup with dmem.min = 384M uses 307M. After
+a process in another top-level cgroup allocates 409M, it has left:
 
-For the atomic async check, sending it as its own patch might be nicer
-for you — it's a separate pre-existing vc4 issue, and that keeps
-authorship and merging clean.
+  7.0-rc4                     307M
+  v7.4                        0M to 59M (3 runs)
+  v7.4 with this change       307M (livepatch)
 
-> 2. Legacy async flip after two atomic commits with the primary plane off
->    screen (crtc_x >= hdisplay). dlist_count is 0, so duplicate_state()
->    sets dlist to ZERO_SIZE_PTR, and vc4_plane_async_set_fb() reads it.
->    The check in patch 2 does not look at visibility.
-> 
->      NULL pointer dereference at virtual address 0000000000000024
->      pc : vc4_plane_async_set_fb+0xb0/0x160 [vc4]
-> 
-> Proposed fix:
-> 
->   vc4_plane_atomic_async_check(), before the mode_set call:
-> 	if (!new_plane_state->fb)
-> 		return -EINVAL;
-> 
->   vc4_async_page_flip_common(), at the start:
-> 	if (!vc4_plane_dlist_size(plane->state))
-> 		return -EINVAL;
->
+Remove the check. The code below it handles the root cgroup as well.
 
-I can fold the legacy async check into Patch 2, but then you'd only get a
-Reported-by there. Are you sure you want me to include it? Or would you
-rather send it yourself? Either way is totally fine!
+Found, tested and written with the help of Claude Code.
 
-> Tested on a Raspberry Pi 5 (BCM2712 D0) with rpi-7.4.y at 3e8f79254681
-> (7.4.0), stock and with this series applied (patch 3 is already there,
-> patch 4 needed a small manual rebase). Both crashes reproduce in both
-> cases. With the fix on top, both requests return -EINVAL, and legacy
-> async flips of a visible primary plane still work. Mainline has the same
-> code, but I have not run it.
-> 
-> Could you add the two checks to the next version? I can also send them
-> as a separate patch, and share the reproducer.
-> 
-> Regards,
-> Aleksei Riapolov
+Fixes: 3d33e9c726d6 ("drm/ttm: Use common ancestor of evictor and evictee as limit pool")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+---
+Parallel evictions can still overwrite each other's emin and elow. I have a
+separate fix for that. I can also send the test program.
+---
+ kernel/cgroup/dmem.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Thanks,
-Oarora
+diff --git a/kernel/cgroup/dmem.c b/kernel/cgroup/dmem.c
+index d49ed5d4a923..ad143f45da42 100644
+--- a/kernel/cgroup/dmem.c
++++ b/kernel/cgroup/dmem.c
+@@ -365,9 +365,6 @@ bool dmem_cgroup_state_evict_valuable(struct dmem_cgroup_pool_state *limit_pool,
+ 		return true;
+ 
+ 	if (limit_pool) {
+-		if (!parent_dmemcs(limit_pool->cs))
+-			return true;
+-
+ 		for (pool = test_pool; pool && limit_pool != pool; pool = pool_parent(pool))
+ 			{}
+ 
+
+---
+base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
+change-id: 20270101-gift-61-0101-113931-b19b73ebbd4d
+
+Best regards,
+--  
+Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+
+
