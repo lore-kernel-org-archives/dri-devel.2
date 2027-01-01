@@ -2,87 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B511A606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 20:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC676606A31F
+	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 20:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDp/X+lK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KWoYj7tc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0960B10E405;
-	Fri,  1 Jan 2027 20:26:21 +0000 (UTC)
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com
- [209.85.160.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3489910E405
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 20:26:14 +0000 (UTC)
-Received: by mail-qt1-f180.google.com with SMTP id
- d75a77b69052e-5607be82928so149559331cf.1
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 12:26:14 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1E42010E2E0;
+	Fri,  1 Jan 2027 20:31:55 +0000 (UTC)
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com
+ [209.85.221.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2299810E9DF
+ for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 20:31:48 +0000 (UTC)
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4f157907a7dso3630376f8f.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 12:31:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798835173; x=1799439973; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798835506; x=1799440306; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SzXNFF9k1RXrVtGi2bZaV5WUDIsIQxciiH+ibOkZTHg=;
- b=WDp/X+lKRdRcgKNRgAo0L69OZmB3+3yIlFFXJNM+VYGMIG7c8PdsmWuP++1x8k6yeG
- 839u9w/c6nnX/vBBP4YqTSBOgLTT3hlKWM8HbNn7qSFlRRiMBJcxjjZgnYNU4rs9NXbE
- jq5e4D9IZa+fJikHbfiMaCzyp9Q8DgOL9MD/qTT4XmdLNsEg1PvKi7Fmi894eTup7TjU
- kcfF9pb94QUd3lTJaRXo0KX6UEeB8+KKUJNSitlqCc4NtVJp83q7bBqPVqHoQSJCD/Ya
- 5JrLYcudvOyuleQ5pEg2toG0dMvbbJkHYqndiYXy+FtMsDYjEeckHiMZfG2+zEg+8Vm5
- Zrgw==
+ bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
+ b=KWoYj7tc3imqnksIDViqKmiVmLjlPth9VUvYMTVn2IWLuWAKKOMaXdHO9CFIhRMVYq
+ zVUvNfvsp6hnGLfbxspbI4fs0yehQsc+hcFL6iHH4w8hPb+V5/hAIg7/q4G+xDKQsYyb
+ 2v0hyGHL0Yi8KWryI29mdpYpqv+PtEMJAYF8Gzz/oGS0n4Mh2UxtejJnnHHKgYICJ+Z8
+ 7kX+QCLwBMG3hfzH8IVNqIqcE8nV9RwgPeN0QpE2hakRCP53K1U/eqtmcj17RhUHlgcH
+ Ypfx6uno3bEVTn325XUGlSUCPFtsBlqNzidlZv1kVr+9nloyzf/h+XCAA3946Zezp2rG
+ BpLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798835173; x=1799439973;
+ d=1e100.net; s=20260707; t=1798835506; x=1799440306;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=SzXNFF9k1RXrVtGi2bZaV5WUDIsIQxciiH+ibOkZTHg=;
- b=IQGisNvayONmkVa8DYUrF+jDM8czrT4eQsEiJedTEeZdtlwnFP+f03730JsAxXvKpm
- yyOHhsZ5s/8/G6Hwlz3iU/rUQNw6JuEr40CjmBrSXGzGrrY3B6GsJUNQP0ff+WuD3CkX
- DGIDrvbg6UFK5zhZMX6dmBmYjJ1CFBWTB/m3uuPqFAaJg3pS6CA8UiOXRINU9hO5j+pT
- ICX+DWiJVprIQVXYNxdTB0Va9LDsp7dfKoUYwwpTCPokLnPqiYaYpHqw4EL4IRybmNX1
- 2Q4CPl+bA26VSQ4+uIHd3hw2M0xSgOr+9g2IAloiUkmbXxSLo5M28Xsi82DIrtKaQ9Ya
- m4Ow==
+ bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
+ b=ElAt8kXLkOCsJZAsQAlTVe6HKbWOvexbZeOF/3VcKUQhjLZB9dQN5XD1z78GqwRpH2
+ FGBR61reE5ju94MLM2V3D4Aggzs+4FqVBJ7GAcPnL8mxllewZW87eaLJe3SPGqh18bxP
+ +iExf1jnT5pVRZjFpMAyFjW+AOaqjbaggb/2IGuexqqDvpTLUc08JClms+Aa1DDb2HaR
+ 75oM+NeYt5sC803rVxAzJKDkz1JRm+ywNm4HlAYeKxSKnzAY27ab3QSj3RUCBY5gD/Ra
+ PXKlK9mWEmkc4kEKr4SWl/FuvNf02wlAo28eruhdfCT/ylXyvWYCmj9dGhb3Eldh4rxc
+ uTtg==
 X-Forwarded-Encrypted: i=1;
- AL+hErH6ItcrnSrSxhfD5lgPYgApgRF4cvi0fsDy1FXFU2pieDJcHBeTDiDFG9+2A3j48YKTJa3fewz9ah4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH05SpKq6KZHGbqRh8Umg9am0h9qzFiJLThs4Dgsz1hGHmoDLtY
- BuAMSr7XMfCdop4Q7kA03/cYylj+YBamAfqZvBqn4o0qDcOy/lEL2D/S
-X-Gm-Gg: AZFdTZeU8l+hyV8/+7/XJYDoZoMZWyqz3WNuqil32v3u04wlfbh6MSq106v7NKE3cYS
- pP2hR1m0M6D5idAkZOofdF6pVPhobna9X+7qhkQSUZ9v2vpBRoO2gOq+bqzJ9Qnnt7YM2Jfhwa/
- E0A4TCbKX9A8ctiyXLAXi6kAQfhibFtkZezyAEuPEAy7nUe0/JdAwOpC5Rcklx3bKCKJJ3PCBRj
- zhiAeiQYKI4bmGMwJG7XIfx4qElEfkmLdbhaSO6SW6DKacYsTOI65sM3dOyIrxFSZVzIvXnAmMZ
- YUmdZcxuwYy/AuiKiWvy7uUR3/d3Jt/Kf7oNF/+1pmWi54jalebDLVZMQ08sFj6oLjJhhJ4cWel
- 3etHN8de1R6+8Njk9ITCWZSFOc3YUQDYkZldjqKS4FWc83lY9wFUzpQqDUM+5KoZEatMpOEMQYX
- fepVnnc+Zv4fVZG5NnbLvCtE8NlUkVBJ4Ehf3dzCuwyfkQT9hVnWXLnWd+YD5jTBuT/cPSDJZWp
- ESBnauktxhCwPEcMElCKcpYByLqfPb9pE30JAHndmD3CjBFVVMjBlDt/0RPmlSQ3fboqucTaNuS
- 5UizBLIMiu6N3tyzZJ6/lXgWGTXPzCJqqpOVYphurfbpPENo+mM5neWEdmXxuYlUvLs+a0ndHc8
- a2HmbfAyKKG2UWJjSzP950Z9UP+vamn+oLD0/tT5prxKJXAQoYpx5NU3K0XcNMY4qMVYgC0zBlf
- HJ0Jjq0h2xEbC1r93exRj8XFgeqiwzM2NmFjTux4xbR52oQpc+6UGZ4B4WJ+Oph+ZacjgFXxtS1
- nFO2Ur8dPYY6C51xj2sR85AJ5YV08fjdJ0soRhF2TkSf6uZD3eoDf8umm2IsXzD/YE=
-X-Received: by 2002:ac8:5f95:0:b0:560:1f68:e3e9 with SMTP id
- d75a77b69052e-5608f4d822fmr613291051cf.39.1798835173108; 
- Fri, 01 Jan 2027 12:26:13 -0800 (PST)
-Received: from LRMS.tailf8556c.ts.net
- ([2600:4041:5051:1300:1176:ae85:f1cc:87a1])
+ AL+hErEmmmamVOkXj2zeFXoIaGFATa1T+dFNXBdKLtmT8D/WtdOnJPedTpvnnmaqzXQQfgwI6TWJqf1Zzqs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGz5saIwGG9siNfse5qOumtODbMrEEeNOQ7Xdce/vhIirEFlYvk
+ sY/rnVA63pvAbJMabx9lKnqqzwFrQjhROGjWMH52wd+s0CJ3ywR6TDPo
+X-Gm-Gg: AZFdTZfSSOpYyz5ajgjHQYIVgCi+qJ2QMgCxnj8Yymm8c7XL342ALyRP0+ZEpnMt67G
+ H25613iQ4qtns0pmoGEbRhqsuedcfR9EYogsrmxkZkTwz1Gf17YcdMZiraqsclXSePGAoBkHzZO
+ wKzlP5GS8qXzN50HkonRQ2HfQrPTwKIFVWTHj+DO29GixwLmkfZMy3e24aclYuvj6LibZ9IoTIS
+ 403+QBzVbFgae+4xxRJKmSBzWmGFwNAMAEX92T0Ns3qsoHxNzwWU1jdA57Obzu5GL1Bd1ZTgk54
+ CNW5W889Yhyv92UhQjUABRYdt/UIYJ/XZopwy9bfefH92gAp493tTCX1jnvsQg+EyV1s+kclOy9
+ /O/XUItOG55KNuRVLWbAcTsxNKA/Fv/x9PnW0JvTtdTIqMgJoCGHynPRxGdas0oH33qAgVvb6mD
+ XJxELm/kDkGIcvY9kT1fgbbu1GaILrZWBe/5klzmmVo0vjdetyaI6C7ShJVykKtHNeWVYVPehZV
+ /bBLAnhDbj7NhoRF/mSqoXKCl5jErwxhjI/dx7Z7L/KCXPL+U7rdCPWr7aQCMxO+YtQlAQvkLUJ
+ NH9+WxG/NhEVj+KXyigGAIHkFtmDsemB88+hSYXmog540fwASbmsSVFcFY3RC7TwX7deDU+VOT4
+ U/YuAQhrIMySERXVsguPLFZpE3mBEw1VXO58/m+qwKO9YMdGmrD5luEvHiQq4JvdRPyqRSCCf9J
+ 2u2M/oy646530XCQvr
+X-Received: by 2002:a05:6000:184b:b0:4ef:df90:e8a0 with SMTP id
+ ffacd0b85a97d-4f00dee902emr48531180f8f.26.1798835506401; 
+ Fri, 01 Jan 2027 12:31:46 -0800 (PST)
+Received: from rumirand-microsoft-surfacepro.lan
+ (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-560971e9d30sm236474411cf.16.2027.01.01.12.26.11
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 01 Jan 2027 12:26:12 -0800 (PST)
-From: Jesse Casco <jesse.casco@gmail.com>
-To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>,
- Kuogee Hsieh <quic_khsieh@quicinc.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 13/15] drm/msm/dp: enable DSC for MST streams
-Date: Fri,  1 Jan 2027 15:26:10 -0500
-Message-ID: <20270101202610.29834-1-jesse.casco@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-13-3fb43c2cd6d8@oss.qualcomm.com>
-References: <20261231-dp-dsc-v2-on-mst-v10-v3-13-3fb43c2cd6d8@oss.qualcomm.com>
+ ffacd0b85a97d-4efe04844c1sm75876479f8f.6.2027.01.01.12.31.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 12:31:46 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?=
+ <ramonjesusmiranda@gmail.com>
+To: tyler.baker@oss.qualcomm.com,
+	srini@kernel.org
+Cc: ekansh.gupta@oss.qualcomm.com, shengchao.guo@oss.qualcomm.com,
+ dmitry.baryshkov@oss.qualcomm.com, arnd@arndb.de,
+ gregkh@linuxfoundation.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+Subject: Re: [PATCH] misc: fastrpc: do not use the DMA API after the channel
+ is removed
+Date: Fri,  1 Jan 2027 21:31:30 +0100
+Message-ID: <20270101203130.632944-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179880782715.805945.1762672129112989336@oss.qualcomm.com>
+References: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
+ <179880782715.805945.1762672129112989336@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -97,35 +95,30 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Balaji,
+On Fri, Jan 01, 2027 at 07:50:27AM -0500, Tyler Baker wrote:
+> I tried this on a Maili MTP. Crashing the CDSP while fastrpc still holds
+> buffers used to oops in fastrpc_buf_free every time, and with your patch
+> the kernel survives it.
 
-On Thu, 31 Dec 2026 00:03:49 +0530, Balaji Kalkonda wrote:
-> +	mst_mode = msm_dp_mst_get_mode(msm_dp_display, drm_encoder, state);
+Thank you for testing it, Tyler.
 
-Thanks for working on this. I tried the series on an ASUS Zenbook A16
-(Glymur) and it doesn't boot: this call also runs for the eDP panel,
-where msm_dp_mst is NULL.
+Shawn had already posted a series that fixes the same problem:
 
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000580
-  pc : msm_dp_mst_get_mode+0x48/0x178 [msm]
-  Call trace:
-   msm_dp_mst_get_mode+0x48/0x178 [msm] (P)
-   msm_dp_display_set_mode_helper+0x164/0x370 [msm]
-   msm_dp_display_atomic_pre_enable+0x38/0x140 [msm]
-   msm_edp_bridge_atomic_pre_enable+0x64/0xc0 [msm]
+  https://lore.kernel.org/all/20261213144138.99522-1-shengchao.guo@oss.qualcomm.com/
 
-Returning NULL from msm_dp_mst_get_mode() when msm_dp_mst is NULL fixes
-it here. This was v3 ported to next-20261211 on top of MST v10.
+I think it is the better fix. It keeps the compute-cb devices, so buffers
+and maps can still be released properly after the channel is removed. My
+patch leaks the buffers, skips the unmap, and still passes the removed
+device to dma_buf_detach(), as the Sashiko review points out.
 
-Happy to test a v4 on this laptop.
+Srinivas, please ignore my patch and take Shawn's series instead. I have
+not tested that series on my Surface Pro 11.
 
-Thanks,
-Jesse
+I checked the review comments with the help of an AI assistant (Claude).
