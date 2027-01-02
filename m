@@ -2,44 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62211606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 17:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EAA606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 17:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0hutVM2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoxKlnmI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B007610E51B;
-	Sat,  2 Jan 2027 17:35:51 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B977A10EED6
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 17:35:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7EC8A10EED6;
+	Sat,  2 Jan 2027 17:40:46 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABA4910EED6;
+ Sat,  2 Jan 2027 17:40:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 832D4438FD;
- Sat,  2 Jan 2027 17:35:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5453D1F000C4;
- Sat,  2 Jan 2027 17:35:45 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A1CB760AB4;
+ Sat,  2 Jan 2027 17:40:38 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798911638;
+ b=L86pSFLNJepckO86pEjjKps+KNbtrYsD9Ha1Zle9uSkyHa2B5FiX6YdiPgORmI1kLaWU
+ Dv5wrCDimjnLbyEO58AOA07ahvRg3GiF1ZtXO2fAGxULVKeFJon01vYbM2piw7siEAWfc
+ FAuDdhgYNnak93r+qFk1lxt9oHTfVKGKIMh5GwTI1BAO4biGuDPcuiczNFfrjbbHaDrQS
+ D+zbaWC3sQ/KuI6sjfRuWpEd1Vg+KFr0+3UHwPgenTo4xEJlfS0BLlVLGKoYcL1prgE+K
+ 2yTkdxiP5s5BSt+STRYGFN/jnUO+h4rLnjpGZXijoqvuIvhLgGWRfs/LHkwBay0Q0vg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798911638;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=ukeuRF0nbiuEiTzh61mL4WTKDW6lbtkI6krGWhuaWRA=;
+ b=I250pRtuMhV9OXKBhujbjTC4yxzX9657hKPeugHXCGbbKmZEr2NofQroOkoCnXypHwWW
+ rjC9PQ9uDRTHiQZIbP6G7OCYitSu2F0s3KU0xBoUxP5Z4IdreUwdRXA1tYeJY0mQOOuod
+ JZJRIt5KoSafNrvuJXoS7pveVk4ahHc2OEUhqQ7d64qzEK7hw3QBOFgp+yQknBewGNpEk
+ EGfmXEvJAwh3gqxSPcNGnTkC2bc5N0m7F8SjAfUf0eK3cZ6JHAEVjDovc5qPoDJ6EyTpe
+ zqf5wB9rCAJ83SDDTKAJpl2tQdCygZ9SPA2T3a4MFBGJ68GJPniFdHzFZ5qY9XUVGZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D81C61F000C4;
+ Sat,  2 Jan 2027 17:40:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798911345;
- bh=CTXQdCSL7wWNBOjtdzE29PqdJ8JP7n2B04TMzBMRqyA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N0hutVM2M/oaNHeRumzzImvpUpXrSBq4fHaBrCcwwQxWw685BOQNiUUa6QZdbNYe8
- jtCR2pPuDcv3SNdwTGVHtTMU6WSsxBiN94eBjFnw1cfj+vY99yZdoJM20/4fvYzM+U
- g0ghl88IXLQb6qdUCwBxbRClc6xe3EgxUucUVwwCSNsSLcZ3ndaUhrXcx5xGWG2ri0
- rAqRvT431DmN6IThELKDQQEq1tGPxIKBtEtfcmVLTtY4HWBb5vZe3zmfj4knhkaRfh
- m89WuFAwyrbbSFLY1Mgc6dtZ/CUFPWKIAdo6IHHyx0HXlVyx4sUQ++kKBNm+xEyVC6
- eol8IxmsGVIQw==
-Message-ID: <sashiko-outbox-295674@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] accel/amdxdna: Reload the firmware if the SMU refuses
- to power off the NPU
-To: "Andrei Rusu de Castro" <arc@empyreal.works>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270102-amdxdna-reload-refused-poweroff-9db6623c@empyreal.works>
-References: <20270102-amdxdna-reload-refused-poweroff-9db6623c@empyreal.works>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798911638;
+ bh=ukeuRF0nbiuEiTzh61mL4WTKDW6lbtkI6krGWhuaWRA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=XoxKlnmIDb2GWAJLoCCDFxfrJwc1SY4rbEiWYdra0hDF0Q3f5vkTroUnPHp2MpYwP
+ smqHbO4h77xLj/BKyBI9UqhzPqdseact0EN5lb/MdaI+JP+usiZLcK6XTvaqXV1nMG
+ tKFTC0g/cZbPMZTNNeP44Z8/UGEE6I22draIOIf3+v6TCpCqhgqLF6oLSuH9idTyV6
+ fjPfDkPQamr/baiO/bc8c3cemJCg7LeFpeNTOD42vfQjndyW5tc8G3r5+mBq8RJpHR
+ khKmNttRdVsNTptoYdGpMLwkER98U5uuCZ8/DZvojQzZlN+zLqwJ4fNwbkgUkbtehb
+ phwmmRrzDe31A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 0FC9C59689;
+ Sat,  2 Jan 2027 17:40:37 +0000 (UTC)
+From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 12:39:25 -0500
+Subject: [PATCH] drm/imagination: Free MMU context if L2 page table init fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 17:35:44 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-imagination-mmu-context-leak-v1-1-3d04f4d24d29@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTNJOxJBr0Jc1HHEQVtIWwwJ4
+ e5WXb7k52+QJKokOFcbRHlr0ikU2LoCfrgwCOqtGMhQa6whVO8GDS6XDr1fkKeQZc34EvdEe+K
+ uoQMf24agLOYod11/+/7yd1quo3D+PmHfP09qKVKAAAAA
+X-Change-ID: 20270102-imagination-mmu-context-leak-19c8423c6742
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Matt Cabrices <mattcabrices@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798911636; l=1493;
+ i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
+ bh=jhV7j/mx0N7lF3dAbnQfYLZJ5AIbWP6bv+PTXpvM8Nc=;
+ b=lw6ck4Csk4yay5N7kyBP+MV0BPqG7nbrBBe779grmRFdZwK7uhRUFdMHr4BY417TGDYaE5qKb
+ bU/QPNqb9MtBr+a1KX2N54BoDd+3oOW/VPGQ2A+wlHnpiqMjeyg0Epo
+X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
+ pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
+X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
+ auth_id=2005
+X-Original-From: Matt Cabrices <mattcabrices@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,94 +96,60 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: mattcabrices@gmail.com
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] accel/amdxdna: aie_smu_init() conflates SMU and MMIO errors
-  with refused off
-- [Medium] accel/amdxdna: stale AIE4 mailbox_info.valid in
-  aie4_fw_is_alive() on reload
---
+From: Matt Cabrices <mattcabrices@gmail.com>
 
-commit e2b931b046557d06a81d82e1b6ebf6974d4e40c1
-Author: Andrei Rusu de Castro <arc@empyreal.works>
+In pvr_mmu_context_create(), if pvr_page_table_l2_init() fails, the
+function returns ERR_PTR(err) without freeing the newly allocated
+struct pvr_mmu_context.
 
-accel/amdxdna: Reload the firmware if the SMU refuses to power off the NPU
+Free ctx on the error path, matching pvr_page_table_l1_alloc() and
+pvr_page_table_l0_alloc().
 
-This patch changes aie_smu_init() to treat an -EINVAL response from
-AIE_SMU_POWER_OFF as a refused power-off rather than a fatal error,
-skipping AIE_SMU_POWER_ON so the caller can reload the firmware via PSP.
+Found by code review with AI tools. Reproduced with a KUnit test under
+QEMU that makes the DMA mapping fail: 1000 failed calls lose 16 MiB
+without this change and nothing measurable with it. Not tested on real
+hardware.
 
-Link: https://lore.kernel.org/all/20261125-amdxdna-tdr-dev-lock-report-3b8e=
-51c2@empyreal.works/
+Fixes: ff5f643de0bf ("drm/imagination: Add GEM and VM related code")
+Assisted-by: Gemini:gemini-4-neon
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
+---
+ drivers/gpu/drm/imagination/pvr_mmu.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/accel/amdxdna/aie_smu.c b/drivers/accel/amdxdna/aie_=
-smu.c
-> index 36a5cf88aea75..3bd2239f2c91c 100644
-> --- a/drivers/accel/amdxdna/aie_smu.c
-> +++ b/drivers/accel/amdxdna/aie_smu.c
-> @@ -74,11 +74,16 @@ int aie_smu_init(struct smu_device *smu)
->  {
->  	int ret;
-> =20
-> -	/*
-> -	 * Failing to set power off indicates an unrecoverable hardware or
-> -	 * firmware error.
-> -	 */
->  	ret =3D aie_smu_exec(smu, AIE_SMU_POWER_OFF, 0, NULL);
-> +	if (ret =3D=3D -EINVAL) {
+diff --git a/drivers/gpu/drm/imagination/pvr_mmu.c b/drivers/gpu/drm/imagination/pvr_mmu.c
+index 67e73d7d5..347b0f62f 100644
+--- a/drivers/gpu/drm/imagination/pvr_mmu.c
++++ b/drivers/gpu/drm/imagination/pvr_mmu.c
+@@ -1836,8 +1836,10 @@ struct pvr_mmu_context *pvr_mmu_context_create(struct pvr_device *pvr_dev)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	err = pvr_page_table_l2_init(&ctx->page_table_l2, pvr_dev);
+-	if (err)
++	if (err) {
++		kfree(ctx);
+ 		return ERR_PTR(err);
++	}
+ 
+ 	ctx->pvr_dev = pvr_dev;
+ 
 
-[Severity: Medium]
-Can matching every -EINVAL from aie_smu_exec() misclassify MMIO faults or
-other SMU errors as a refused power-off?
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270102-imagination-mmu-context-leak-19c8423c6742
 
-aie_smu_exec() maps any non-zero SMU_RESP_REG value other than
-SMU_RESULT_OK to -EINVAL.  When smu->intr_enabled is false (NPU4/5/6 and
-AIE4), a 0xFFFFFFFF MMIO read ends readx_poll_timeout() immediately, so
-aie_smu_init() logs "Power off refused" and returns 0 instead of failing.
+Best regards,
+--  
+Matt Cabrices <mattcabrices@gmail.com>
 
-Other SMU responses such as busy (0xFC), bad prerequisite (0xFD), or
-unknown command (0xFE) also collapse to -EINVAL.  If the NPU is actually
-powered off when one of those happens, skipping AIE_SMU_POWER_ON leaves
-the NPU unpowered when aie_psp_start() runs.
 
-Checking the actual SMU response in aie_smu_exec() (rejecting 0xFFFFFFFF
-as an I/O error and distinguishing 0xFF from other error codes) would
-avoid conflating these cases.
-
-> +		/*
-> +		 * The SMU refuses to power off the NPU while its firmware is
-> +		 * stuck. The NPU is still powered then, and the PSP restarts
-> +		 * it when the caller loads the firmware again.
-> +		 */
-> +		drm_warn(smu->ddev, "Power off refused, reloading the firmware");
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does skipping the power cycle here leave mailbox_info.valid stale in SRAM
-on AIE4?
-
-aie_smu_init() is shared with AIE4 via aie4_fw_start().  Unlike AIE2,
-where aie2_get_mgmt_chann_info() clears FW_ALIVE_OFF to 0 in SRAM after
-reading it, nothing in the AIE4 driver clears mailbox_info.valid.
-
-If AIE_SMU_POWER_OFF is refused after an AIE4 hang, SRAM stays powered
-with mailbox_info.valid =3D=3D 0x1 from the hung firmware.  After
-aie_psp_start(), aie4_mailbox_init() -> aie4_fw_is_alive() can read that
-stale 0x1 and race with the reloaded firmware initializing the mailbox.
-
-Clearing mailbox_info.valid before aie_psp_start() (or after reading it,
-as AIE2 does for FW_ALIVE_OFF) would avoid the stale handshake.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-amdxdna-re=
-load-refused-poweroff-9db6623c@empyreal.works?part=3D1
