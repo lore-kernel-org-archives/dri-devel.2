@@ -2,44 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F9B606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 11:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC70606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 12:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnpyehAO
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=cqf1avb0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB12E10E57A;
-	Sat,  2 Jan 2027 11:54:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E34810E57A
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 11:54:42 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D62654059A;
- Sat,  2 Jan 2027 11:54:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44231F000C4;
- Sat,  2 Jan 2027 11:54:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798890881;
- bh=DnLeT5INL/jGUHmkLNaMdBipuM6+tKrvdpfTETnmlWw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=SnpyehAO1B08k63YgUEhaTQcpwzrmtrdW+m2gp98plOpL4KzS/qtajZN0JGQJHKZB
- nM8GXhAyQRzd970dfTb38osazW3mZrqfvY3xwJ4H4I1yRjNuM6smj0q/UL5ZEZRcVQ
- MJgoJGKxtLL+ZtY4AakoAKWolmWS5M8u6/un83lSj4d8EAo4Ex0bn25INaHa7Sn9Tz
- satb1SVABqtxt1Fu3quX/SH4xEfXKn+K/G57CkZUXAuS7APE2IjEineay4GKPnujlE
- 12Sckm/tPdE4i5jqygmkq1S61OsaCI2mRvnaBTFa+7GBWwIYqayAFZmCjv5fgxIKgd
- pFjoglbeGrd0Q==
-Message-ID: <sashiko-outbox-295381@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] accel/ivpu: expose per-client drm-engine-compute
- usage in fdinfo
-To: "Evgenii Smirnov" <for.e.smirnov@gmail.com>
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270102-rfc-ivpu-fdinfo-engine-npu-v1-1-a979da06c0c8@gmail.com>
-References: <20270102-rfc-ivpu-fdinfo-engine-npu-v1-1-a979da06c0c8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9325610E52B;
+	Sat,  2 Jan 2027 12:27:24 +0000 (UTC)
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
+ [209.85.216.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D88910ED48
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 12:27:18 +0000 (UTC)
+Received: by mail-pj1-f43.google.com with SMTP id
+ 98e67ed59e1d1-3bb815fec7bso4010498a91.2
+ for <dri-devel@lists.freedesktop.org>; Sat, 02 Jan 2027 04:27:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tle.id.au; s=google; t=1798892838; x=1799497638; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YNmpgJK+KvbKDgLuw6qHmNqhVQzhqa5F/PVVmk216Dk=;
+ b=cqf1avb0Simk+MVPspF/oJj3U1qhX6vZ9ZTQQbTZl5q5p9vTCIwMXJNKEoLvDkl9om
+ GiSFZ1C/pZepBDJ7fFtiT1v6x7HoJ3O3NRYN3gT2MVmD9JHrQ1qsF6N4ndTRMCmYvOY+
+ bdjentbP3y0x19F2Ytuxgt+40eXz6R9UwRJunSjk8oIUk9gcENuqmglw6q1trrbEFbyI
+ F2182Ddd1VWwGwEI2gwusAcXzF39oGjUBQKo+viSNrlZBWPc/irlAHEF77NldGidAvHZ
+ TSxqYZfc4ACKiuceA3VSEFyt+G8R1dK2hfOhZC+KHb2hFUJh7ec5vrWpjGWtCoUHRH6y
+ Ey5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798892838; x=1799497638;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=YNmpgJK+KvbKDgLuw6qHmNqhVQzhqa5F/PVVmk216Dk=;
+ b=y5sP4zbp5ESEl3J7WIj5GHQRiUpYG/4eifuhhg/IEcFuUFL02bNJ3L+jTb29kmcB5a
+ 0Jcu3d4fnA2bI4G/X/m36+YDL8eI01CN5GGAeLjrwYgV6WKXpFn6KwHxUKuG6n8USUy8
+ b1UkEWomku7vvds/v+bbhNc1fgyBbFzEQJw0b7DeZ/8OC/Cz11OTO0rV3tTiRuSwpkqg
+ h01YuHlfshUs9Y1o4kbI/ZCrDR2Y4eO2b4IOgt/5dcbDDkbCqGkV19mUNEXVxOFxMR+Q
+ KDoMMJY7A0chdh3gjnXfxAB/DlcMsJZmWX3DqQuBw6X/jULb3KuCDTNoVOc7rP+p6vaA
+ WSQg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHm4pOachJHpqk+xEdvdN9Yemf6FXM4DX77P/etCrsCldJ4NEr+aCQUGV06nUHf2+gbPXA7ZMdF+eA=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGAVpkSvvTMsJS9FrJ3V+IBvDj3IoOdId04F9XaBDw0v8uYRgp+
+ iTKwnJrStZ3JZ7dQ9raDhp2X0y8kTZbMQCpCVNIeoVDuWRLwe+xHG7rBgv84Pi9fhH8=
+X-Gm-Gg: AZFdTZfUlO/dSBfrq0qvSjx0Xhdg3K8wKGs4xVWDYI3lS2qcCqOv+MhsS6y6tN7Xq34
+ Vwe1dmom6pRVV5J5opDemWHBL0lXIXQcp3IBnOUdFlCYil60CsRBjUU23mowup2b1w0JWa7SjUa
+ u+ir6LxVbMU1ELzCaxvlTkrAJjlRLP3tlPI0rPvMqiPO569bv8N/pylnn2w4GVeSICvSYhpfvJp
+ R7UCvzfow4Ls4M+Chrkfh6X5puJ1SnmzQ+neFOV1PjpRHtwUIvTZbJjg38WX0R5bxvKdpQq5M6G
+ cF5RpHNwoKJxQG+0PqzQ1CQDVJkIShdiILtzD+WvhWMAFGP76x9RkYyhCWbBP4lnKAaLOWk/V52
+ XsqVyW6VEFLSiBuxJWdlgpSKESIjVUN+psvbDGyRgzGMhVxw3+EjoO1kJJINsb+0mAeEfbPJpMi
+ z016v+vOv4JPZhw/WJmSYyuKVklIPfwOiCH7kPWr6rOdQhsy7lLh5LKryNR93g92u2G9kt0oJm0
+ WIEI8jlpMGPZ2KXez0T3POYr7punrE+PsZm2NYCe47ASN1D9Ootk0MKt1ZGrmU7LATGA/oYl+9T
+ B0NNfK6+pDsQ+vzZaRWtTd0LOIfG0zgY6tHxL2zFpIbyS7zZSrXU1O34rddvcALICDdtyzc/Ron
+ hpRwGnuxVS78beyraU8xDj92aa/dmVkixDWV+0loRWFRb/DnRJ0VLDw2k3qjjCFluLR16UZEqWN
+ a8/uqF0u3NfXDcAbM=
+X-Received: by 2002:a17:90b:1a8b:b0:3b9:bf5e:470 with SMTP id
+ 98e67ed59e1d1-3bbbb48d10fmr25651731a91.27.1798892837770; 
+ Sat, 02 Jan 2027 04:27:17 -0800 (PST)
+Received: from MacBookPro.lan
+ (2403-4800-34cf-9200-8cc0-4416-d79e-6cd1.sta.dodo.net.au.
+ [2403:4800:34cf:9200:8cc0:4416:d79e:6cd1])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb719a2b06sm38457580a91.2.2027.01.02.04.27.14
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sat, 02 Jan 2027 04:27:17 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>,
+ dri-devel@lists.freedesktop.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: Re: [PATCH v2] drm/amdgpu: don't unload MP1 at shutdown on PowerNV
+ before SMU 13
+Date: Sat,  2 Jan 2027 23:27:09 +1100
+Message-ID: <20270102122709.36296-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217052602.85177-1-8@tle.id.au>
+References: <20261217052602.85177-1-8@tle.id.au>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 11:54:41 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,72 +90,50 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] accel/ivpu: missing fdinfo documentation for drm-engine-compute
---
+Hi Christian,
 
-commit 031a7502646402979360182194349d2451cc396e
-Author: Evgenii Smirnov <for.e.smirnov@gmail.com>
+To close this thread: the problem is in the firmware of the machine, and
+a firmware update makes it go away. Nothing needs to change in the
+driver, and the prototype I posted on 17 December should be forgotten
+along with the patch.
 
-accel/ivpu: expose per-client drm-engine-compute usage in fdinfo
+The machine is a Raptor Blackbird (POWER9, OPAL). It was on Raptor's
+firmware release 2.00. With that release a restart does not reset the
+PCIe slot: after a reboot with amdgpu bound, the card still has the
+command register and the BARs that the previous kernel gave it, and the
+MODE1 reset on init fails as in the logs earlier in this thread.
 
-This commit adds per-client busy-time tracking to ivpu_file_priv and emits
-drm-engine-compute in ivpu_show_fdinfo() alongside the existing memory
-statistics.
+I went back to 2.00 and then to Raptor's 2.10 to check, with the same
+card (RX 6600 XT), amdgpu bound at shutdown each time and no workaround
+in user space:
 
-> diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-> index 2c761a6aa6cad..a1034079394d9 100644
-> --- a/drivers/accel/ivpu/ivpu_drv.c
-> +++ b/drivers/accel/ivpu/ivpu_drv.c
+- 2.00, with the prototype loaded: the card arrives as the previous
+  kernel left it ("enabling device (0544 -> 0546)"), and the prototype
+  then resets it through the bridge. I did not run the unmodified
+  driver on 2.00 again; its failure there is what I reported in
+  December.
 
-[ ... ]
+- 2.10, with the unmodified driver: the card arrives reset ("enabling
+  device (0140 -> 0142)"), the driver does no reset on init, and the
+  card is posted as after a power-on. Two restarts of two.
 
-> @@ -633,6 +634,25 @@ static int ivpu_gem_prime_handle_to_fd(struct drm_de=
-vice *dev, struct drm_file *
->  	return drm_gem_prime_handle_to_fd(dev, file_priv, handle, flags, prime_=
-fd);
->  }
-> =20
-> +#ifdef CONFIG_PROC_FS
-> +static void ivpu_show_fdinfo(struct drm_printer *p, struct drm_file *fil=
-e)
-> +{
-> +	struct ivpu_file_priv *file_priv =3D file->driver_priv;
-> +	ktime_t busy_time;
-> +
-> +	drm_show_memory_stats(p, file);
-> +
-> +	spin_lock(&file_priv->busy_lock);
-> +	busy_time =3D file_priv->busy_time;
-> +	if (file_priv->active_jobs)
-> +		busy_time =3D ktime_add(busy_time, ktime_sub(ktime_get(), file_priv->b=
-usy_start_ts));
-> +	spin_unlock(&file_priv->busy_lock);
-> +
-> +	drm_printf(p, "drm-engine-compute:\t%llu ns\n",
-> +		   (u64)max_t(s64, 0, ktime_to_ns(busy_time)));
-> +}
-> +#endif
+- A firmware built from newer components than 2.10, with the unmodified
+  driver: the same, three of three.
 
-[Severity: Low]
-Should this patch also add driver-specific fdinfo documentation for the
-new drm-engine-compute key?
+I have not found out which change between the two releases it is.
 
-Documentation/gpu/drm-usage-stats.rst specifies that each
-drm-engine-<keystr> engine name should be documented in driver-specific
-documentation and linked from its "Driver specific implementations" list
-(as done for accel/amdxdna via amdxdna-usage-stats).
+So this was never the driver's to fix, and I am sorry for the noise. For
+anyone who finds this thread with the same symptom on an OpenPOWER
+machine: update the firmware first.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-rfc-ivpu-f=
-dinfo-engine-npu-v1-1-a979da06c0c8@gmail.com?part=3D1
+Thanks for the review, which is what made me look further.
+
+Trung
