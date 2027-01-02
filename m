@@ -2,92 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A57606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89A2606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtJ7ARcD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHO6vSAl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6FA2F10ED2F;
-	Sat,  2 Jan 2027 13:24:13 +0000 (UTC)
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com
- [209.85.216.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A457D10ED51
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 13:24:06 +0000 (UTC)
-Received: by mail-pj1-f54.google.com with SMTP id
- 98e67ed59e1d1-3bb812cb6deso4090558a91.2
- for <dri-devel@lists.freedesktop.org>; Sat, 02 Jan 2027 05:24:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798896246; x=1799501046; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=vHxc1bSbbY46JhitdZwVhFByr/VXgKj5/t/jQtZrcgY=;
- b=jtJ7ARcDQZIgXAe3IFBd9K3NuR5soa7FbYcvquUtzXKz6g3E09hv0tVL/BkKqD07/8
- Lr3VVKaWulvDt6xoScxaAtfhmuYD6F78oMcUq75kHzTQ4gd3a3AF0yppTxtwvQI+Yy5l
- yMhqDt27H1/tUV7yEUh2PIQ+YQq+jAuX1SeK2YyxoamVyXM1AB/SrjqQVR1yTWBDZIzn
- PHTCr4mhw6PAoFZ3092obu5kxbSBq867zMRUqefd34o93F12UkEu4XxcsyQyYgDWVhpL
- i8YK55gIE95F4PXg8iz3annUtGM4O4leVuOfVfQ1KUMbFhPFKNfSf/pDaTIZ2lZvwq7l
- Spzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798896246; x=1799501046;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vHxc1bSbbY46JhitdZwVhFByr/VXgKj5/t/jQtZrcgY=;
- b=RJ+ApTR2FziUeUd6IAU4dg5hhX82tMUfL2QjJN7qwaYH8ssDUCJA2GrdcbMASvJXEf
- 3wWkDFTkumCBjWwWi9dRc7A11/gCdLzmPDivh3RPnwa6NBFbwvMxD0HBitsK4W3bGWff
- E63OxobrYkM+fM6fXFWFe6J7aG1r/oua8oOUP1jhnTup0vt0Dw1XbABiR9kZjJvyZ7/P
- dfuT8McECMD6KSS1sVSO2/qnpP0HWe+eb3siuXa0DfS6tlB3XZWfAIVYM2UBlOMlgeTq
- VRK9HPUuZZ6RW0gD4N/XNhFmYfbu0pPWsaCMCfCwFnoqrmkuvmWMZuC8Jp/yaDjIqqeB
- VA7Q==
-X-Forwarded-Encrypted: i=1;
- AL+hErHWyxAefLH7pEuVo/H5zEGvxZgQR5kYtMuC5VjudjJB6DyUoPLlfMGe599Aw/I9Es7/Dmmg+O3eyVs=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGR3oyRbuXvWHmWScatC+Kullwzs5hOPLGBW2p3q0te6gCziL8B
- 7bDitmhWT9vOTcxlikHSXsZyKcbFfvex4yoNC/YWCq/9KAHr+uNehIqHM/jyzg==
-X-Gm-Gg: AZFdTZfCBrOcKSEV+53Yp/Yy6/nsZN4CrnZJtV/Pz5YDSDsf/HjFbUpHEolNu0nvO+S
- RPL+nlHDz8NacZ6YeRNNOvimYImXX5DFWbaCcsPJaQSrDWwg31H6ppNekiHVZa3OkxaJymp8Z1r
- 9kP83cR7/KzSIkDkVMhE7B95zPxI2CPsoFJhoWGUsaE43NBlFIzOxEgdW0IWAKl8zkFlkmF635m
- BZ93dt3EaB7EBsqyXx9hzG7Euj+V4BeLHOF1nzAxKHvDuAWg4wdJP/LHVSGxX3XdNQynT2XrVhC
- gnjWyLAcQUTQ9o0XibiXeA3FrSxE3WGi58+gUr9Bb6BikSZOkKNsEnVQf0dJqJ7Fl49oVMGeT7O
- C/ge26Z7grt/9RKduogSesxHBaKWWj34oetwapNws/Mc4aLKlOsBM/yOUzfgGOKJXxfRv50CEvn
- fzhQejGwQt00wG0ZnyoCaFmMIGV5WDXAMsXz9k0/ZInWsj87As0dkq+Jjs4bGg+7vDCSIyAaBJZ
- qa3pqFpjHt3U7o7RwmuA6IhZiAN8aCiZA/hxDP7j3L+fGkiuLw8G5Qxiy1qcQMPOfmVy1k68m5T
- L/QpfRTCyM/Gxej3tVzunmGdWqotxBa6V1fVea5WhanfeU1SUxkA4PNawsDhGRJVBB3Q
-X-Received: by 2002:a17:90b:384d:b0:3b7:e55b:c579 with SMTP id
- 98e67ed59e1d1-3bbbbbce3d8mr25401800a91.63.1798896246117; 
- Sat, 02 Jan 2027 05:24:06 -0800 (PST)
-Received: from [127.0.1.1] ([121.125.115.175])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb6fb3441asm68065061a91.5.2027.01.02.05.24.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 05:24:05 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 02 Jan 2027 22:23:03 +0900
-Subject: [PATCH 5/5] drm/sched: Document the rules for reading entity->rq
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4350310ED71;
+	Sat,  2 Jan 2027 13:35:08 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3093110E402
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 13:35:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 55844609E2;
+ Sat,  2 Jan 2027 13:35:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9151F000CA;
+ Sat,  2 Jan 2027 13:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798896901;
+ bh=xAuK5B2EcpPMPVw6JURgp7g7ePQ11Hzz1WJkfYkQ00M=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=hHO6vSAlq9HanpT4uiWbpHH1xnZv1GEXyi2iIzixSFX+eojqe58fj/2zUbG1n/U5j
+ EwPHsoWXsapxUC6qh6bb7k2WBED+5cM3j9+VLZCXxJv1uButROZmGVMsxtrcHmgqfU
+ iZp6L1kMup5pX1TPiS3afng7d1hxWj50FbLJUeH0mFtHVDSpywce+srJxgxuWtzQWD
+ zEQRG/2gVksrNJ8GL8rFV/WodGIlnUNOfUknnS9ceDJKwymDQxruWs2kZ+kkI7vlvq
+ 9u4C29ZS0IXt21RLWeVP3aftVEhFNVnu9Igb9Y1B4xJjgo0UeZ66isB+L+k6UloNwj
+ bE0FAJO2Gu8MQ==
+Message-ID: <sashiko-outbox-295463@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/imagination: Fix deadlock between runtime suspend
+ and FW requests
+To: "Leonard Widler" <leow149@lucidmail.xyz>
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20270102132214.3441226-1-leow149@lucidmail.xyz>
+References: <20270102132214.3441226-1-leow149@lucidmail.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270102-drm-sched-rq-v1-5-b38c5ba4db6c@gmail.com>
-References: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
-In-Reply-To: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
-To: Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Nayan Deshmukh <nayan26deshmukh@gmail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- amd-gfx@lists.freedesktop.org, linux-doc@vger.kernel.org, 
- Gyeyoung Baek <gye976@gmail.com>
-X-Mailer: b4 0.15.1
+Date: Sat, 02 Jan 2027 13:35:00 +0000
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,89 +50,113 @@ List-Post: <mailto:dri-devel@lists.freedesktop.org>
 List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The previous patches cleaned up the places in drm-sched that read
-entity->rq without the lock. The only lockless read left is the one in
-drm_sched_entity_wakeup(), and rq does not change at that point.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/imagination: KCCB reply and MTS kick in IRQ thread after
+  FW POW_OFF_REQ
+- [Low] drm/imagination: Fixes tag cites 74ef7844dd8c instead of
+  2d7f05cddf4c
+--
 
-Document when rq changes and when it can be read without the lock, and
-remove the FIXME.
+commit a538c92d84335800a25fdfce1e056dc71c313338
+Author: Leonard Widler <leow149@lucidmail.xyz>
 
-This series only covers drm-sched itself. amdgpu also reads entity->rq
-directly, which needs a separate review, so narrow the TODO down to that
-and keep it.
+> drm/imagination: Fix deadlock between runtime suspend and FW requests
+>
+> A runtime suspend disables the IRQ and waits for the threaded handler to
+> finish. If that handler is processing a free list grow or reconstruction
+> request at this point, it takes a power reference to send the reply, and
+> waits for the suspend to finish. Neither of them gets any further, and all
+> later users of the GPU hang too:
+>
+>   pvr_power_device_suspend        pvr_device_irq_thread_handler
+>     pvr_power_fw_disable            pvr_fwccb_process
+>       disable_irq                     pvr_free_list_process_reconstruct_r=
+eq
+>         __synchronize_irq               pvr_kccb_send_cmd
+>                                           pm_runtime_resume_and_get
+>
+> The handler doesn't need the reference, as the GPU stays powered until it
+> is done. Send the replies without one. The other caller of
+> pvr_fwccb_process(), the release of a free list, can run while the GPU is
+> suspended, so take the reference there.
+>
+> Fixes: 74ef7844dd8c ("drm/imagination: Disable interrupts before suspendi=
+ng the GPU")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
----
- Documentation/gpu/todo.rst  | 15 ++++++---------
- include/drm/gpu_scheduler.h | 15 ++++++++++-----
- 2 files changed, 16 insertions(+), 14 deletions(-)
+[Severity: Low]
+Should the Fixes tag point to 2d7f05cddf4c ("drm/imagination: Synchronize
+interrupts before suspending the GPU") instead of 74ef7844dd8c
+("drm/imagination: Disable interrupts before suspending the GPU")?
 
-diff --git a/Documentation/gpu/todo.rst b/Documentation/gpu/todo.rst
-index a908e7dd8c76..6701ef8d8479 100644
---- a/Documentation/gpu/todo.rst
-+++ b/Documentation/gpu/todo.rst
-@@ -910,15 +910,12 @@ Contact: Christian König <christian.koenig@amd.com>
- 
- Level: Advanced
- 
--Add locking for runqueues
---------------------------
--
--There is an old FIXME by Sima in include/drm/gpu_scheduler.h. It details that
--struct drm_sched_rq is read at many places without any locks, not even with a
--READ_ONCE. At XDC 2025 no one could really tell why that is the case, whether
--locks are needed and whether they could be added. (But for real, that should
--probably be locked!). Check whether it's possible to add locks everywhere, and
--do so if yes.
-+Check whether amdgpu needs locking when reading entity->rq
-+----------------------------------------------------------
-+
-+drm-sched itself has been cleaned up (see the description of @rq in struct
-+drm_sched_entity), but amdgpu still reads entity->rq directly in some places.
-+Determine whether each of them needs the lock, and clean them up accordingly.
- 
- Contact: Philipp Stanner <phasta@kernel.org>
- 
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index ce9cc5de91fd..e62adeebbabe 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -107,15 +107,20 @@ struct drm_sched_entity {
- 	/**
- 	 * @rq:
- 	 *
--	 * Runqueue on which this entity is currently scheduled.
-+	 * Runqueue this entity currently belongs to. Protected by @lock.
-+	 *
-+	 * The lock is needed because @rq can change when a new job is armed
-+	 * while the entity has no jobs left, i.e. the queue is empty and the
-+	 * last popped job has finished.
-+	 *
-+	 * Conversely, @rq can be read without the lock as long as it is
-+	 * guaranteed that the queue still has a job or that the last popped
-+	 * job has not finished. For example, drm_sched_entity_wakeup() reads
-+	 * it while the queue still has a job.
- 	 *
- 	 * When handling an armed job, read the scheduler from
- 	 * &drm_sched_job.sched instead of going through @rq. It does not
- 	 * change after the job is armed, so no lock is needed.
--	 *
--	 * FIXME: Locking is very unclear for this. Writers are protected by
--	 * @lock, but readers are generally lockless and seem to just race with
--	 * not even a READ_ONCE.
- 	 */
- 	struct drm_sched_rq		*rq;
- 
+Commit 2d7f05cddf4c originally added synchronize_irq() to
+pvr_power_fw_disable() during runtime suspend, which introduced this
+deadlock.  Commit 74ef7844dd8c only replaced synchronize_irq() with
+disable_irq() and was not tagged for stable, so stable trees carrying
+2d7f05cddf4c without 74ef7844dd8c could miss this fix.
 
--- 
-2.43.0
+[ ... ]
 
+> diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/dr=
+m/imagination/pvr_free_list.c
+> index 43b6829fe0869..377baab8b780b 100644
+> --- a/drivers/gpu/drm/imagination/pvr_free_list.c
+> +++ b/drivers/gpu/drm/imagination/pvr_free_list.c
+
+[ ... ]
+
+> @@ -391,7 +392,7 @@ void pvr_free_list_process_grow_req(struct pvr_device=
+ *pvr_dev,
+>  	resp->ready_pages =3D free_list->ready_pages;
+>  	pvr_free_list_put(free_list);
+> =20
+> -	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
+> +	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
+>  }
+
+[Severity: Medium]
+Can pvr_kccb_send_cmd_powered() here, and in
+pvr_free_list_process_reconstruct_req(), queue a KCCB reply and kick MTS
+after the firmware has already completed its power-off sequence?
+
+In pvr_power_fw_disable(), runtime suspend sends pvr_power_request_idle()
+and pvr_power_request_pwr_off() before calling disable_irq() to wait for
+the threaded IRQ handler:
+
+CPU0 (runtime suspend)              CPU1 (IRQ thread)
+pvr_power_fw_disable()              pvr_device_irq_thread_handler()
+  pvr_power_request_idle()            pvr_fwccb_process()
+  pvr_power_request_pwr_off()           pvr_free_list_process_grow_req()
+  disable_irq()                           pvr_kccb_send_cmd_powered()
+    ... (waits for IRQ thread)              pvr_fw_mts_schedule()
+                                              <-- after POW_OFF_REQ
+  pvr_fw_stop()
+
+SoC power and clocks stay on until disable_irq() returns, but firmware-level
+power-off (ROGUE_FWIF_POW_OFF_REQ) has already finished.  Kicking
+ROGUE_CR_MTS_SCHEDULE at this point can cause pvr_fw_stop() to time out
+polling idle registers or assert ROGUE_CR_SOFT_RESET mid-command.
+
+In addition, pvr_fw_start() on resume does not reinitialize the KCCB
+control pointers.  An unconsumed reply left in the ring keeps
+pvr_kccb_is_idle() false after resume, allowing pvr_watchdog_kccb_stalled()
+to trigger a spurious hard reset.
+
+The new comment on pvr_fwccb_process() also reflects this assumption, as
+only host-side power, not firmware state, is preserved while disable_irq()
+waits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102132214.3441=
+226-1-leow149@lucidmail.xyz?part=3D1
