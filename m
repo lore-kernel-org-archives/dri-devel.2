@@ -2,81 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B933C606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 12:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61DC606A684
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=M7BU3wd6
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=JHFt08TS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C534310E201;
-	Sat,  2 Jan 2027 12:47:39 +0000 (UTC)
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
- [74.125.82.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4343210E201
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 12:47:34 +0000 (UTC)
-Received: by mail-dy1-f179.google.com with SMTP id
- 5a478bee46e88-38af265f23cso20835705eec.1
- for <dri-devel@lists.freedesktop.org>; Sat, 02 Jan 2027 04:47:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=furiosa.ai; s=google; t=1798894053; x=1799498853; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9clbjSSVJgmjMD0KUQSENWxJZ50ZLOtrkEcxummLqyc=;
- b=M7BU3wd6b+rs2zlltoiVSG8q1GE3cWfO90/WjJ4T2BdHVCQ73KsTRXLGqx/c2HduGZ
- 6Wm3ofxB7zrpyoT35Qjw0mKDiCggGka2v7TFXaJHvuAI++y80Bn73aDL/3HjgizRw/3F
- anQTLT2ih5CNis+tKxaPEpxoHnRO8A/t+dzR0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798894053; x=1799498853;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9clbjSSVJgmjMD0KUQSENWxJZ50ZLOtrkEcxummLqyc=;
- b=jjVmutrIKyPKZkN+8/NXs6RQL+KMCKzY9h6XJl//+eEdY/Ljm1zNfn9PO7GEBxi1TT
- aRzoOgLqy814Cer4Q1ouPCfLM7yfPqw+mGZdxeGAWCpOC9YPZx4Ju8WdDPZogGad1IrC
- y33Ovf/UoEElfDvXUcrOkXxqYhfd5QzZlp/QT9evnNYr7/iXXmb5nwBh3BAPQFlqh3us
- cELc72j0v1I4A39205EohLnvIpqu02JrNZCWLIqj8aRvoAyDpWzeQALre0apZ9dIQQxO
- pm7d42zPIqMtKnTRjxh0VLSDCs6qKHb7hlACUOXBbWMl2gfK62YdQeHzBs655g7WydaV
- hqIg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEWgu3kPbRpHa8GjYpkmf+Yt7W/dbo+iS4ZQpaaXceXF811+Yds1OFLgk1L8/bOOexx8/QBFnmQG1g=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEG1d7mHxdjR1/U5YgCw151sBoezCNq25usKG6W4rURwqx65y9I
- CDs7v5SC2kEv+vQc1s4plobBSds1kdqxkvpWK7ThEOa6vUZq+0rb56YQpCFcHaFDeus=
-X-Gm-Gg: AZFdTZc3C+Zfq34AkQFgecnv30hHTktdfpmRd+MWsPIA9Lx53gJrO5eJ4fZBKZlCjSE
- bq298Xaitsz47KhokCl7Ei82n5nVKxFJSL2MZX40f6O6rLlkmIk3HmaBTZJYI3y8ketMV1h/FxY
- vnBSL1MXAsogOxkKuWQkOsBCQncpCbZD059XCoYC3i5hEZ96gyejZAVxD5XwKvY5NI1hEHQJltP
- EVFr98JukQ4eOjh0amJSAv9ZN+ubalOfwXmQLBjJrBp3w7KRQP4OYqgKlq0/veG8WTafT0kEgkJ
- 9DjkhpZhRNYWKfyywuUhvYp+lb+0AGub/25S4FlC4Vj6ObPdlIE55O0Xs9Bt9W/P6DzS1gvCZ4T
- qQin5Rq2vhvauGkpo4kbcHF8PUYA1DN9nTR+1leeNszBe/nigPRZ8002P9cb7Ap4cvT8MaFa6gb
- kHIaU22ieJZAEvrVJmeSygf69L9tFtH08nQccM8t5lj2AdSS1XTEyh5R9jKp6c0Z7c3Tb+PKXuX
- g0itsh5+ZtAYhZb1akf0uwxsIm/cfEJFJ+gOVaIPWI82n4TXJiA0gvWWwLmEtkcVTRTEkEuyg6k
- iF5ZQblVFAVqvQ24fTl9VW9Hrbxp9aNRXLN0E+SKwQAxKFz4uK/1g9lCgt8K8e3CKKtCtCUqHv1
- WoKYzw0qqmal1kjZe9fiL41kD2UWJ7+oO6Q==
-X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id
- 5a478bee46e88-38b1834725fmr50752919eec.12.1798894053343; 
- Sat, 02 Jan 2027 04:47:33 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d3eff0d06sm65470810eec.17.2027.01.02.04.47.31
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 04:47:33 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Ross Cawston <ross@r-sc.ca>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1907C10E05D;
+	Sat,  2 Jan 2027 13:22:31 +0000 (UTC)
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEF4610E37B;
+ Sat,  2 Jan 2027 13:22:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 83436179D55; Sat, 02 Jan 2027 14:22:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+ s=dkim; t=1798896142; h=from:subject:date:message-id:to:cc:mime-version:
+ content-transfer-encoding; bh=uK794DXB03Yw68z+stHJCt/q54fjQbNg8Bx/U4LobDk=;
+ b=JHFt08TSjslUuFbGE5rJf9HJEIlMaE+gbgpG8zfYV9xLGGB2VxBfTUnloRqjhEIyEZ0bGr
+ +ggbwzX4VXb52K6PLx07Z8goGw5MmHNtC9niIWrz6N/RDMFYGKdMUZe7Hlvm2Lqy7InvN7
+ 8GyraTYNPKYD/pgbNezuGII0eD/lVzp89QyQVSvOK9VShHF5UIfZMl9YgjLuliJgu7qYGr
+ KIQrxK+uYV2qN/FXIEmlIERj0gXFCFravBcEhZq/UBk7K+Ex9gc8dJvYL2v/DduVV0Xz9K
+ h0oks1xJzhci1fBrCh3SpnOBD9Ry9SxJdd5YC6OCQg4ay995hFyaLralTpMQtQ==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+ Luigi Santivetti <luigi.santivetti@imgtec.com>
+Cc: Brajesh Gupta <brajesh.gupta@imgtec.com>,
+ Ryan Brue <ryanbrue.dev@gmail.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>,
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] accel/rocket: Support standalone DPU/PPU tasks and
- pipelined workloads
-Date: Sat,  2 Jan 2027 21:47:11 +0900
-Message-ID: <20270102124725.22001-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260217-accel-rocket-clean-base-v1-0-d72354325a25@r-sc.ca>
-References: <20260217-accel-rocket-clean-base-v1-0-d72354325a25@r-sc.ca>
+ Simona Vetter <simona@ffwll.ch>, imagination@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/imagination: Fix deadlock between runtime suspend and FW
+ requests
+Date: Sat,  2 Jan 2027 14:22:14 +0100
+Message-ID: <20270102132214.3441226-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,21 +53,118 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FROM_SUSPICIOUS_NTLD,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ross,
+A runtime suspend disables the IRQ and waits for the threaded handler to
+finish. If that handler is processing a free list grow or reconstruction
+request at this point, it takes a power reference to send the reply, and
+waits for the suspend to finish. Neither of them gets any further, and all
+later users of the GPU hang too:
 
-Are you still planning to send a v2 of this series?
+  pvr_power_device_suspend        pvr_device_irq_thread_handler
+    pvr_power_fw_disable            pvr_fwccb_process
+      disable_irq                     pvr_free_list_process_reconstruct_req
+        __synchronize_irq               pvr_kccb_send_cmd
+                                          pm_runtime_resume_and_get
 
-I got max pooling running on the PPU from Mesa. For that it was enough to
-enable the PPU completion interrupts along with the DPU ones, without
-changing the uAPI. If you don't mind, I'd like to send that as a small
-patch of its own.
+The handler doesn't need the reference, as the GPU stays powered until it
+is done. Send the replies without one. The other caller of
+pvr_fwccb_process(), the release of a free list, can run while the GPU is
+suspended, so take the reference there.
 
-Thanks,
-Sidong
+Fixes: 74ef7844dd8c ("drm/imagination: Disable interrupts before suspending the GPU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
+---
+I ran into this on a TrimUI Smart Pro (A133P, GE8300, MIPS firmware) after
+GPU hangs in an overclocking test. To reproduce it, I used a debug patch
+that wakes the IRQ thread during each runtime suspend and lets it send a
+HEALTH_CHECK command. With a power reference the first try hangs in the
+same way as above. Without it, 95 out of 95 suspends went fine and the GPU
+still worked. I haven't tested a real free list request during a suspend.
+
+Ryan Brue's "drm/imagination: Fix deadlocks in the GPU reset" series moves
+the release of free lists and the soft reset out of the IRQ thread. Those
+can take a power reference there too, so both changes are needed. They
+touch neighbouring lines, I can rebase if the series goes in first.
+
+Written with Claude Opus 5.6.
+
+ drivers/gpu/drm/imagination/pvr_ccb.c       |  5 +++++
+ drivers/gpu/drm/imagination/pvr_free_list.c | 17 +++++++++++------
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
+index 7043b491f..4382f5ae9 100644
+--- a/drivers/gpu/drm/imagination/pvr_ccb.c
++++ b/drivers/gpu/drm/imagination/pvr_ccb.c
+@@ -177,6 +177,11 @@ process_fwccb_command(struct pvr_device *pvr_dev, struct rogue_fwif_fwccb_cmd *c
+ /**
+  * pvr_fwccb_process() - Process any pending FWCCB commands
+  * @pvr_dev: Target PowerVR device
++ *
++ * The GPU has to stay powered during the call. The threaded IRQ handler can rely
++ * on this, as a runtime suspend waits for it before the power goes off. It must
++ * not take a power reference to send a reply: with a suspend already in
++ * progress, both would wait for each other. All other callers need a reference.
+  */
+ void pvr_fwccb_process(struct pvr_device *pvr_dev)
+ {
+diff --git a/drivers/gpu/drm/imagination/pvr_free_list.c b/drivers/gpu/drm/imagination/pvr_free_list.c
+index 43b6829fe..377baab8b 100644
+--- a/drivers/gpu/drm/imagination/pvr_free_list.c
++++ b/drivers/gpu/drm/imagination/pvr_free_list.c
+@@ -4,6 +4,7 @@
+ #include "pvr_free_list.h"
+ #include "pvr_gem.h"
+ #include "pvr_hwrt.h"
++#include "pvr_power.h"
+ #include "pvr_rogue_fwif.h"
+ #include "pvr_vm.h"
+ 
+@@ -391,7 +392,7 @@ void pvr_free_list_process_grow_req(struct pvr_device *pvr_dev,
+ 	resp->ready_pages = free_list->ready_pages;
+ 	pvr_free_list_put(free_list);
+ 
+-	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
++	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
+ }
+ 
+ static void
+@@ -487,10 +488,14 @@ pvr_free_list_release(struct kref *ref_count)
+ 		/* Flush the FWCCB to process any HWR or freelist reconstruction
+ 		 * request that might keep the freelist busy, and try again.
+ 		 */
+-		pvr_fwccb_process(free_list->pvr_dev);
+-		err = pvr_fw_structure_cleanup(free_list->pvr_dev,
+-					       ROGUE_FWIF_CLEANUP_FREELIST,
+-					       free_list->fw_obj, 0);
++		err = pvr_power_get(free_list->pvr_dev);
++		if (!err) {
++			pvr_fwccb_process(free_list->pvr_dev);
++			err = pvr_fw_structure_cleanup(free_list->pvr_dev,
++						       ROGUE_FWIF_CLEANUP_FREELIST,
++						       free_list->fw_obj, 0);
++			pvr_power_put(free_list->pvr_dev);
++		}
+ 	}
+ 
+ 	WARN_ON(err);
+@@ -636,5 +641,5 @@ pvr_free_list_process_reconstruct_req(struct pvr_device *pvr_dev,
+ 	memcpy(resp->freelist_ids, req->freelist_ids,
+ 	       count * sizeof(resp->freelist_ids[0]));
+ 
+-	WARN_ON(pvr_kccb_send_cmd(pvr_dev, &resp_cmd, NULL));
++	WARN_ON(pvr_kccb_send_cmd_powered(pvr_dev, &resp_cmd, NULL));
+ }
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
+
