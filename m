@@ -2,84 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CDB606A683
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 05:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1E7606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 07:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvWKpGp/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P3drbFvu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50CB410E28E;
-	Sat,  2 Jan 2027 05:40:44 +0000 (UTC)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com
- [209.85.221.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4E1F610E28E
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 05:40:38 +0000 (UTC)
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4f16f23042fso2657583f8f.0
- for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 21:40:38 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8BAEC10E04B;
+	Sat,  2 Jan 2027 07:02:08 +0000 (UTC)
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com
+ [74.125.224.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFA8A10E13F
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 07:02:02 +0000 (UTC)
+Received: by mail-yx1-f52.google.com with SMTP id
+ 956f58d0204a3-68254272790so4721458d50.2
+ for <dri-devel@lists.freedesktop.org>; Fri, 01 Jan 2027 23:02:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798873321; cv=none;
+ d=google.com; s=arc-20260327;
+ b=a5pyLFdxRvCt0RRaOGKuFjW5XciLpPd/bunOM8qmm1+Salt1k5YAWZKa8OMeCknVNF
+ j1Brb5W37Uh7VfN8YbzeB2QyWMxfpFLB9L9G9yn87B5a8vYItY/GMdiT+MnFtoHhVnoe
+ LLF4vJ8FR2DFZJV+NnIjufoXFGDG7pfIsyuAbKg/KD0CZohnjQ7vYCicAoYEeWvloCS0
+ QjQBpUsQcMEiOdXstE7exBtPGd2w0suXWTJOusAZ8ltUEEGPhH+DgxzfGAcdZLXKZtRU
+ llygUFHYNq6MWZR2O7Jp4E32M2vBv/KX9SLVwK0ZVI0RdJBxBEvHeu2B0UIgS5OrlafV
+ ZeZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=LmFYTSh3zTjScZ+PxchUptzFDww9YURbG3vn9ggihOc=;
+ fh=S7li7k84gzidX3ifx9vGW1GZE/J+cSKjB1zVKr+s12M=;
+ b=hhh3APGsGpEiPyFX0R/37qgfnstLcLfe35umZKEIX2DTbWezHGhHb5XICG/n+Rra1s
+ QAUdYIVXJqRu997Qxkyy6Uqyoia1PdEwDWUZ4uAUP1UJg27ytUjp8teu+t9VjCNNi4tz
+ 0AU/hqQogpEGcLIUf6vQC9Iri7veCOfQrJIJsbu7QyPjOAYgDbN7edd25EYsUai2F2kg
+ M5Jy+5V2zsrNKgsI39jjd0EbRqVOZS+zcb/YrSf+5m8NtwPpG8aUzyhy+dJ5+sPAOfXq
+ WW6132V/AH6+pKdZZ/ukDNV07nsIWjvVKsRrdhk54XG773KSDno47SaqTdK2ZVy9LtAx
+ ZuKQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798868436; x=1799473236; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=SG93wl4mlh6gkJ4BP8hPseQuZfU/AFlLQAOpYtMRzRQ=;
- b=NvWKpGp/1xBbp3K+J2yJeRiXi/zQlnLvqTkTo9A/zwl+Il3diiWWcIJMnUj+1+BsvJ
- peiJ7fOHyy6e4sEQJAfgyzP8zzXwah7wmEvQA4zqC0XECMnasA4EnaBJ1qtPuNwUtpQv
- eEElagZ0dIP+mp2SKW6rA5pIxyEs4f3keOwwgXl7vrxjRFLJTJvzK0Qvx9tg+oZw1s6Y
- vzbMddNtCrihgF0HrXnjXD/6LLt/ssy5aWMmOa6z5/FayZ8ixGgSo2r+/2GO5g5ON/B6
- cFNSFGfrKGtN7VaECu9cTaVr5eAZ9rIupNubkRaxRdQeqDLRX97Z6oyqDkGct7FoFc0z
- Nwzw==
+ d=gmail.com; s=20260707; t=1798873321; x=1799478121; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=LmFYTSh3zTjScZ+PxchUptzFDww9YURbG3vn9ggihOc=;
+ b=P3drbFvucsbl/1I5C2SRNZYN9GbOXvtWOgVeLyGfN+eJbfJm2Vb33PRVFNft9xlgoy
+ LbAHZU8KVYB9rm+pWdYKkH52oogtRDKYtLHTuzhuqfmLxmwdShJUzK95WL977vRANRlP
+ nbOqMpMXzEmBAH1j2t4xuMuxB0eO5mwZjm8CbOBhmJtEjUh9EeCNOXg2o/gpMF+nt3df
+ YqAis1W5h/AbbZGmbcfj9CXVgYNspamT8/Np3ATETMpcHyHAfk89vW55I3QN5IA3YXQz
+ +HsaOLi8m60+u/Ts49WN/0eJyynczu01YJQCJnKe/C6CsglOOzP5HGc6/cxTYnTrjaPY
+ RwPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798868436; x=1799473236;
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798873321; x=1799478121;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=SG93wl4mlh6gkJ4BP8hPseQuZfU/AFlLQAOpYtMRzRQ=;
- b=r9JmBAQCPRHaxeNXuiNhWcEsblm/CmNyA/ymY/qWffPh9ol7o9GuMkbcUfgGLwAYoH
- CzB28yFTxv7S7aUT30Ob6x1shL6Gse6peFnN4lS8T3/shLcNov4TNITfGfPJSdOV5B9b
- 6XRBlWrRohAGPxUwizGr+RwStjD/LO1OHxfwfXoVVQ5Fl1wxkS0eMvAsytt2fBwrWvWx
- UppzdpBDLytG+kG+dO1n/N5P0pu0f0QxrXFyK2BFvajEQ83Wfn3Xd8h4w/CeGz8ix8ua
- bsSdrgFmFFBAmbXzZaaIOqBTs6hmZhAthjvhz2aKwagC9Rgo+zYxkVeXBCd+UKhNGuJn
- cO9w==
-X-Gm-Message-State: AB4q+uE2TvaKMe8aHVfSrz6cRuLowyrVcjjhzWRHzqttXSji+HCpkuO6
- S3WnPVnXhXVc5TiOsnsay1skBJDrwKU2Sk09LcvPQ1FT8hRHX0czVVGE
-X-Gm-Gg: AZFdTZevPx/tjWYySzNMPfOG9lQKwKhXSak2lGioQOE6J1sKOmpL/Qq3Z5rnYrfV8zK
- VDzl+9+BdIJQ2ReCydLQInITavbDnOclGW6MLFcAp79/RPSBj/y/lUA66MIPS1Ya8euCi/BlSPJ
- 9K51t5+5JvSSVSUHiBZiR4pawEO+Sw+qn3gSfTv+UnTEMwGS+di+6lsvuIwKZrxHJIsNnIqUcOp
- w1tdPQ9WE7g6zjyetB2deKfdlDhBfasEv3nP2ySyU7v8eBT8Jb2rxQRXrUYI31GQaTT2+3G6n6b
- zL2CZgbgtXaV6eXANh3lJFM8/N0DsvuSus4Y+EGcyrkz1Cue2KxkbFXQF/S6b9F5YnmlQmqsfJS
- 1giYhL4g5zvYMQcBVu+ZdXbOZZLv9qTxM0keYCS40eZ7Sq6y1EQkn2QdUVNfbWRrYS1bD9jiWMa
- sFyjK96fN0AO9zXNpvyzppy7R1VMQIXa6y/WzhfzUm4EbfbHSZGj5FJ8PVKhF3btveb4xZSgddE
- CUEKNR6KfKtQS1PaE1jdOQBUqqoCjVuf+Kvnut/lEXr/TG6QgJYDKXynHLpXk5cWlcj12LhFCOK
- xzhJa1Y3atO4PoxNPqSRQb2Z4PvyP2dYB4o/IxtxIerBXec0ZhyollFw0cIEN98IDHve8LuxUrM
- Eslotaw==
-X-Received: by 2002:a5d:5345:0:b0:4ef:8e1d:4cda with SMTP id
- ffacd0b85a97d-4f00e1e65efmr36491782f8f.51.1798868436375; 
- Fri, 01 Jan 2027 21:40:36 -0800 (PST)
-Received: from [10.227.134.198] ([95.179.249.152])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1cd030asm83642868f8f.50.2027.01.01.21.40.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 21:40:35 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Sidharth Saha <ssaha2000@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261230-rgb565-test-v4-0-df36eee3529b@gmail.com>
-References: <20261230-rgb565-test-v4-0-df36eee3529b@gmail.com>
-Subject: Re: [PATCH v4 0/3] drm/vkms: Add KUnit tests for packed RGB format
- conversions
-Message-Id: <179886843006.28972.13337924872323212732.b4-ty@b4>
-Date: Sat, 02 Jan 2027 06:40:30 +0100
+ bh=LmFYTSh3zTjScZ+PxchUptzFDww9YURbG3vn9ggihOc=;
+ b=tOgiCZtzigCOZ9ws5dA8YRYVWS1QIzvQJPIPguJb6Qb38GXgEwColtJaREOnfysH7z
+ eYN0EPIzVNA9M23W7FT4DB9UOftiJvLZ8LhmGL83awk8sQsuzoPJF6o2gMcW6L/D1tN+
+ U65yyqXogaQj73gjVdFReECqqWPYdV04QoWm8WwDqJeYK0dkfqAM58tI3h6rjG0DyvwU
+ N4BtVjpQRAzx4u4oNQg+fCzIV91jLjHFqatcOEVFt5kSZrL9SclcinN10Kf8DBLKoy7v
+ qWWyMAHkkHWl3OrWVjUD8bi2VPRoD/cxze104eOPRRI1bac8XBYw0PAXa+3szQstAN/Q
+ lM8w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFqKu8S2UJMFIF0j7NdZ7FY6qCj/QpHMxzYyPRyAa7jkP/hSp/OBoc/yJWaB5VEeIC0n9A8vMCIa5g=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE1vDMK9cVvdMXsiUbc/0aZ5kegbXMIWYE1AsOrCvzI61z1q2/J
+ GCeBcue0sTg7eT6HmwPSbPvK6oAilq2ZuI3QoKqthXBRbeZRKNoSz8JsXyJLr+RuWNhmPBZEM2t
+ bn4JKsZX+a6/hDv1H27kWyDmckMuxPU8=
+X-Gm-Gg: AZFdTZc6XKgq42iz9/znglxGARlEAIDZck1BbI2k33Ig7zSPir1rBIZMufLV5dIubfR
+ /KSqgUsCAzYUlLKWLdlRuhoeNArNejXJJjEglgX8oISuWYtjAIQ2PNjTPtsX2+H2y8gj0ZQvC97
+ y1nzU/2FoYVA1XqcyUOCsADvcFz6Aho9pcT1GZctqzziD6qd1jviflHLdNun0wXu7SSWbsba3vh
+ LU8ENgrOFYrQY/CkRsTs59NZ3Gf6Ot+B8dv0nDwpijUNHOgPlctwq3A2M4TV6kqiCOv05g7NLuM
+ bCx+woIf3hjT8xqcISD0C9yH/UG8B+DeTmraFWuAm6jzxRcP7ElT3DkHAgZHrK1z+cKSI8KIad2
+ 2T2CDIvdB/lX9lJmssPYf5avrKEnQLwCu6IT2byBbzhb59THJW6OrnQUkOnM9
+X-Received: by 2002:a05:690e:1202:b0:67c:1557:7b4f with SMTP id
+ 956f58d0204a3-6820ebf2ef2mr8001802d50.141.1798873321448; Fri, 01 Jan 2027
+ 23:02:01 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+References: <20261228174233.90250-1-tvrtko.ursulin@igalia.com>
+ <20261228174233.90250-3-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261228174233.90250-3-tvrtko.ursulin@igalia.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 2 Jan 2027 16:01:49 +0900
+X-Gm-Features: Aa3M54oS64VCN62Bggny34K_2x9Nqx937bZcIx5T_9GjHNAKTc1kKx8KdVpMdJU
+Message-ID: <CAKbEznukdF9M7+PcyL+AT5kLC2V+b9Y8HSn2A0VeGvETXv+K=g@mail.gmail.com>
+Subject: Re: [PATCH v2 02/10] drm/sched: Mark drm_sched_entity_init() as
+ __must_check
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ kernel-dev@igalia.com,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Philipp Stanner <phasta@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -91,37 +106,44 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Tvrtko,
 
-On Wed, 30 Dec 2026 22:32:58 -0700, Sidharth Saha wrote:
-> This series adds KUnit tests for the packed RGB pixel format conversions
-> touched by Matheus's series "drm/vkms: support more formats and fix
-> RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
-> 
-> The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
-> argb_u16_to_RGB565 round resulting values") was lost once before in a
-> refactor. These tests are meant to keep it, and the new RGB332, BGR233
-> and BGR565 conversions, from regressing.
-> 
-> [...]
+> -int drm_sched_entity_init(struct drm_sched_entity *entity,
+> -                         enum drm_sched_priority priority,
+> -                         struct drm_gpu_scheduler **sched_list,
+> -                         unsigned int num_sched_list,
+> -                         atomic_t *guilty);
+> +int __must_check drm_sched_entity_init(struct drm_sched_entity *entity,
+> +                                      enum drm_sched_priority priority,
+> +                                      struct drm_gpu_scheduler **sched_l=
+ist,
+> +                                      unsigned int num_sched_list,
+> +                                      atomic_t *guilty);
 
-Applied, thanks!
+This adds two new build warnings when msm and etnaviv are enabled:
 
-[1/3] drm/vkms: Add KUnit tests for packed RGB writeback conversions
-      commit: 5ff62ad7544108622c7cee45e0364552426a591e
-[2/3] drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversions
-      commit: a1b5a33f49f6ee708333f5f254845b8e07bb4bb9
-[3/3] drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversions
-      commit: 623099c857fa418013d8f56a6e349d217d8892bd
+drivers/gpu/drm/etnaviv/etnaviv_drv.c: In function =E2=80=98etnaviv_open=E2=
+=80=99:
+drivers/gpu/drm/etnaviv/etnaviv_drv.c:91:25: warning: ignoring return
+value of =E2=80=98drm_sched_entity_init=E2=80=99 declared with attribute
+=E2=80=98warn_unused_result=E2=80=99 [-Wunused-result]
 
-Best regards,
--- 
-Oarora Etimis <oaroraetimis@gmail.com>
+gpu/drm/msm/msm_submitqueue.c: In function =E2=80=98msm_submitqueue_create=
+=E2=80=99
+pu/drm/msm/msm_submitqueue.c:230:17: warning: ignoring return value of
+=E2=80=98drm_sched_entity_init=E2=80=99 declared with attribute =E2=80=98wa=
+rn_unused_result=E2=80=99
+[-Wunused-result]
 
+Maybe we need to check the return value in these two drivers first?
+
+--=20
+Thanks,
+Gyeyoung
