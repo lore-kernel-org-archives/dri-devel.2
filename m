@@ -2,53 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F111F606A687
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 08:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8E3606A685
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 08:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAM3Ut6x
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jQxIJblP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 36A4110E56B;
-	Sat,  2 Jan 2027 08:51:43 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 21B5510E503;
- Sat,  2 Jan 2027 08:51:37 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id BFEB443C8F;
- Sat,  2 Jan 2027 08:51:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720C61F000CA;
- Sat,  2 Jan 2027 08:51:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798879896;
- bh=pHj3ni+GwX61Ao+cRWTkB9umaRQzs/Um2/uoAMHNGRY=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=LAM3Ut6x01cebCKRQpbzpXoValSRltr2F2YFJViHiuazN6IM9F7oWZsWP43/j5Llt
- jcLXdGtKhXe+ppou0H8Hor6cZPGUF3g830eRrXAwE1eaFAFDjVrAohg05NXyNq7E/R
- Ws14FBw/iLT+u8s0LqEMGd8+Kzy0upLd1/Q7WWXpR/C5mZcY/UtfNTZDJB64O26hFv
- LktV7P66BogUT7SLBW5vFGsGlEH/c1COXxzbXfzC2CxxfPDckixpcSNzQJG1c7sAxn
- 3hkX5C0bqh12YEQwtOnxlZwX+68XHzP1pBZALmlb24/Qns71I5SbfMVs22dwVxfUbu
- CEl4rXuxRwGAA==
-Date: Sat, 2 Jan 2027 09:51:32 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, lumag@kernel.org,
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- freedreno@lists.freedesktop.org, konradybcio@kernel.org,
- linux-arm-msm@vger.kernel.org, 
- Simona Vetter <simona@ffwll.ch>, Bjorn Andersson <andersson@kernel.org>,
- abelvesa@kernel.org, 
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
- dri-devel@lists.freedesktop.org, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v9 1/3] dt-bindings: display: msm: mdss-common: describe
- additional block resets
-Message-ID: <20270102-fanatic-faithful-nuthatch-2f74b1@quoll>
-References: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261226032022.2058653-2-xiaqinghuan@mail.ustc.edu.cn>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D07FA10E101;
+	Sat,  2 Jan 2027 08:56:12 +0000 (UTC)
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 11EAD10E101;
+ Sat,  2 Jan 2027 08:56:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=45
+ gOl+zbOvySIChk+uzCWpK4gyyZf99ZQae3hzE5bcc=; b=jQxIJblP89ap///acO
+ iEPHUHzchvP6EXEuqnf/icOn2P5QQFAgVpEqV61+/qL3K6NEFTHs89A/3toCzUpe
+ r4kDKGicOKYh8Wi9NVnfdbq+6rQ+z641zuK+ZL0mVfkvlOdGY3MX/GDt/6cikcd3
+ RC5sM+1Vo1H4+3CM9AjAo9YaQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wD3d5OTuzhrPRiPUA--.50583S2; 
+ Sat, 02 Jan 2027 16:55:48 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com,
+ simona@ffwll.ch, cesun102@amd.com, Hawking.Zhang@amd.com
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: fix err_addr leak in amdgpu_umc_handle_bad_pages()
+Date: Sat,  2 Jan 2027 16:55:46 +0800
+Message-ID: <20270102085546.3263481-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261226032022.2058653-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3d5OTuzhrPRiPUA--.50583S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrWfZrWktrWkGFW7CrWUCFg_yoW8Kw15pr
+ WfJ39rtryUZr1xZryDAF1ruasFv39xZFy3Kr4UZ34a93W5Xr95Xw4jkw129F9FkrW8AwsI
+ vrWDX398WF4q9w7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUIDcUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RT8TWs4u5SijwAA3Z
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,42 +51,66 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+amdgpu_umc_handle_bad_pages() allocates err_data->err_addr before
+acquiring con->page_retirement_lock. When query_ras_error_address or
+ecc_info_query_ras_error_address is non-NULL and
+max_ras_err_cnt_per_query is non-zero, the branch inside the lock
+overwrites err_data->err_addr with a fresh allocation without freeing
+the first buffer, leaking one eeprom_table_record array per query.
 
-On Sat, 26 Dec 2026 11:20:20 +0800, Qianhui Xu wrote:
-> Some SoCs provide more than one reset for the MDSS hardware block.  On
-> SM8750 the display clock controller exposes a second one,
-> DISP_CC_MDSS_CORE_INT2_BCR, for a second MDSS core domain that dispcc
-> models with its own GDSC (mdss_int2_gdsc) and its own clock family
-> (disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  Other dispcc
-> drivers also define a second MDSS core reset, but their device trees do
-> not describe it yet and converting them is out of scope for this
-> series; only SM8750 needs it here.
-> 
-> Describe the property as one or two resets in the shared mdss-common
-> schema, then state the count in each platform schema: the other 29
-> consumers set maxItems: 1 and SM8750 sets minItems: 2.  The shared
-> two-entry items list is also the upper bound, so a node listing three
-> resets is rejected while each single-reset platform is limited to one.
-> 
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-> ---
->  .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
->  .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
->  .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
-> [...]
+Remove the redundant allocation before the lock. All callers
+(amdgpu_umc_pasid_poison_handler() and amdgpu_ras_interrupt_umc_handler()
+via amdgpu_umc_process_ras_data_cb() and amdgpu_umc_do_page_retirement())
+initialize err_data with amdgpu_ras_error_data_init(), so
+err_data->err_addr starts as NULL. None of the query_ras_error_count or
+ecc_info_query_ras_error_count callbacks touch err_data->err_addr, so
+the trailing kfree(err_data->err_addr) remains safe when neither
+address-query branch runs.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
 
-Best regards,
-Krzysztof
+Fixes: 33f0bfcf1683 ("drm/amdgpu: retire legacy PMFW bad page loading in page")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c | 13 -------------
+ 1 file changed, 13 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
+index 31267be2bc7e..1ead8312e473 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
+@@ -104,19 +104,6 @@ void amdgpu_umc_handle_bad_pages(struct amdgpu_device *adev,
+ 
+ 	amdgpu_ras_get_error_query_mode(adev, &error_query_mode);
+ 
+-	err_data->err_addr =
+-		kzalloc_objs(struct eeprom_table_record,
+-			     adev->umc.max_ras_err_cnt_per_query);
+-
+-	/* still call query_ras_error_address to clear error status
+-	 * even NOMEM error is encountered
+-	 */
+-	if (!err_data->err_addr)
+-		dev_warn(adev->dev,
+-			"Failed to alloc memory for umc error address record!\n");
+-	else
+-		err_data->err_addr_len = adev->umc.max_ras_err_cnt_per_query;
+-
+ 	mutex_lock(&con->page_retirement_lock);
+ 	ret = amdgpu_dpm_get_ecc_info(adev, (void *)&(con->umc_ecc));
+ 	if (ret == -EOPNOTSUPP &&
 
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
