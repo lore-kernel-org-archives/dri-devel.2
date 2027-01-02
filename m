@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E482F606A31F
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 00:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFDE606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 00:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kaitmazov.com header.i=@kaitmazov.com header.a=rsa-sha256 header.s=key1 header.b=DimW26Gk
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kaitmazov.com header.i=@kaitmazov.com header.a=rsa-sha256 header.s=key1 header.b=k9tTMkS9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B54310EAAB;
-	Sat,  2 Jan 2027 00:12:31 +0000 (UTC)
-X-Greylist: delayed 306 seconds by postgrey-1.36 at gabe;
- Sat, 02 Jan 2027 00:12:24 UTC
-Received: from out-190.mta1.migadu.com (out-190.mta1.migadu.com
- [95.215.58.190])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7515F10EAAB
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 00:12:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E473F10EABA;
+	Sat,  2 Jan 2027 00:13:28 +0000 (UTC)
+X-Greylist: delayed 422 seconds by postgrey-1.36 at gabe;
+ Sat, 02 Jan 2027 00:13:22 UTC
+Received: from out-17.mta0.migadu.com (out-17.mta0.migadu.com [91.218.175.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 83D7210EABA
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 00:13:22 +0000 (UTC)
 X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=fx4pO3piN800mYvpL/J7yWOEss2n52pS3cDEZGP/XKo=; 
+DKIM-Signature: a=rsa-sha256; bh=648WQw9j6gIScnsA/gKTgDh8go/GU34iOW3c4k31rAE=; 
  c=simple/simple; d=kaitmazov.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798848742; v=1; x=1799453542;
- b=DimW26GkYyVmWouz9Lwj1kBXRk2/yxQlPk34/DqaZNrrxlpSZ2/JkoCA6J5Ct41mEb8KEl2g
- ELCVrycIWeOisNC50kGRzjOKIc5Dmm8hSt/AOULN/f9mWeqAqMdB7RtATlWbf6e2kglq2jNEbA3
- gbd5lqTT0Rq6eVRTM06VGOzR0fqZUSAuOXOR4SCUVzFUOjBE0WKvIT+7CJeUZab+2wgb4Vw/iJn
- f8tRGqinXedo33p1DrQma/pQN7Z9AcP2CF18GL1Kg1SrZRH+++mrbrPO5yP0+fXoY22lLOmtOMM
- 2RS/PugKjbxnXME+Tt6u7ZRowPxxB5l1A4AonXkQ0C8rw==
+ t=1798848800; v=1; x=1799453600;
+ b=k9tTMkS9F3MvRCvxgCIdlRmpjIOtm26OHUgyu8ze5kHjqLOlzvhYRW2dSlGN/G6Ro+dAb7xh
+ ww6JgMYv1hAm1dTqrpQDI+qfg2Om3smFzYa7sN5ValMNKXqPCPfbBsRq2bRBQF4jtJUp5k8Hxpy
+ GreAY2FpvXu1mwVTjjX8DvGTN65NHCQiKQ/4TRbo65BeS4QFXE8wRpvdgKvMFR867medD/TkeAf
+ T8hFYTfmBNAhz6Gb8HrLUUY/fEZvmxU7LBhBHZ5oVDoMHS0oRTcYW/e0cAHeWf7eXO0flG1qAyF
+ F4raQqTJXdVPvCoIT8SbjeC2crLmEvG5yKVOodJDHlyJg==
 X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 6a6057d03c625eca;
- Sat, 02 Jan 2027 00:06:15 +0000
-X-Mizu-Trace-ID: 6a6057d03c625eca
+Received: by smtp.migadu.com with ESMTPS id 083716157f653361;
+ Sat, 02 Jan 2027 00:07:15 +0000
+X-Mizu-Trace-ID: 083716157f653361
 X-Migadu-Flow: FLOW_OUT
 From: Taimuraz Kaitmazov <taimuraz@kaitmazov.com>
 To: Min Ma <mamin506@gmail.com>,
 	Lizhi Hou <lizhi.hou@amd.com>
 Cc: taimuraz@kaitmazov.com, Oded Gabbay <ogabbay@kernel.org>,
- "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Xiaoming Ren <xiaoming.ren@amd.com>,
+ Narendra Gutta <VenkataNarendraKumar.Gutta@amd.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] accel/amdxdna: Fix NULL dereference on mailbox workqueue
- failure
-Date: Sat,  2 Jan 2027 03:06:09 +0300
-Message-ID: <20270102000611.217809-1-taimuraz@kaitmazov.com>
+Subject: [PATCH] accel/amdxdna: Release the mailbox on AIE2 startup failure
+Date: Sat,  2 Jan 2027 03:07:03 +0300
+Message-ID: <20270102000707.218149-1-taimuraz@kaitmazov.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -62,49 +62,54 @@ X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When allocation of the receive workqueue fails, MB_ERR() reads
-mb_chann->mb->dev to log the error. Since channel allocation was
-split from startup, mb_chann->mb is only set after the workqueue
-has been allocated.
+aie2_hw_start() allocates a mailbox on each start. The normal stop
+path frees it, but a failed start leaves it allocated. On resume,
+the DRM device outlives the failed attempt, so the next start
+overwrites ndev->mbox and the old allocation stays around until the
+last reference to the DRM device is dropped.
 
-This caused an Oops in xdna_mailbox_alloc_channel() during AIE2
-runtime resume after creation of the rescuer thread returned -EINTR.
-Subsequent attempts to open the device blocked.
+Free the mailbox after channel cleanup and clear ndev->mbox as in
+aie2_hw_stop(). Also take this path if channel allocation fails.
 
-Log the error through the parent mailbox's device instead. This also
-avoids printing an IRQ number before one has been assigned.
-
-Fixes: d5b8b0347fa8 ("accel/amdxdna: Split mailbox channel create function")
-Link: https://github.com/amd/xdna-driver/issues/1840
-Cc: stable@vger.kernel.org
+Fixes: bed4c73e59e8 ("accel/amdxdna: Add suspend and resume")
 Signed-off-by: Taimuraz Kaitmazov <taimuraz@kaitmazov.com>
 ---
 Built amdxdna.o on drm-misc-fixes (x86-64, Clang 23.1.7, W=1).
-A CPU test with a mock allocator checked that the error was logged
-through the parent device, then allocated and freed a channel. It failed
-on the unpatched tree and passed 32 failure/success cycles with the fix.
+A CPU test with mocked PCI and firmware operations checked resource
+cleanup at 11 startup failure points. It failed on the unpatched tree
+and passed three rounds followed by a successful start with the fix.
 Not retested on hardware.
 
-Related AMD staging change: https://github.com/amd/xdna-driver/pull/1925
+Related AMD staging change: https://github.com/amd/xdna-driver/pull/1926
 
 An AI coding assistant helped trace the error paths, draft the change
 and commit message, and prepare and run the CPU tests.
 
- drivers/accel/amdxdna/amdxdna_mailbox.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/accel/amdxdna/aie2_pci.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdxdna/amdxdna_mailbox.c
-index c4701b2703d7..0264967ea584 100644
---- a/drivers/accel/amdxdna/amdxdna_mailbox.c
-+++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
-@@ -536,7 +536,7 @@ struct mailbox_channel *xdna_mailbox_alloc_channel(struct mailbox *mb)
- 	INIT_WORK(&mb_chann->rx_work, mailbox_rx_worker);
- 	mb_chann->work_q = alloc_ordered_workqueue(MAILBOX_NAME, WQ_MEM_RECLAIM);
- 	if (!mb_chann->work_q) {
--		MB_ERR(mb_chann, "Create workqueue failed");
-+		dev_err(mb->dev, "Failed to create mailbox workqueue\n");
- 		goto free_chann;
+diff --git a/drivers/accel/amdxdna/aie2_pci.c b/drivers/accel/amdxdna/aie2_pci.c
+index d2fa46e4d3a4..faf75a0bd8a4 100644
+--- a/drivers/accel/amdxdna/aie2_pci.c
++++ b/drivers/accel/amdxdna/aie2_pci.c
+@@ -357,7 +357,7 @@ static int aie2_hw_start(struct amdxdna_dev *xdna)
+ 	if (!ndev->aie.mgmt_chann) {
+ 		XDNA_ERR(xdna, "failed to alloc channel");
+ 		ret = -ENODEV;
+-		goto disable_dev;
++		goto free_mailbox;
  	}
- 	mb_chann->mb = mb;
+ 
+ 	ret = aie_smu_init(ndev->aie.smu_hdl);
+@@ -446,6 +446,9 @@ static int aie2_hw_start(struct amdxdna_dev *xdna)
+ free_channel:
+ 	xdna_mailbox_free_channel(ndev->aie.mgmt_chann);
+ 	ndev->aie.mgmt_chann = NULL;
++free_mailbox:
++	drmm_kfree(&xdna->ddev, ndev->mbox);
++	ndev->mbox = NULL;
+ disable_dev:
+ 	pci_disable_device(pdev);
+ 
 
 base-commit: 4d4037e1b5ea09666552b2c8f4ee79b312c021d1
