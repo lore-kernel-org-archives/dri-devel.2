@@ -2,51 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A7B606A31F
-	for <dri-devel@archiver.kernel.org>; Fri,  1 Jan 2027 22:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E482F606A31F
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 00:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=TBudKCw4
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kaitmazov.com header.i=@kaitmazov.com header.a=rsa-sha256 header.s=key1 header.b=DimW26Gk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B972910E83B;
-	Fri,  1 Jan 2027 22:22:26 +0000 (UTC)
-Received: from out-85.mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EC68010EA3C
- for <dri-devel@lists.freedesktop.org>; Fri,  1 Jan 2027 22:22:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B54310EAAB;
+	Sat,  2 Jan 2027 00:12:31 +0000 (UTC)
+X-Greylist: delayed 306 seconds by postgrey-1.36 at gabe;
+ Sat, 02 Jan 2027 00:12:24 UTC
+Received: from out-190.mta1.migadu.com (out-190.mta1.migadu.com
+ [95.215.58.190])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7515F10EAAB
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 00:12:24 +0000 (UTC)
 X-Envelope-To: dri-devel@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=etCW1L0dksVl/f/QvuGWmFqBh5lG+TmZvEIZnAW0020=; 
- c=simple/simple; d=packett.cool;
+DKIM-Signature: a=rsa-sha256; bh=fx4pO3piN800mYvpL/J7yWOEss2n52pS3cDEZGP/XKo=; 
+ c=simple/simple; d=kaitmazov.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798842138; v=1; x=1799446938;
- b=TBudKCw49U2+2RirYWRrtg/k17QNPxuFAoJhFXhcATc1W9aLau8+0YfreA5hSHKX2nGePsNe
- fm81Ei3raUuQ4I+Q/N5IJqOuCi5jGjb//xxbsBPUKV+Ab2xv935KnIL3lW76UdTXg12WFjI6BoR
- zKQgps8V05LBQRnj57gIOBbpG9H9pX3w9j621nflNYgZcBOwJlnGWccTssvU4xd+/ndwfUTxd0k
- xtLKn4hwjz7wPiwFndKc1sNdS7v3GOeBFcO84UCV3diYfIvP0+unrXuqtFz/ShWVAv+kOn/f8+m
- Ty4ueu7fy37Jl5i/BqmJNLk6uIdxZvETtBnKEtnnPtINA==
+ t=1798848742; v=1; x=1799453542;
+ b=DimW26GkYyVmWouz9Lwj1kBXRk2/yxQlPk34/DqaZNrrxlpSZ2/JkoCA6J5Ct41mEb8KEl2g
+ ELCVrycIWeOisNC50kGRzjOKIc5Dmm8hSt/AOULN/f9mWeqAqMdB7RtATlWbf6e2kglq2jNEbA3
+ gbd5lqTT0Rq6eVRTM06VGOzR0fqZUSAuOXOR4SCUVzFUOjBE0WKvIT+7CJeUZab+2wgb4Vw/iJn
+ f8tRGqinXedo33p1DrQma/pQN7Z9AcP2CF18GL1Kg1SrZRH+++mrbrPO5yP0+fXoY22lLOmtOMM
+ 2RS/PugKjbxnXME+Tt6u7ZRowPxxB5l1A4AonXkQ0C8rw==
 X-Envelope-To: dri-devel@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id 82951ee9167faa88;
- Fri, 01 Jan 2027 22:21:15 +0000
-X-Mizu-Trace-ID: 82951ee9167faa88
+Received: by smtp.migadu.com with ESMTPS id 6a6057d03c625eca;
+ Sat, 02 Jan 2027 00:06:15 +0000
+X-Mizu-Trace-ID: 6a6057d03c625eca
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <30f08421-1998-4918-98fb-64b59c982b2d@packett.cool>
-Date: Fri, 1 Jan 2027 19:21:04 -0300
+From: Taimuraz Kaitmazov <taimuraz@kaitmazov.com>
+To: Min Ma <mamin506@gmail.com>,
+	Lizhi Hou <lizhi.hou@amd.com>
+Cc: taimuraz@kaitmazov.com, Oded Gabbay <ogabbay@kernel.org>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] accel/amdxdna: Fix NULL dereference on mailbox workqueue
+ failure
+Date: Sat,  2 Jan 2027 03:06:09 +0300
+Message-ID: <20270102000611.217809-1-taimuraz@kaitmazov.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dsi: balance the PHY interface clock across
- runtime PM
-To: crimson1984@foxmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-Content-Language: en-US
-From: Val Packett <val@packett.cool>
-In-Reply-To: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dri-devel@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,37 +55,56 @@ List-Help: <mailto:dri-devel-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/dri-devel>,
  <mailto:dri-devel-request@lists.freedesktop.org?subject=subscribe>
 Sender: "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+When allocation of the receive workqueue fails, MB_ERR() reads
+mb_chann->mb->dev to log the error. Since channel allocation was
+split from startup, mb_chann->mb is only set after the workqueue
+has been allocated.
 
-On 12/30/26 9:27 AM, Sirius Crimson via B4 Relay wrote:
-> From: Sirius Crimson <crimson1984@foxmail.com>
->
-> The DSI PHY driver relies on pm_clk_suspend()/pm_clk_resume() to manage
-> its "iface" clock. However, pm_clk gates the clock only with
-> clk_disable() without unpreparing it, which keeps the display clock
-> controller's MMCX power domain pinned even after the DSI PHY is runtime
-> suspended. On Qualcomm SM8650 (tested on Xiaomi MIX Flip), this
-> prevents MMCX from powering down when the displays are off.
->
-> Manage the "iface" clock explicitly through devm_clk_get() and
-> RUNTIME_PM_OPS() callbacks (wired via pm_ptr()) calling
-> clk_prepare_enable() and clk_disable_unprepare(). Also hold a runtime
-> PM reference around phy->cfg->ops.pll_init(phy) during probe so reading
-> bootloader PLL state runs with the interface clock prepared and
-> enabled.
-> [..]
+This caused an Oops in xdna_mailbox_alloc_channel() during AIE2
+runtime resume after creation of the rescuer thread returned -EINTR.
+Subsequent attempts to open the device blocked.
 
-This was already fixed by:
+Log the error through the parent mailbox's device instead. This also
+avoids printing an IRQ number before one has been assigned.
 
-5d803e181196 ("drm/msm/dsi: fix AHB clock staying enabled across suspend")
+Fixes: d5b8b0347fa8 ("accel/amdxdna: Split mailbox channel create function")
+Link: https://github.com/amd/xdna-driver/issues/1840
+Cc: stable@vger.kernel.org
+Signed-off-by: Taimuraz Kaitmazov <taimuraz@kaitmazov.com>
+---
+Built amdxdna.o on drm-misc-fixes (x86-64, Clang 23.1.7, W=1).
+A CPU test with a mock allocator checked that the error was logged
+through the parent device, then allocated and freed a channel. It failed
+on the unpatched tree and passed 32 failure/success cycles with the fix.
+Not retested on hardware.
 
+Related AMD staging change: https://github.com/amd/xdna-driver/pull/1925
 
-Thanks,
-~val
+An AI coding assistant helped trace the error paths, draft the change
+and commit message, and prepare and run the CPU tests.
 
+ drivers/accel/amdxdna/amdxdna_mailbox.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdxdna/amdxdna_mailbox.c
+index c4701b2703d7..0264967ea584 100644
+--- a/drivers/accel/amdxdna/amdxdna_mailbox.c
++++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
+@@ -536,7 +536,7 @@ struct mailbox_channel *xdna_mailbox_alloc_channel(struct mailbox *mb)
+ 	INIT_WORK(&mb_chann->rx_work, mailbox_rx_worker);
+ 	mb_chann->work_q = alloc_ordered_workqueue(MAILBOX_NAME, WQ_MEM_RECLAIM);
+ 	if (!mb_chann->work_q) {
+-		MB_ERR(mb_chann, "Create workqueue failed");
++		dev_err(mb->dev, "Failed to create mailbox workqueue\n");
+ 		goto free_chann;
+ 	}
+ 	mb_chann->mb = mb;
+
+base-commit: 4d4037e1b5ea09666552b2c8f4ee79b312c021d1
