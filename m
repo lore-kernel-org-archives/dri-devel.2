@@ -2,75 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A9C606A684
-	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD46606A685
+	for <dri-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vRz7j81i
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oJXqYrIK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CF3A10E5D8;
-	Sat,  2 Jan 2027 13:24:00 +0000 (UTC)
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com
- [209.85.215.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B309410E5D8
- for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 13:23:54 +0000 (UTC)
-Received: by mail-pg1-f171.google.com with SMTP id
- 41be03b00d2f7-cd6028ff33fso4773020a12.0
- for <dri-devel@lists.freedesktop.org>; Sat, 02 Jan 2027 05:23:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E8A7A10E339;
+	Sat,  2 Jan 2027 13:24:04 +0000 (UTC)
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
+ [209.85.210.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C21C310E844
+ for <dri-devel@lists.freedesktop.org>; Sat,  2 Jan 2027 13:23:58 +0000 (UTC)
+Received: by mail-pf1-f173.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so10003521b3a.0
+ for <dri-devel@lists.freedesktop.org>; Sat, 02 Jan 2027 05:23:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798896234; x=1799501034; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798896238; x=1799501038; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=HuCMvIDdNHfvcqyPp851tDj7q7akGsRlkntifLI2yic=;
- b=vRz7j81ibsPzSBnzeK/y/58f9MTtp0i/ZT9fm3qaMkeyuFomgs4i572T6iF8rutu7A
- JeBy+I9pDpVALWOwrZRC/MSnk+Cq0yUB2pE3KVBgbSQeOLXvxVahStrhXKlsXPlamZp4
- CMHgQc8Mvgoc49hmQQh82wTL4tuNQkNtGw2/nWhMkq6yTKtHCzcJN2kkYL197F5E12i5
- ch3n1QfK+9or/5br6aEmK6ufNWHmNO2qAVaqmU/Hc5XE7Boo16a+rYxOZQpyT3yRgzR+
- 92JlQIZzJ3l+wd4kOOalFer/QsS6oYhIJcTg3bIerRwJVT3P+yk9UMCmV26F+255GG39
- +BXw==
+ bh=RGZWWeg9EhXaDKssSLdJwVBUHr7zV50SsDemrrEZJE0=;
+ b=oJXqYrIKbMwrYp5rqKikIvkJV8pCK9qpOLpKn++v1WR9A6/7jA4MLngFjuT+SYXFLY
+ e2vW+4HP9+vM+sjp9XCRRj3LQZod3tmJJo8r7r8rcf9B7A/6APAV5kHTQD3pRDMwjXth
+ EGFPZXuBh7BNWsOJAwUEapFTjhLWZ3Vdjf2Uv2eWSEJiv5mED+dNEQXk3t0w/5xVRORQ
+ LmdU44vwiCM4RPpaARFY/Dl85ruJfjur6J9Fk21FLQawMuDHS+G2ZtGQwiVfJcNE0muS
+ IRWRi8KEsiNn0gyuISBPu3DzYL7MB++GAxNvTRiddZmFhTG3fl8Zs/ygkGCiqhelMwnY
+ mRDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798896234; x=1799501034;
+ d=1e100.net; s=20260707; t=1798896238; x=1799501038;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=HuCMvIDdNHfvcqyPp851tDj7q7akGsRlkntifLI2yic=;
- b=ZAKJ2QDnxNr/DS+foYxDz4BoRTtDBRYVi1TN66f4qke9fHFXo7s/tOSDFAIJiKk9kA
- i794LTysjDqDEPCGRvRmJWynspYVlXRtnUcbmwN20m3YBJQquWIgiSgfN2UTexf0iGML
- 5fYEPxow954TKEMhe7Be3wHX6UrCvsgF7riPGLLwTeORx0B4NKOw1leeLfJZp3+LiFJH
- 41rxr264geyAjf8EY6hFYMLCDQGXGH6KZwOiyGfP/oCQ8Oy0re88iIzu05EzPJRpsvTh
- dybno5JUhRZ8/Tqyjtc6UYhQ3KZuxlPCdfRwSiGSCisOQFRF/O4Rc2AV/QlqTyyZzmjb
- bjDg==
+ bh=RGZWWeg9EhXaDKssSLdJwVBUHr7zV50SsDemrrEZJE0=;
+ b=YPLOPkBhWos8YH7CO5jUSOCzvpy9UBFe0dbG5plKYiaSwyhQDMB6Rd4CUnBVi3iy84
+ B7tmh7IqG3ROqu9KOCvhP88lqeG9MBGHRjrYlopjPaDt5g4u9l0bT4OBCTXHQFEJuYr0
+ e3lOmS24o4YpxTa4iIpLXXW90U61SsSvg9DNEO5pKCyatX5KjXRk1LpSeniN89HrGtfa
+ qRebVyac8odrLOTrKFMEwo+gx3hawj/oRCccNIkvyZ4e++DR12rzfq6EonsyqyxaQDWb
+ soRshIHklot3VIz2zyDHzDbC0rBwzYKgYksYbo10LMQyrJ3RoKLUj88XCBbMoAfIayXr
+ qduA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHaPmp/uGTzX84TVLeuoIaS1kSD7FEcqG5PyLd4Wh65gDSXRukEI+N+DSfE1CmmkbvCJBpgDFVa1+8=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGPh7mPj89iu0ukls0UDh9xSP6ghgeUJSX0N1YmiXvyOGvBWi2C
- WK74JU+neqjdSO74RT0Z/zmVogv+J0vv0z7uXuvzi0Tz25l6dm26ceicp+zpEg==
-X-Gm-Gg: AZFdTZdYu8S9R4OvkTGVyLAgPUl4fnlR+0h6ehTRNi+4MEI/ox2orY9cSUAkBuEpi5v
- f+6PJrrgacMPtyl4DEq65U0AQoWlem0LAfmdh3MjE7lfLdkumLcgBBuNKxRCBXLlZjSzbFIqeEA
- 8DbnwPs4YbePqJIw7zCFNkwgZM5OrPMY+37SLjlHzp5yEkeznL3lv6knEuCvuZsrPhic0fCYFlP
- PTDUZ3ukcFoepQ26ixN3ap5qHpwRCcRfD96KE7PTKGmTYDjO2oF7VHghPBJZAWs/KodyJyJt0WT
- Lw9tVUPFWrkZ+CvpPEg1k3BusEd/n8HLLn+4wZwuN8sR9BBre5RlMKs0YTPM4fICPcMiVrpmqbf
- Z0dpyBFT3XHY0yMp19aRPkKJ226Xult847QOOyT7W1DX7UoMN/jVu9aBASzkB0UkneIYNZfG6he
- ggLp2OhthU/AAd3oAkOYOFj2secOf0OTeTKABHJ4AylzJ+TVrxgrxaSrs80dX60PSI10K+rFM3X
- ed66251FHKQeHAEg/6dxZCl4+uEI5nOzrzgnu/Ck2oVyvABxNdAhghkeTKRQQSP6DEbBBiwT78t
- SL5u1q+arnDaBZ/L+Hp2diDO8MgV+uhllmeRmFgI6049wzeh
-X-Received: by 2002:a17:90a:c2cb:b0:3be:dc5e:ff9a with SMTP id
- 98e67ed59e1d1-3bedc5f0115mr1652096a91.37.1798896234150; 
- Sat, 02 Jan 2027 05:23:54 -0800 (PST)
+ AL+hErGfp4SzqCgic7nr9kBmcjm+90LnDpqFDJgWfTkPntz8Ukms1bC96XsoD1bcPpiXoR/tlnOHFQx9wKk=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHdH2pSU4ksJ4jnXsU7vTnENxy68S1aXyrG/Imva/a8gKhXVAoG
+ AMRhfdtHAFpiOHTEMsXOQSljBwU0UJAGAO+MzPErL0/SJP0XODQUeayAlTl2UQ==
+X-Gm-Gg: AZFdTZflpRzbtCOVx7mP/d2F1pfPNdh87DiS0x4fpB+nXRwX2RKPwrGOQimd8UxbjqK
+ PPRS5LZ6lu0MU5rRc5UTlGXuiWWcXdZLyYtY7nQTAeOJ7uqCLJvNygNGlbBP/l5yMCpfP//9Se3
+ hbE5y9tVAJIa/DMbOnv3dnUx498XaNlbMZjan8FYIBJhJJG67j9bS0Rqg5DVdg44MvsZaTT+RCg
+ dMrlsi7w9CBHgBWaJTrDqbwSOSzWViV96zBHIzE2tU7K1gcvW6yz/jMkqqBN4kRS9gkUCOF7Fx8
+ Nfg8XH/7qkVbYgcxmclA63JSIDDyXek2rl70SrAuypavpOJ5u0XZMB9RSEPDL8oE2HifyP6e+pK
+ A3t/A2WDy2y06SHdhZoW5SvteeZYyjnSOYJhEUDGqrGB4fpZoBSaIF8EMkWDs1n/vC+/y8evN6d
+ FAXoFGBv4RHKKzVt9QgeBWoHT2COrs0eblWK3Y+XPQD6bxgDK6H5/UU1g3HGaeJ/V1iAHKxVHef
+ MF6kwUQ3jEDyXgMS6KbBAy1MM8MLWUWw/H8SRTp7QqTEzm4TTa9sfrtiMiAgUSTG+sNA8U0S7H2
+ Qut7puNTyxWpBVMHBtiV3DJXvpw5oEMs+n2rgAG/Py6j8R8=
+X-Received: by 2002:a17:90b:3a43:b0:3bb:9f9d:e6af with SMTP id
+ 98e67ed59e1d1-3bbbb4515f5mr26377468a91.19.1798896238143; 
+ Sat, 02 Jan 2027 05:23:58 -0800 (PST)
 Received: from [127.0.1.1] ([121.125.115.175])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb6fb3441asm68065061a91.5.2027.01.02.05.23.50
+ 98e67ed59e1d1-3bb6fb3441asm68065061a91.5.2027.01.02.05.23.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 05:23:53 -0800 (PST)
+ Sat, 02 Jan 2027 05:23:57 -0800 (PST)
 From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 02 Jan 2027 22:23:00 +0900
-Subject: [PATCH 2/5] drm/sched: Read rq before clearing the dependency in
- the wakeup callback
+Date: Sat, 02 Jan 2027 22:23:01 +0900
+Subject: [PATCH 3/5] drm/sched: Remove leftover wake_up_all() from
+ drm_sched_fini()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-drm-sched-rq-v1-2-b38c5ba4db6c@gmail.com>
+Message-Id: <20270102-drm-sched-rq-v1-3-b38c5ba4db6c@gmail.com>
 References: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
 In-Reply-To: <20270102-drm-sched-rq-v1-0-b38c5ba4db6c@gmail.com>
 To: Matthew Brost <matthew.brost@intel.com>, 
@@ -108,77 +108,36 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The scheduler that drm_sched_entity_wakeup() has to wake up is already
-determined when it is called: the one of the job that was waiting for the
-dependency. However, it reads entity->rq after clearing
-entity->dependency, so if rq changes in between, it wakes up a different
-scheduler.
+Commit 4827d6d83f07 ("drm/sched: Remove racy hack from drm_sched_fini()")
+removed the code that set entity->stopped. The wake_up_all() was paired
+with that code, but was left behind.
 
-This happens if, between clearing the dependency and reading rq, the
-scheduler pops and runs the waiting job, the job completes, and a new job
-is armed on the same entity, changing rq.
-(This was reproduced by adding a 200ms delay right after clearing the
-dependency. Without the delay, the window was too short and it did not
-reproduce.)
+Entities must be torn down before the scheduler, so nobody should be
+waiting in drm_sched_entity_flush() at this point. (Even if a driver
+violates this, entity->stopped is not set, so the waiter goes back to
+sleep after being woken up.)
 
-This is not fatal. The waiting job has already completed by then, so the
-only effect is one unnecessary wakeup of a different scheduler.
-
-Fix this by reading rq first and then clearing the dependency. The
-scheduler does not pop the job while the dependency is set, so rq does not
-change during that time. To guarantee this order, clear the dependency
-with smp_store_release() and read it in the scheduler with
-smp_load_acquire().
+It no longer serves any purpose, so remove it.
 
 Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c | 16 ++++++++++++++--
- drivers/gpu/drm/scheduler/sched_rq.c     |  3 ++-
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/scheduler/sched_main.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index fbd3a6ffbe55..fc8c4dd654d9 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -470,10 +470,22 @@ static void drm_sched_entity_wakeup(struct dma_fence *f,
- {
- 	struct drm_sched_entity *entity =
- 		container_of(cb, struct drm_sched_entity, cb);
-+	struct drm_gpu_scheduler *sched;
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 4214df2bbbc4..93e90566ab03 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -1187,9 +1187,6 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
  
--	entity->dependency = NULL;
-+	/*
-+	 * entity->lock is not needed. While the dependency is set, the job
-+	 * does not leave the queue, and while the queue has a job, rq does
-+	 * not change.
-+	 */
-+	sched = entity->rq->sched;
-+
-+	/*
-+	 * Once the scheduler sees NULL, rq has already been read. Pairs with
-+	 * the smp_load_acquire() in drm_sched_entity_ready_credits().
-+	 */
-+	smp_store_release(&entity->dependency, NULL);
- 	dma_fence_put(f);
--	drm_sched_wakeup(entity->rq->sched);
-+	drm_sched_wakeup(sched);
- }
+ 	drm_sched_wqueue_stop(sched);
  
- /**
-diff --git a/drivers/gpu/drm/scheduler/sched_rq.c b/drivers/gpu/drm/scheduler/sched_rq.c
-index c585b58c0e55..f815d3461262 100644
---- a/drivers/gpu/drm/scheduler/sched_rq.c
-+++ b/drivers/gpu/drm/scheduler/sched_rq.c
-@@ -388,7 +388,8 @@ drm_sched_rq_pop_entity(struct drm_sched_entity *entity,
- static inline u32
- drm_sched_entity_ready_credits(struct drm_sched_entity *entity)
- {
--	if (READ_ONCE(entity->dependency))
-+	/* If NULL, drm_sched_entity_wakeup() has already read rq. */
-+	if (smp_load_acquire(&entity->dependency))
- 		return 0;
+-	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
+-	wake_up_all(&sched->job_scheduled);
+-
+ 	/* Confirm no work left behind accessing device structures */
+ 	cancel_delayed_work_sync(&sched->work_tdr);
  
- 	return READ_ONCE(entity->job_credits);
 
 -- 
 2.43.0
